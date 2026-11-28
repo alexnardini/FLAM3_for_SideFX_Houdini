@@ -7008,13 +7008,14 @@ __kernel void cl_flam3(
 #ifdef USE_SPECIALIZE
     #ifdef USE_POST_AFFINE
         __local affine_t local_POST_AFFINE[MAX_XFORMS];
+        // POST affine toggles
+        __local int local_POST[MAX_XFORMS];
     #endif
 #else
     __local affine_t local_POST_AFFINE[MAX_XFORMS];
-#endif
-
     // POST affine toggles
     __local int local_POST[MAX_XFORMS];
+#endif
 
     // PRE/POST variations
     __local int4 local_PPVT[MAX_XFORMS];
@@ -7040,14 +7041,16 @@ __kernel void cl_flam3(
         // post affine
         local_POST_AFFINE[i].xy = (float4)(PX[i], PY[i]);
         local_POST_AFFINE[i].o = (float4)(PO[i], 0.0f, 0.0f);
+        // post affine toggles
+        local_POST[i] = POST[i];
     #endif
 #else
         // post affine
         local_POST_AFFINE[i].xy = (float4)(PX[i], PY[i]);
         local_POST_AFFINE[i].o = (float4)(PO[i], 0.0f, 0.0f);
-#endif
         // post affine toggles
         local_POST[i] = POST[i];
+#endif
 
         // PRE/POST variations
         local_PPVT[i] = convert_int4(PPVT[i]);
