@@ -7455,7 +7455,7 @@ __kernel void cl_flam3_ff(
         // FF PRM_F
         __attribute__((aligned(16)))
         __local float local_FF_PRM_F[FF_PRM_NUM_F_SIZE];
-        for(int i = lid; i < ((FF_RES_PRM * PRM_NUM_F) >> 2); i += lsize)
+        for(int i = lid; i < (FF_PRM_NUM_F_SIZE >> 2); i += lsize)
             ((__local float4*)local_FF_PRM_F)[i] = ((__global float4*)FF_PRM_F)[i];
     #else
         __local float* local_FF_PRM_F = 0;
@@ -7464,7 +7464,7 @@ __kernel void cl_flam3_ff(
         // FF PRM_F2
         __attribute__((aligned(16)))
         __local float2 local_FF_PRM_F2[FF_PRM_NUM_F2_SIZE];
-        for(int i = lid; i < ((FF_RES_PRM * PRM_NUM_F2) >> 1); i += lsize)
+        for(int i = lid; i < (FF_PRM_NUM_F2_SIZE >> 1); i += lsize)
             ((__local float4*)local_FF_PRM_F2)[i] = ((__global float4*)FF_PRM_F2)[i];
     #else
         __local float2* local_FF_PRM_F2 = 0;
@@ -7472,7 +7472,7 @@ __kernel void cl_flam3_ff(
     #if ((defined(USE_VAR1) || defined(USE_VAR2)) && (defined(USE_30) || defined(USE_38) || defined(USE_47) || defined(USE_48) || defined(USE_57) || defined(USE_63) || defined(USE_99) || defined(USE_105)))
         // FF PRM_F3
         __local float4 local_FF_PRM_F3[FF_PRM_NUM_F3_SIZE]; // Marked as F3 becasue it was meant to be a vector array from vex
-        for(int i = lid; i < (FF_RES_PRM * PRM_NUM_F3); i += lsize)
+        for(int i = lid; i < FF_PRM_NUM_F3_SIZE; i += lsize)
             local_FF_PRM_F3[i] = FF_PRM_F3[i];
     #else
         __local float4* local_FF_PRM_F3 = 0;
@@ -7480,7 +7480,7 @@ __kernel void cl_flam3_ff(
     #if ((defined(USE_VAR1) || defined(USE_VAR2)) && (defined(USE_28) || defined(USE_29) || defined(USE_67) || defined(USE_75) || defined(USE_76) || defined(USE_77) || defined(USE_94) || defined(USE_96) || defined(USE_102)))
         // FF PRM_F4
         __local float4 local_FF_PRM_F4[FF_PRM_NUM_F4_SIZE];
-        for(int i = lid; i < (FF_RES_PRM * PRM_NUM_F4); i += lsize)
+        for(int i = lid; i < FF_PRM_NUM_F4_SIZE; i += lsize)
             local_FF_PRM_F4[i] = FF_PRM_F4[i];
     #else
         __local float4* local_FF_PRM_F4 = 0;
@@ -7489,20 +7489,20 @@ __kernel void cl_flam3_ff(
     // FF PRM_F
     __attribute__((aligned(16)))
     __local float local_FF_PRM_F[FF_PRM_NUM_F_SIZE];
-    for(int i = lid; i < ((FF_RES_PRM * PRM_NUM_F) >> 2); i += lsize)
+    for(int i = lid; i < (FF_PRM_NUM_F_SIZE >> 2); i += lsize)
         ((__local float4*)local_FF_PRM_F)[i] = ((__global float4*)FF_PRM_F)[i];
     // FF PRM_F2
     __attribute__((aligned(16)))
     __local float2 local_FF_PRM_F2[FF_PRM_NUM_F2_SIZE];
-    for(int i = lid; i < ((FF_RES_PRM * PRM_NUM_F2) >> 1); i += lsize)
+    for(int i = lid; i < (FF_PRM_NUM_F2_SIZE >> 1); i += lsize)
         ((__local float4*)local_FF_PRM_F2)[i] = ((__global float4*)FF_PRM_F2)[i];
     // FF PRM_F3
     __local float4 local_FF_PRM_F3[FF_PRM_NUM_F3_SIZE]; // Marked as F3 becasue it was meant to be a vector array from vex
-    for(int i = lid; i < (FF_RES_PRM * PRM_NUM_F3); i += lsize)
+    for(int i = lid; i < FF_PRM_NUM_F3_SIZE; i += lsize)
         local_FF_PRM_F3[i] = FF_PRM_F3[i];
     // FF PRM_F4
     __local float4 local_FF_PRM_F4[FF_PRM_NUM_F4_SIZE];
-    for(int i = lid; i < (FF_RES_PRM * PRM_NUM_F4); i += lsize)
+    for(int i = lid; i < FF_PRM_NUM_F4_SIZE; i += lsize)
         local_FF_PRM_F4[i] = FF_PRM_F4[i];
 #endif
 
