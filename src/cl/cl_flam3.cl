@@ -64,11 +64,27 @@
 // Constants
 // ----------------------------
 enum {
-    MAX_XFORMS                  = 20, 
-    MAX_XFORMS_XAOS_SIZE        = MAX_XFORMS * MAX_XFORMS,
 
+    _TMP                        = 0,
+
+#if (defined(USE_SPECIALIZE) && defined(USE_RES))
+    MAX_XFORMS                  = USE_RES, 
+#else
+    MAX_XFORMS                  = 20, 
+#endif
+
+#if (defined(USE_SPECIALIZE) && defined(USE_XAOS) && defined(USE_XAOS_SIZE))
+    MAX_XFORMS_XAOS_SIZE        = USE_XAOS_SIZE,
+#else
+    MAX_XFORMS_XAOS_SIZE        = MAX_XFORMS * MAX_XFORMS,
+#endif
+
+#if (defined(USE_SPECIALIZE) && defined(USE_SHD_SIZE))
+    MAX_XFORMS_SHD_SIZE         = USE_SHD_SIZE,
+#else
     SHD_NUM_SIZE                = 3, 
     MAX_XFORMS_SHD_SIZE         = MAX_XFORMS * SHD_NUM_SIZE,
+#endif
 
     // ----------------------------
     // RES PRM FF -> FF and PP (2)  
@@ -7066,40 +7082,40 @@ __kernel void cl_flam3(
     // SHD
     __attribute__((aligned(16)))
     __local float local_SHD[MAX_XFORMS_SHD_SIZE];
-    for(int i = lid; i < ((RES * SHD_NUM_SIZE + 3) >> 2); i += lsize)
+    for(int i = lid; i < (MAX_XFORMS_SHD_SIZE >> 2); i += lsize)
         ((__local float4*)local_SHD)[i] = ((__global float4*)SHD)[i];
 #ifdef USE_SPECIALIZE
     #if ((defined(USE_VAR1) || defined(USE_VAR2) || defined(USE_VAR3) || defined(USE_VAR4)) && (defined(USE_35) || defined(USE_37) || defined(USE_53) || defined(USE_56) || defined(USE_61) || defined(USE_69) || defined(USE_95)))
         // PRM_F
         __attribute__((aligned(16)))
         __local float local_PRM_F[PRM_NUM_F_SIZE];
-        for(int i = lid; i < ((RES * PRM_NUM_F) >> 2); i += lsize)
+        for(int i = lid; i < ((PRM_NUM_F_SIZE) >> 2); i += lsize)
             ((__local float4*)local_PRM_F)[i] = ((__global float4*)PRM_F)[i];
     #endif
     #if ((defined(USE_VAR1) || defined(USE_VAR2) || defined(USE_VAR3) || defined(USE_VAR4)) && (defined(USE_27) || defined(USE_31) || defined(USE_32) || defined(USE_34) || defined(USE_36) || defined(USE_47) || defined(USE_49) || defined(USE_50) || defined(USE_51) || defined(USE_52) || defined(USE_63) || defined(USE_66) || defined(USE_69) || defined(USE_71) || defined(USE_72) || defined(USE_73) || defined(USE_74) || defined(USE_78) || defined(USE_79) || defined(USE_97) || defined(USE_98) || defined(USE_99) || defined(USE_101) || defined(USE_102)))
         // PRM_F2
         __attribute__((aligned(16)))
         __local float2 local_PRM_F2[PRM_NUM_F2_SIZE];
-        for(int i = lid; i < ((RES * PRM_NUM_F2) >> 1); i += lsize)
+        for(int i = lid; i < ((PRM_NUM_F2_SIZE) >> 1); i += lsize)
             ((__local float4*)local_PRM_F2)[i] = ((__global float4*)PRM_F2)[i];
     #endif
     #if ((defined(USE_VAR1) || defined(USE_VAR2) || defined(USE_VAR3) || defined(USE_VAR4)) && (defined(USE_30) || defined(USE_38) || defined(USE_47) || defined(USE_48) || defined(USE_57) || defined(USE_63) || defined(USE_99) || defined(USE_105)))
         // PRM_F3
         __local float4 local_PRM_F3[PRM_NUM_F3_SIZE]; // Marked as F3 becasue it was meant to be a vector array from vex
-        for(int i = lid; i < (RES * PRM_NUM_F3); i += lsize)
+        for(int i = lid; i < PRM_NUM_F3_SIZE; i += lsize)
             local_PRM_F3[i] = PRM_F3[i];
     #endif
     #if ((defined(USE_VAR1) || defined(USE_VAR2) || defined(USE_VAR3) || defined(USE_VAR4)) && (defined(USE_28) || defined(USE_29) || defined(USE_67) || defined(USE_75) || defined(USE_76) || defined(USE_77) || defined(USE_94) || defined(USE_96) || defined(USE_102)))
         // PRM_F4
         __local float4 local_PRM_F4[PRM_NUM_F4_SIZE];
-        for(int i = lid; i < (RES * PRM_NUM_F4); i += lsize)
+        for(int i = lid; i < PRM_NUM_F4_SIZE; i += lsize)
             local_PRM_F4[i] = PRM_F4[i];
     #endif
     #ifdef USE_XAOS
         // XST
         __attribute__((aligned(16)))
         __local float local_XST[MAX_XFORMS_XAOS_SIZE];
-        for(int i = lid; i < ((RES * RES + 3) >> 2); i += lsize)
+        for(int i = lid; i < ((MAX_XFORMS_XAOS_SIZE) >> 2); i += lsize)
             ((__local float4*)local_XST)[i] = ((__global float4*)XST)[i];
     #endif
 #else

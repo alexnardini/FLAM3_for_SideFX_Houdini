@@ -27,10 +27,12 @@ source_filename = "cvex_TFFAxaos"
 @22 = private constant [3 x i8] c"xm\00"
 @23 = private constant [4 x i8] c"gpu\00"
 @XS = external global i64
+@XST_SIZE = external global i64
 @IW = external global double*
 @XST = external global double*
 @24 = private constant [3 x i8] c"XS\00"
-@25 = private constant [4 x i8] c"XST\00"
+@25 = private constant [9 x i8] c"XST_SIZE\00"
+@26 = private constant [4 x i8] c"XST\00"
 
 ; Function Attrs: alwaysinline nounwind
 define private void @"XAOS_transpose_s@[S[SI"(i8*** %XAOS, i8*** %T, i64* %size) #0 {
@@ -83,7 +85,7 @@ declare i8* @"getcomp@S[SI"(i8**, i64) #1
 declare i8** @"append@[SS"(i8**, i8*) #2
 
 ; Function Attrs: alwaysinline nounwind
-define private void @"_cvex_TFFAxaos@I[F[F"(i64* %_bound_XS, double** %_bound_IW, double** %_bound_XST) #0 {
+define private void @"_cvex_TFFAxaos@II[F[F"(i64* %_bound_XS, i64* %_bound_XST_SIZE, double** %_bound_IW, double** %_bound_XST) #0 {
 __llvm_entry:
   %xaos_tos_t = alloca i8**
   %0 = alloca i8**
@@ -450,21 +452,22 @@ true338:                                          ; preds = %true335
   %return341 = call i64 @"len@I[F"(double* %XAOS_TO.2)
   %return344 = call i64 @"mod@III"(i64 %return341, i64 4)
   %25 = icmp ne i64 %return344, 0
-  br i1 %25, label %true347, label %end349
+  br i1 %25, label %true346, label %end348
 
-end339:                                           ; preds = %end349, %true335
-  %XAOS_TO.4 = phi double* [ %output356, %end349 ], [ %XAOS_TO.2, %true335 ]
+end339:                                           ; preds = %end348, %true335
+  %XAOS_TO.4 = phi double* [ %output357, %end348 ], [ %XAOS_TO.2, %true335 ]
   store double* %XAOS_TO.4, double** %_bound_XST
   br label %end336
 
-true347:                                          ; preds = %true338
-  %output352 = sub i64 4, %return344
-  %output353 = add i64 %return341, %output352
-  br label %end349
+true346:                                          ; preds = %true338
+  %output351 = sub i64 4, %return344
+  %output352 = add i64 %return341, %output351
+  br label %end348
 
-end349:                                           ; preds = %true338, %true347
-  %phi355 = phi i64 [ %output353, %true347 ], [ %return341, %true338 ]
-  %output356 = call double* @"resize@[FI"(double* %XAOS_TO.2, i64 %phi355)
+end348:                                           ; preds = %true338, %true346
+  %phi354 = phi i64 [ %output352, %true346 ], [ %return341, %true338 ]
+  %output357 = call double* @"resize@[FI"(double* %XAOS_TO.2, i64 %phi354)
+  store i64 %phi354, i64* %_bound_XST_SIZE
   br label %end339
 }
 
@@ -589,24 +592,29 @@ declare double* @"resize@[FI"(double*, i64) #1
 declare i64 @"mod@III"(i64, i64) #1
 
 ; Function Attrs: nounwind
-define void @cvex_TFFAxaos(i64 %XS, double* %IW, double* %XST) #2 {
+define void @cvex_TFFAxaos(i64 %XS, i64 %XST_SIZE, double* %IW, double* %XST) #2 {
 __llvm_entry:
+  %"<XST_SIZE>" = alloca i64
   %"<IW>" = alloca double*
   %"<XST>" = alloca double*
   %"<XS>" = alloca i64
   store i64 %XS, i64* %"<XS>"
+  store i64 %XST_SIZE, i64* %"<XST_SIZE>"
   store double* %IW, double** %"<IW>"
   store double* %XST, double** %"<XST>"
-  call void @"_cvex_TFFAxaos@I[F[F"(i64* %"<XS>", double** %"<IW>", double** %"<XST>")
+  call void @"_cvex_TFFAxaos@II[F[F"(i64* %"<XS>", i64* %"<XST_SIZE>", double** %"<IW>", double** %"<XST>")
   %evalue = load i64, i64* %"<XS>"
   %gvalue = call i64 @"_export@ISI"(i8* getelementptr inbounds ([3 x i8], [3 x i8]* @24, i64 0, i64 0), i64 %evalue) #3
-  %evalue1 = load double*, double** %"<IW>"
-  %gvalue2 = call double* @"_export@[FS[F"(i8* getelementptr inbounds ([3 x i8], [3 x i8]* @3, i64 0, i64 0), double* %evalue1) #3
-  %evalue3 = load double*, double** %"<XST>"
-  %gvalue4 = call double* @"_export@[FS[F"(i8* getelementptr inbounds ([4 x i8], [4 x i8]* @25, i64 0, i64 0), double* %evalue3) #3
+  %evalue1 = load i64, i64* %"<XST_SIZE>"
+  %gvalue2 = call i64 @"_export@ISI"(i8* getelementptr inbounds ([9 x i8], [9 x i8]* @25, i64 0, i64 0), i64 %evalue1) #3
+  %evalue3 = load double*, double** %"<IW>"
+  %gvalue4 = call double* @"_export@[FS[F"(i8* getelementptr inbounds ([3 x i8], [3 x i8]* @3, i64 0, i64 0), double* %evalue3) #3
+  %evalue5 = load double*, double** %"<XST>"
+  %gvalue6 = call double* @"_export@[FS[F"(i8* getelementptr inbounds ([4 x i8], [4 x i8]* @26, i64 0, i64 0), double* %evalue5) #3
   store i64 %gvalue, i64* @XS
-  store double* %gvalue2, double** @IW
-  store double* %gvalue4, double** @XST
+  store i64 %gvalue2, i64* @XST_SIZE
+  store double* %gvalue4, double** @IW
+  store double* %gvalue6, double** @XST
   ret void
 }
 
@@ -616,7 +624,7 @@ declare double* @"_export@[FS[F"(i8*, double*)
 
 define void @__shader_default_arguments() {
 __llvm_entry:
-  call void @cvex_TFFAxaos(i64 0, double* getelementptr inbounds ([0 x double], [0 x double]* @2, i64 0, i64 0), double* getelementptr inbounds ([0 x double], [0 x double]* @2, i64 0, i64 0))
+  call void @cvex_TFFAxaos(i64 0, i64 0, double* getelementptr inbounds ([0 x double], [0 x double]* @2, i64 0, i64 0), double* getelementptr inbounds ([0 x double], [0 x double]* @2, i64 0, i64 0))
   ret void
 }
 
@@ -630,7 +638,7 @@ attributes #3 = { nounwind readonly }
 !precision = !{!2}
 
 !0 = !{!"cvex"}
-!1 = !{!"22.0.453"}
+!1 = !{!"22.0.508"}
 !2 = !{!"64"}
 !3 = !{!""}
 
