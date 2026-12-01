@@ -59,7 +59,7 @@
 
 
 void
-_cvex_TFFAxaos(int _bound_XS; float _bound_IW[], _bound_XST[])
+_cvex_TFFAxaos(int _bound_XS, _bound_XST_SIZE; float _bound_IW[], _bound_XST[])
 {
 
     int inum = chi("flamefunc");
@@ -179,7 +179,9 @@ _cvex_TFFAxaos(int _bound_XS; float _bound_IW[], _bound_XST[])
         if(chi("gpu")){
             int array_size = len(XAOS_TO);
             int cond = array_size%ALIGNED16;
-            resize(XAOS_TO, cond ? array_size + (ALIGNED16 - cond) : array_size);
+            array_size = cond ? array_size + (ALIGNED16 - cond) : array_size;
+            resize(XAOS_TO, array_size);
+            _bound_XST_SIZE = array_size;
         }
         _bound_XST = (float[])XAOS_TO;
     }
@@ -187,10 +189,11 @@ _cvex_TFFAxaos(int _bound_XS; float _bound_IW[], _bound_XST[])
 
 cvex
 cvex_TFFAxaos(
-    export int    XS    = 0;
-    export float  IW[]  = {};
-    export float  XST[] = {};
+    export int    XS        = 0;
+    export int    XST_SIZE  = 0;
+    export float  IW[]      = {};
+    export float  XST[]     = {};
     )
 {
-    _cvex_TFFAxaos(XS, IW, XST);
+    _cvex_TFFAxaos(XS, XST_SIZE, IW, XST);
 }
