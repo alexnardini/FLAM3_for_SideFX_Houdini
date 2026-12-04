@@ -67,21 +67,31 @@ enum {
 
     _TMP                        = 0,
 
-#if (defined(USE_SPECIALIZE) && defined(USE_RES))
-    MAX_XFORMS                  = USE_RES, 
+#ifdef USE_SPECIALIZE
+    #ifdef USE_RES
+        MAX_XFORMS                  = USE_RES, 
+        #if (defined(USE_XAOS) && defined(USE_XAOS_SIZE))
+            MAX_XFORMS_XAOS_SIZE        = USE_XAOS_SIZE,
+        #else
+            // backup
+            MAX_XFORMS_XAOS_SIZE        = 20 * 20, 
+        #endif
+        #if (defined(USE_RES) && defined(USE_SHD_SIZE))
+            MAX_XFORMS_SHD_SIZE         = USE_SHD_SIZE,
+        #else
+            // backup
+            SHD_NUM_SIZE                = 3, 
+            MAX_XFORMS_SHD_SIZE         = 20 * SHD_NUM_SIZE,
+        #endif
+    #else
+        MAX_XFORMS                  = 20, 
+        MAX_XFORMS_XAOS_SIZE        = MAX_XFORMS * MAX_XFORMS,
+        SHD_NUM_SIZE                = 3, 
+        MAX_XFORMS_SHD_SIZE         = MAX_XFORMS * SHD_NUM_SIZE,
+    #endif
 #else
     MAX_XFORMS                  = 20, 
-#endif
-
-#if (defined(USE_SPECIALIZE) && defined(USE_RES) && defined(USE_XAOS) && defined(USE_XAOS_SIZE))
-    MAX_XFORMS_XAOS_SIZE        = USE_XAOS_SIZE,
-#else
     MAX_XFORMS_XAOS_SIZE        = MAX_XFORMS * MAX_XFORMS,
-#endif
-
-#if (defined(USE_SPECIALIZE) && defined(USE_RES) && defined(USE_SHD_SIZE))
-    MAX_XFORMS_SHD_SIZE         = USE_SHD_SIZE,
-#else
     SHD_NUM_SIZE                = 3, 
     MAX_XFORMS_SHD_SIZE         = MAX_XFORMS * SHD_NUM_SIZE,
 #endif
@@ -95,7 +105,16 @@ enum {
     // PRM F sizes  
     // ----------------------------
     PRM_NUM_F                   = 8,
+#ifdef USE_SPECIALIZE
+    #ifdef USE_RES
+        PRM_NUM_F_SIZE              = PRM_NUM_F * MAX_XFORMS,
+    #else
+        // backup
+        PRM_NUM_F_SIZE              = PRM_NUM_F * 20,
+    #endif
+#else
     PRM_NUM_F_SIZE              = PRM_NUM_F * MAX_XFORMS,
+#endif
     FF_PRM_NUM_F_SIZE           = PRM_NUM_F * FF_RES_PRM,
     // ----------------------------
     // PRM F parametrics indexes  
@@ -113,7 +132,16 @@ enum {
     // PRM F2 sizes  
     // ----------------------------
     PRM_NUM_F2                  = 30,
+#ifdef USE_SPECIALIZE
+    #ifdef USE_RES
+        PRM_NUM_F2_SIZE             = PRM_NUM_F2 * MAX_XFORMS,
+    #else
+        // backup
+        PRM_NUM_F2_SIZE             = PRM_NUM_F2 * 20,
+    #endif
+#else
     PRM_NUM_F2_SIZE             = PRM_NUM_F2 * MAX_XFORMS,
+#endif
     FF_PRM_NUM_F2_SIZE          = PRM_NUM_F2 * FF_RES_PRM,
     // ----------------------------
     // PRM F2 parametrics indexes  
@@ -153,7 +181,16 @@ enum {
     // PRM F3 sizes  
     // ----------------------------
     PRM_NUM_F3                  = 9,
+#ifdef USE_SPECIALIZE
+    #ifdef USE_RES
+        PRM_NUM_F3_SIZE             = PRM_NUM_F3 * MAX_XFORMS,
+    #else
+        // backup
+        PRM_NUM_F3_SIZE             = PRM_NUM_F3 * 20,
+    #endif
+#else
     PRM_NUM_F3_SIZE             = PRM_NUM_F3 * MAX_XFORMS,
+#endif
     FF_PRM_NUM_F3_SIZE          = PRM_NUM_F3 * FF_RES_PRM,
     // ----------------------------
     // PRM F3 parametrics indexes  
@@ -174,7 +211,16 @@ enum {
     // PRM F4 sizes  
     // ----------------------------
     PRM_NUM_F4                  = 11,
+#ifdef USE_SPECIALIZE
+    #ifdef USE_RES
+        PRM_NUM_F4_SIZE             = PRM_NUM_F4 * MAX_XFORMS,
+    #else
+        // backup
+        PRM_NUM_F4_SIZE             = PRM_NUM_F4 * 20,
+    #endif
+#else
     PRM_NUM_F4_SIZE             = PRM_NUM_F4 * MAX_XFORMS,
+#endif
     FF_PRM_NUM_F4_SIZE          = PRM_NUM_F4 * FF_RES_PRM,
     // ----------------------------
     // PRM F4 parametrics indexes  
@@ -7033,12 +7079,24 @@ __kernel void cl_flam3(
     __local int local_POST[MAX_XFORMS];
 #endif
 
-    // PRE/POST variations
-    __local int4 local_PPVT[MAX_XFORMS];
-    __local float4 local_PPVW[MAX_XFORMS];
+    // VAR variations and PRE/POST variations data
+#ifdef USE_SPECIALIZE
+    #if (defined(USE_VAR1) || defined(USE_VAR2) || defined(USE_VAR3) || defined(USE_VAR4))
+        __local int4 local_VT[MAX_XFORMS];
+        __local float4 local_VW[MAX_XFORMS];
+        #if (defined(USE_PB) || defined(USE_PRE1) || defined(USE_PRE2) || defined(USE_POST1))
+            __local int4 local_PPVT[MAX_XFORMS];
+            __local float4 local_PPVW[MAX_XFORMS];
+        #endif
+    #endif
+#else
     // VAR variations
     __local int4 local_VT[MAX_XFORMS];
     __local float4 local_VW[MAX_XFORMS];
+    // PRE/POST variations
+    __local int4 local_PPVT[MAX_XFORMS];
+    __local float4 local_PPVW[MAX_XFORMS];
+#endif
 
     // copy cooperatively
     int lid = get_local_id(0);
@@ -7068,13 +7126,24 @@ __kernel void cl_flam3(
         local_POST[i] = POST[i];
 #endif
 
-        // PRE/POST variations
-        local_PPVT[i] = convert_int4(PPVT[i]);
-        local_PPVW[i] = PPVW[i];
-
+    // VAR variations and PRE/POST variations data copy
+#ifdef USE_SPECIALIZE
+    #if (defined(USE_VAR1) || defined(USE_VAR2) || defined(USE_VAR3) || defined(USE_VAR4))
+        local_VT[i] = convert_int4(VT[i]);
+        local_VW[i] = VW[i];
+        #if (defined(USE_PB) || defined(USE_PRE1) || defined(USE_PRE2) || defined(USE_POST1))
+            local_PPVT[i] = convert_int4(PPVT[i]);
+            local_PPVW[i] = PPVW[i];
+        #endif
+    #endif
+#else
         // VAR variations
         local_VT[i] = convert_int4(VT[i]);
         local_VW[i] = VW[i];
+        // PRE/POST variations
+        local_PPVT[i] = convert_int4(PPVT[i]);
+        local_PPVW[i] = PPVW[i];
+#endif
     }
 
     // Copy cooperatively arrays of floats in chunks of float4s
@@ -7250,10 +7319,14 @@ __kernel void cl_flam3(
         affine_t pa = local_PRE_AFFINE[idx];
         mem = affine(mem, pa);
 
-        // PRE/POST data
+#ifdef USE_SPECIALIZE
+
+    // PRE/POST data
+    #if (defined(USE_VAR1) || defined(USE_VAR2) || defined(USE_VAR3) || defined(USE_VAR4)) && (defined(USE_PB) || defined(USE_PRE1) || defined(USE_PRE2) || defined(USE_POST1))
         int4 vt = local_PPVT[idx];
         float4 vw = local_PPVW[idx];
-#ifdef USE_SPECIALIZE
+    #endif
+
         // PRE
     #if (defined(USE_VAR1) || defined(USE_VAR2) || defined(USE_VAR3) || defined(USE_VAR4))
         #ifdef USE_POST1
@@ -7285,8 +7358,15 @@ __kernel void cl_flam3(
     #endif
         
         // VAR data
-        vt = local_VT[idx];
-        vw = local_VW[idx];
+    #if (defined(USE_VAR1) || defined(USE_VAR2) || defined(USE_VAR3) || defined(USE_VAR4))
+        #if (defined(USE_PB) || defined(USE_PRE1) || defined(USE_PRE2) || defined(USE_POST1))
+            vt = local_VT[idx];
+            vw = local_VW[idx];
+        #else
+            int4 vt = local_VT[idx];
+            float4 vw = local_VW[idx];
+        #endif
+    #endif
         // VAR
         float2 _tmp = (float2)(0.0f);
     #ifdef USE_VAR1
@@ -7338,9 +7418,9 @@ __kernel void cl_flam3(
         #endif
     #endif
 #else
-        // POST1 data
-        int pvt = vt.w;
-        float pvw = vw.w;
+        // PRE/POST data
+        int4 vt = local_PPVT[idx]; int pvt = vt.w;
+        float4 vw = local_PPVW[idx]; float pvw = vw.w;
 
         // PRE
         if (vw.x > 0.0f) mem += CL_V_PREBLUR(vw.x, &rng);
