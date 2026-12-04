@@ -79,8 +79,7 @@ from numpy import (
     pad as np_pad,
     resize as np_resize,
     searchsorted as np_searchsorted,
-    transpose as np_transpose,
-    true_divide,
+    transpose as np_transpose
 )
 from numpy.typing import NDArray
 
