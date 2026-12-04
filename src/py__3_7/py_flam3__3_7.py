@@ -87,7 +87,7 @@ from inspect import cleandoc as i_cleandoc
 
     Title:      FLAM3H™ H19.0 to H20.0. SideFX Houdini FLAM3: PYTHON
     Author:     F stands for liFe ( made in Italy )
-    date:       January 2022, Last revised October 2026
+    date:       January 2022, Last revised December 2026
                 This is the source file.
 
     Name:       PY_FLAM3__3_7 "PYTHON"
@@ -20319,7 +20319,8 @@ class out_flame_utils
                                     XFORM: lxmlET.Element, # type: ignore
                                     MP_IDX: str, 
                                     FUNC: Callable, 
-                                    BLUR_PRE: bool = False) -> list[str]:
+                                    BLUR_PRE: bool = False, 
+                                    CHECK_FOR_ALL_ZERO_WEIGHTS: bool = False) -> list[str]:
         """Set this iterator variations:
         * types parameters
         * weights parameters and their parametric parameters
@@ -20339,12 +20340,20 @@ class out_flame_utils
                 - in_flame_utils.in_util_make_PRE
                 - in_flame_utils.in_util_make_POST
             BLUR_PRE(bool): Default to: <b>False</b></br>True to check if the "<b>Blur</b>" variation is being used in the PRE section</br>so we can properly load it back instead of loading it back as the standard "<b>pre_blur</b>" variation.
+            CHECK_FOR_ALL_ZERO_WEIGHTS(bool): Default to: <b>False</b></br>True to check if all the weights are set to 0, in which case we will force the "<b>linear</b>" variation to be used instead of having no variation at all.</br>This is to be used only with standard variations, no PRE or POST variations.
 
         Returns:
             (list[str]): List of used variation in this iterator/xform
         """
-        node = self.node
+        node: hou.SopNode = self.node
         names: list = []
+        
+        if CHECK_FOR_ALL_ZERO_WEIGHTS:
+            if all(node.parm(f"{prm[0]}{MP_IDX}").eval() == 0 for prm in WEIGHTS_tuple):
+                XFORM.set('linear', '0')
+                names.append('linear')
+                return names
+        
         for idx, prm in enumerate(WEIGHTS_tuple):
             
             prm_w: float = node.parm(f"{prm[0]}{MP_IDX}").eval()
@@ -20447,8 +20456,8 @@ class out_flame_utils
                     xf.set(XML_XF_XAOS, f3d.xf_xaos[iter])
                 xf.set(XML_XF_OPACITY, f3d.xf_opacity[iter])
                 f3h_iter = flam3h_iterator()
-                names_VARS.append(self.out_populate_xform_vars_XML(flam3h_varsPRM().varsPRM, f3h_iter.sec_varsT, f3h_iter.sec_varsW, xf, mp_idx, in_flame_utils.in_util_make_NULL))
-                names_VARS_PRE.append(self.out_populate_xform_vars_XML(flam3h_varsPRM().varsPRM, f3h_iter.sec_prevarsT, f3h_iter.sec_prevarsW[1:], xf, mp_idx, in_flame_utils.in_util_make_PRE, True))
+                names_VARS.append(self.out_populate_xform_vars_XML(flam3h_varsPRM().varsPRM, f3h_iter.sec_varsT, f3h_iter.sec_varsW, xf, mp_idx, in_flame_utils.in_util_make_NULL, CHECK_FOR_ALL_ZERO_WEIGHTS=True))
+                names_VARS_PRE.append(self.out_populate_xform_vars_XML(flam3h_varsPRM().varsPRM, f3h_iter.sec_prevarsT, f3h_iter.sec_prevarsW[1:], xf, mp_idx, in_flame_utils.in_util_make_PRE, BLUR_PRE=True))
                 names_VARS_POST.append(self.out_populate_xform_vars_XML(flam3h_varsPRM().varsPRM, f3h_iter.sec_postvarsT, f3h_iter.sec_postvarsW, xf, mp_idx, in_flame_utils.in_util_make_POST))
         
         # SET finalxform (FF)
@@ -20473,8 +20482,8 @@ class out_flame_utils
                     finalxf.set(XML_FLAM3H_POST_AFFINE, f3d.finalxf_f3h_postaffine)
                     finalxf.set(XML_FLAM3H_POST_AFFINE_ANGLE, f3d.finalxf_f3h_postaffine_angle)
             f3h_iter_FF = flam3h_iterator_FF()
-            names_VARS_FF = self.out_populate_xform_vars_XML(flam3h_varsPRM_FF(f"{PRX_FF_PRM}").varsPRM_FF(), f3h_iter_FF.sec_varsT_FF, f3h_iter_FF.sec_varsW_FF, finalxf, '', in_flame_utils.in_util_make_NULL)
-            names_VARS_PRE_FF = self.out_populate_xform_vars_XML(flam3h_varsPRM_FF(f"{PRX_FF_PRM_POST}").varsPRM_FF(), f3h_iter_FF.sec_prevarsT_FF, f3h_iter_FF.sec_prevarsW_FF, finalxf, '', in_flame_utils.in_util_make_PRE, True)
+            names_VARS_FF = self.out_populate_xform_vars_XML(flam3h_varsPRM_FF(f"{PRX_FF_PRM}").varsPRM_FF(), f3h_iter_FF.sec_varsT_FF, f3h_iter_FF.sec_varsW_FF, finalxf, '', in_flame_utils.in_util_make_NULL, CHECK_FOR_ALL_ZERO_WEIGHTS=True)
+            names_VARS_PRE_FF = self.out_populate_xform_vars_XML(flam3h_varsPRM_FF(f"{PRX_FF_PRM_POST}").varsPRM_FF(), f3h_iter_FF.sec_prevarsT_FF, f3h_iter_FF.sec_prevarsW_FF, finalxf, '', in_flame_utils.in_util_make_PRE, BLUR_PRE=True)
             names_VARS_POST_FF = self.out_populate_xform_vars_XML(flam3h_varsPRM_FF(f"{PRX_FF_PRM_POST}").varsPRM_FF(), f3h_iter_FF.sec_postvarsT_FF, f3h_iter_FF.sec_postvarsW_FF, finalxf, '', in_flame_utils.in_util_make_POST)
         
         # SET palette
