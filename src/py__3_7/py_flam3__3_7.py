@@ -18231,7 +18231,8 @@ class out_flame_utils
                             XFORM: lxmlET.Element, # type: ignore
                             MP_IDX: str, 
                             FUNC: Callable, 
-                            BLUR_PRE: bool = False) -> list[str]:
+                            BLUR_PRE: bool = False, 
+                            CHECK_FOR_ALL_ZERO_WEIGHTS: bool = False) -> list[str]:
 * out_build_XML(self, flame: lxmlET._Element, msg: bool = True) -> bool:
 * out_XML_to_var(self, msg: bool = True) -> tuple[str, bool]:
 * out_userData__last_loaded_xml(self, data_name: str = FLAM3H_USER_DATA_LAST_XML, flame_name: Union[str, None] = None) -> None:
