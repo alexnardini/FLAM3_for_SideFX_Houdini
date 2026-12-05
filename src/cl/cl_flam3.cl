@@ -470,8 +470,8 @@ static inline float2 affine(const float2 in, const affine_t affine)
 
 #ifdef USE_FMA
     return (float2)(
-        fma(in.x, affine.xy.x, fma(in.y, affine.xy.z, affine.o.x)),
-        fma(in.x, affine.xy.y, fma(in.y, affine.xy.w, affine.o.y))
+        fma(/*A*/in.x, affine.xy.x, fma(/*B*/in.y, affine.xy.z, /*C*/affine.o.x)),
+        fma(/*D*/in.x, affine.xy.y, fma(/*E*/in.y, affine.xy.w, /*F*/affine.o.y))
     );
 #else
     return (float2)(
