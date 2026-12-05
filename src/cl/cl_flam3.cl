@@ -7148,67 +7148,69 @@ __kernel void cl_flam3(
 
     // Copy cooperatively arrays of floats in chunks of float4s
 #ifdef USE_SPECIALIZE
-    // SHD
-    __attribute__((aligned(16)))
-    __local float local_SHD[MAX_XFORMS_SHD_SIZE];
-    #ifdef USE_RES
-    for(int i = lid; i < (MAX_XFORMS_SHD_SIZE >> 2); i += lsize)
-    #else
-    for(int i = lid; i < ((RES * SHD_NUM_SIZE + 3) >> 2); i += lsize)
-    #endif
-        ((__local float4*)local_SHD)[i] = ((__global float4*)SHD)[i];
-    #if ((defined(USE_VAR1) || defined(USE_VAR2) || defined(USE_VAR3) || defined(USE_VAR4)) && (defined(USE_35) || defined(USE_37) || defined(USE_53) || defined(USE_56) || defined(USE_61) || defined(USE_69) || defined(USE_95)))
-        // PRM_F
+    #if (defined(USE_VAR1) || defined(USE_VAR2) || defined(USE_VAR3) || defined(USE_VAR4))
+        // SHD
         __attribute__((aligned(16)))
-        __local float local_PRM_F[PRM_NUM_F_SIZE];
+        __local float local_SHD[MAX_XFORMS_SHD_SIZE];
         #ifdef USE_RES
-        for(int i = lid; i < ((PRM_NUM_F_SIZE) >> 2); i += lsize)
+        for(int i = lid; i < (MAX_XFORMS_SHD_SIZE >> 2); i += lsize)
         #else
-        for(int i = lid; i < ((RES * PRM_NUM_F) >> 2); i += lsize)
+        for(int i = lid; i < ((RES * SHD_NUM_SIZE + 3) >> 2); i += lsize)
         #endif
-            ((__local float4*)local_PRM_F)[i] = ((__global float4*)PRM_F)[i];
-    #endif
-    #if ((defined(USE_VAR1) || defined(USE_VAR2) || defined(USE_VAR3) || defined(USE_VAR4)) && (defined(USE_27) || defined(USE_31) || defined(USE_32) || defined(USE_34) || defined(USE_36) || defined(USE_47) || defined(USE_49) || defined(USE_50) || defined(USE_51) || defined(USE_52) || defined(USE_63) || defined(USE_66) || defined(USE_69) || defined(USE_71) || defined(USE_72) || defined(USE_73) || defined(USE_74) || defined(USE_78) || defined(USE_79) || defined(USE_97) || defined(USE_98) || defined(USE_99) || defined(USE_101) || defined(USE_102)))
-        // PRM_F2
-        __attribute__((aligned(16)))
-        __local float2 local_PRM_F2[PRM_NUM_F2_SIZE];
-        #ifdef USE_RES
-        for(int i = lid; i < ((PRM_NUM_F2_SIZE) >> 1); i += lsize)
-        #else
-        for(int i = lid; i < ((RES * PRM_NUM_F2) >> 1); i += lsize)
+            ((__local float4*)local_SHD)[i] = ((__global float4*)SHD)[i];
+        #if (defined(USE_35) || defined(USE_37) || defined(USE_53) || defined(USE_56) || defined(USE_61) || defined(USE_69) || defined(USE_95))
+            // PRM_F
+            __attribute__((aligned(16)))
+            __local float local_PRM_F[PRM_NUM_F_SIZE];
+            #ifdef USE_RES
+            for(int i = lid; i < ((PRM_NUM_F_SIZE) >> 2); i += lsize)
+            #else
+            for(int i = lid; i < ((RES * PRM_NUM_F) >> 2); i += lsize)
+            #endif
+                ((__local float4*)local_PRM_F)[i] = ((__global float4*)PRM_F)[i];
         #endif
-            ((__local float4*)local_PRM_F2)[i] = ((__global float4*)PRM_F2)[i];
-    #endif
-    #if ((defined(USE_VAR1) || defined(USE_VAR2) || defined(USE_VAR3) || defined(USE_VAR4)) && (defined(USE_30) || defined(USE_38) || defined(USE_47) || defined(USE_48) || defined(USE_57) || defined(USE_63) || defined(USE_99) || defined(USE_105)))
-        // PRM_F3
-        __local float4 local_PRM_F3[PRM_NUM_F3_SIZE]; // Marked as F3 becasue it was meant to be a vector array from vex
-        #ifdef USE_RES
-        for(int i = lid; i < PRM_NUM_F3_SIZE; i += lsize)
-        #else
-        for(int i = lid; i < (RES * PRM_NUM_F3); i += lsize)
+        #if (defined(USE_27) || defined(USE_31) || defined(USE_32) || defined(USE_34) || defined(USE_36) || defined(USE_47) || defined(USE_49) || defined(USE_50) || defined(USE_51) || defined(USE_52) || defined(USE_63) || defined(USE_66) || defined(USE_69) || defined(USE_71) || defined(USE_72) || defined(USE_73) || defined(USE_74) || defined(USE_78) || defined(USE_79) || defined(USE_97) || defined(USE_98) || defined(USE_99) || defined(USE_101) || defined(USE_102))
+            // PRM_F2
+            __attribute__((aligned(16)))
+            __local float2 local_PRM_F2[PRM_NUM_F2_SIZE];
+            #ifdef USE_RES
+            for(int i = lid; i < ((PRM_NUM_F2_SIZE) >> 1); i += lsize)
+            #else
+            for(int i = lid; i < ((RES * PRM_NUM_F2) >> 1); i += lsize)
+            #endif
+                ((__local float4*)local_PRM_F2)[i] = ((__global float4*)PRM_F2)[i];
         #endif
-            local_PRM_F3[i] = PRM_F3[i];
-    #endif
-    #if ((defined(USE_VAR1) || defined(USE_VAR2) || defined(USE_VAR3) || defined(USE_VAR4)) && (defined(USE_28) || defined(USE_29) || defined(USE_67) || defined(USE_75) || defined(USE_76) || defined(USE_77) || defined(USE_94) || defined(USE_96) || defined(USE_102)))
-        // PRM_F4
-        __local float4 local_PRM_F4[PRM_NUM_F4_SIZE];
-        #ifdef USE_RES
-        for(int i = lid; i < PRM_NUM_F4_SIZE; i += lsize)
-        #else
-        for(int i = lid; i < (RES * PRM_NUM_F4); i += lsize)
+        #if (defined(USE_30) || defined(USE_38) || defined(USE_47) || defined(USE_48) || defined(USE_57) || defined(USE_63) || defined(USE_99) || defined(USE_105))
+            // PRM_F3
+            __local float4 local_PRM_F3[PRM_NUM_F3_SIZE]; // Marked as F3 becasue it was meant to be a vector array from vex
+            #ifdef USE_RES
+            for(int i = lid; i < PRM_NUM_F3_SIZE; i += lsize)
+            #else
+            for(int i = lid; i < (RES * PRM_NUM_F3); i += lsize)
+            #endif
+                local_PRM_F3[i] = PRM_F3[i];
         #endif
-            local_PRM_F4[i] = PRM_F4[i];
-    #endif
-    #ifdef USE_XAOS
-        // XST
-        __attribute__((aligned(16)))
-        __local float local_XST[MAX_XFORMS_XAOS_SIZE];
-        #ifdef USE_RES
-        for(int i = lid; i < ((MAX_XFORMS_XAOS_SIZE) >> 2); i += lsize)
-        #else
-        for(int i = lid; i < ((RES * RES + 3) >> 2); i += lsize)
+        #if (defined(USE_28) || defined(USE_29) || defined(USE_67) || defined(USE_75) || defined(USE_76) || defined(USE_77) || defined(USE_94) || defined(USE_96) || defined(USE_102))
+            // PRM_F4
+            __local float4 local_PRM_F4[PRM_NUM_F4_SIZE];
+            #ifdef USE_RES
+            for(int i = lid; i < PRM_NUM_F4_SIZE; i += lsize)
+            #else
+            for(int i = lid; i < (RES * PRM_NUM_F4); i += lsize)
+            #endif
+                local_PRM_F4[i] = PRM_F4[i];
         #endif
-            ((__local float4*)local_XST)[i] = ((__global float4*)XST)[i];
+        #ifdef USE_XAOS
+            // XST
+            __attribute__((aligned(16)))
+            __local float local_XST[MAX_XFORMS_XAOS_SIZE];
+            #ifdef USE_RES
+            for(int i = lid; i < ((MAX_XFORMS_XAOS_SIZE) >> 2); i += lsize)
+            #else
+            for(int i = lid; i < ((RES * RES + 3) >> 2); i += lsize)
+            #endif
+                ((__local float4*)local_XST)[i] = ((__global float4*)XST)[i];
+        #endif
     #endif
 #else
     // SHD
@@ -7288,24 +7290,31 @@ __kernel void cl_flam3(
     
         // parameterics data
 #ifdef USE_SPECIALIZE
-    #if ((defined(USE_VAR1) || defined(USE_VAR2) || defined(USE_VAR3) || defined(USE_VAR4)) && (defined(USE_35) || defined(USE_37) || defined(USE_53) || defined(USE_56) || defined(USE_61) || defined(USE_69) || defined(USE_95)))
-        __local float*  xf_prm_f  = &local_PRM_F[idx * PRM_NUM_F];
+    #if (defined(USE_VAR1) || defined(USE_VAR2) || defined(USE_VAR3) || defined(USE_VAR4))
+        #if (defined(USE_35) || defined(USE_37) || defined(USE_53) || defined(USE_56) || defined(USE_61) || defined(USE_69) || defined(USE_95))
+            __local float*  xf_prm_f  = &local_PRM_F[idx * PRM_NUM_F];
+        #else
+            __local float* xf_prm_f = 0;
+        #endif
+        #if (defined(USE_27) || defined(USE_31) || defined(USE_32) || defined(USE_34) || defined(USE_36) || defined(USE_47) || defined(USE_49) || defined(USE_50) || defined(USE_51) || defined(USE_52) || defined(USE_63) || defined(USE_66) || defined(USE_69) || defined(USE_71) || defined(USE_72) || defined(USE_73) || defined(USE_74) || defined(USE_78) || defined(USE_79) || defined(USE_97) || defined(USE_98) || defined(USE_99) || defined(USE_101) || defined(USE_102))
+            __local float2* xf_prm_f2 = &local_PRM_F2[idx * PRM_NUM_F2];
+        #else
+            __local float2* xf_prm_f2 = 0;
+        #endif
+        #if (defined(USE_30) || defined(USE_38) || defined(USE_47) || defined(USE_48) || defined(USE_57) || defined(USE_63) || defined(USE_99) || defined(USE_105))
+            __local float4* xf_prm_f3 = &local_PRM_F3[idx * PRM_NUM_F3];
+        #else
+            __local float4* xf_prm_f3 = 0;
+        #endif
+        #if (defined(USE_28) || defined(USE_29) || defined(USE_67) || defined(USE_75) || defined(USE_76) || defined(USE_77) || defined(USE_94) || defined(USE_96) || defined(USE_102))
+            __local float4* xf_prm_f4 = &local_PRM_F4[idx * PRM_NUM_F4];
+        #else
+            __local float4* xf_prm_f4 = 0;
+        #endif
     #else
-        __local float* xf_prm_f = 0;
-    #endif
-    #if ((defined(USE_VAR1) || defined(USE_VAR2) || defined(USE_VAR3) || defined(USE_VAR4)) && (defined(USE_27) || defined(USE_31) || defined(USE_32) || defined(USE_34) || defined(USE_36) || defined(USE_47) || defined(USE_49) || defined(USE_50) || defined(USE_51) || defined(USE_52) || defined(USE_63) || defined(USE_66) || defined(USE_69) || defined(USE_71) || defined(USE_72) || defined(USE_73) || defined(USE_74) || defined(USE_78) || defined(USE_79) || defined(USE_97) || defined(USE_98) || defined(USE_99) || defined(USE_101) || defined(USE_102)))
-        __local float2* xf_prm_f2 = &local_PRM_F2[idx * PRM_NUM_F2];
-    #else
+        __local float*  xf_prm_f  = 0;
         __local float2* xf_prm_f2 = 0;
-    #endif
-    #if ((defined(USE_VAR1) || defined(USE_VAR2) || defined(USE_VAR3) || defined(USE_VAR4)) && (defined(USE_30) || defined(USE_38) || defined(USE_47) || defined(USE_48) || defined(USE_57) || defined(USE_63) || defined(USE_99) || defined(USE_105)))
-        __local float4* xf_prm_f3 = &local_PRM_F3[idx * PRM_NUM_F3];
-    #else
         __local float4* xf_prm_f3 = 0;
-    #endif
-    #if ((defined(USE_VAR1) || defined(USE_VAR2) || defined(USE_VAR3) || defined(USE_VAR4)) && (defined(USE_28) || defined(USE_29) || defined(USE_67) || defined(USE_75) || defined(USE_76) || defined(USE_77) || defined(USE_94) || defined(USE_96) || defined(USE_102)))
-        __local float4* xf_prm_f4 = &local_PRM_F4[idx * PRM_NUM_F4];
-    #else
         __local float4* xf_prm_f4 = 0;
     #endif
 #else
@@ -7320,15 +7329,12 @@ __kernel void cl_flam3(
         mem = affine(mem, pa);
 
 #ifdef USE_SPECIALIZE
-
-    // PRE/POST data
-    #if (defined(USE_VAR1) || defined(USE_VAR2) || defined(USE_VAR3) || defined(USE_VAR4)) && (defined(USE_PB) || defined(USE_PRE1) || defined(USE_PRE2) || defined(USE_POST1))
-        int4 vt = local_PPVT[idx];
-        float4 vw = local_PPVW[idx];
-    #endif
-
-        // PRE
     #if (defined(USE_VAR1) || defined(USE_VAR2) || defined(USE_VAR3) || defined(USE_VAR4))
+        #if (defined(USE_PB) || defined(USE_PRE1) || defined(USE_PRE2) || defined(USE_POST1))
+            // PRE/POST data
+            int4 vt = local_PPVT[idx];
+            float4 vw = local_PPVW[idx];
+        #endif
         #ifdef USE_POST1
             // POST1 data
             int pvt = vt.w;
@@ -7355,10 +7361,7 @@ __kernel void cl_flam3(
                 if (vw.z > 0.0f) mem = CL_V_DISPATCH_PRE2(vt.z, mem, vw.z, pa.xy.zw, pa.o.xy, F3C, &rng, xf_prm_f, xf_prm_f2, xf_prm_f3, xf_prm_f4);
             #endif
         #endif
-    #endif
-        
         // VAR data
-    #if (defined(USE_VAR1) || defined(USE_VAR2) || defined(USE_VAR3) || defined(USE_VAR4))
         #if (defined(USE_PB) || defined(USE_PRE1) || defined(USE_PRE2) || defined(USE_POST1))
             vt = local_VT[idx];
             vw = local_VW[idx];
@@ -7443,17 +7446,33 @@ __kernel void cl_flam3(
         // post affine
         if(local_POST[idx]) _tmp = affine(_tmp, local_POST_AFFINE[idx]);
 #endif
-
+#ifdef USE_SPECIALIZE
+    #if (defined(USE_VAR1) || defined(USE_VAR2) || defined(USE_VAR3) || defined(USE_VAR4))
         // color
         clr = local_SHD[idx] + local_SHD[idx + RES] * clr;
-        
+    #else
+        clr = 0.0f;
+    #endif
+#else
+        // color
+        clr = local_SHD[idx] + local_SHD[idx + RES] * clr;
+#endif
         // update
         mem = _tmp;
     }
     
+#ifdef USE_SPECIALIZE
+    #if (defined(USE_VAR1) || defined(USE_VAR2) || defined(USE_VAR3) || defined(USE_VAR4))
+        // Alpha value
+        float a = local_SHD[(RES << 1) + idx];
+    #else
+        float a = 0.0f;
+    #endif
+#else
     // Alpha value
     float a = local_SHD[(RES << 1) + idx];
-    
+#endif
+
     // OUT
     vstore3((float3)(mem, 0.0f), gid, P);
     ALPHA[gid]   = a;
@@ -7531,39 +7550,41 @@ __kernel void cl_flam3_ff(
     // Copy arrays of floats in chunks of float4s
 
 #ifdef USE_SPECIALIZE
-    #if ((defined(USE_VAR1) || defined(USE_VAR2)) && (defined(USE_35) || defined(USE_37) || defined(USE_53) || defined(USE_56) || defined(USE_61) || defined(USE_69) || defined(USE_95)))
-        // FF PRM_F
-        __attribute__((aligned(16)))
-        __local float local_FF_PRM_F[FF_PRM_NUM_F_SIZE];
-        for(int i = lid; i < (FF_PRM_NUM_F_SIZE >> 2); i += lsize)
-            ((__local float4*)local_FF_PRM_F)[i] = ((__global float4*)FF_PRM_F)[i];
-    #else
-        __local float* local_FF_PRM_F = 0;
-    #endif
-    #if ((defined(USE_VAR1) || defined(USE_VAR2)) && (defined(USE_27) || defined(USE_31) || defined(USE_32) || defined(USE_34) || defined(USE_36) || defined(USE_47) || defined(USE_49) || defined(USE_50) || defined(USE_51) || defined(USE_52) || defined(USE_63) || defined(USE_66) || defined(USE_69) || defined(USE_71) || defined(USE_72) || defined(USE_73) || defined(USE_74) || defined(USE_78) || defined(USE_79) || defined(USE_97) || defined(USE_98) || defined(USE_99) || defined(USE_101) || defined(USE_102)))
-        // FF PRM_F2
-        __attribute__((aligned(16)))
-        __local float2 local_FF_PRM_F2[FF_PRM_NUM_F2_SIZE];
-        for(int i = lid; i < (FF_PRM_NUM_F2_SIZE >> 1); i += lsize)
-            ((__local float4*)local_FF_PRM_F2)[i] = ((__global float4*)FF_PRM_F2)[i];
-    #else
-        __local float2* local_FF_PRM_F2 = 0;
-    #endif
-    #if ((defined(USE_VAR1) || defined(USE_VAR2)) && (defined(USE_30) || defined(USE_38) || defined(USE_47) || defined(USE_48) || defined(USE_57) || defined(USE_63) || defined(USE_99) || defined(USE_105)))
-        // FF PRM_F3
-        __local float4 local_FF_PRM_F3[FF_PRM_NUM_F3_SIZE]; // Marked as F3 becasue it was meant to be a vector array from vex
-        for(int i = lid; i < FF_PRM_NUM_F3_SIZE; i += lsize)
-            local_FF_PRM_F3[i] = FF_PRM_F3[i];
-    #else
-        __local float4* local_FF_PRM_F3 = 0;
-    #endif
-    #if ((defined(USE_VAR1) || defined(USE_VAR2)) && (defined(USE_28) || defined(USE_29) || defined(USE_67) || defined(USE_75) || defined(USE_76) || defined(USE_77) || defined(USE_94) || defined(USE_96) || defined(USE_102)))
-        // FF PRM_F4
-        __local float4 local_FF_PRM_F4[FF_PRM_NUM_F4_SIZE];
-        for(int i = lid; i < FF_PRM_NUM_F4_SIZE; i += lsize)
-            local_FF_PRM_F4[i] = FF_PRM_F4[i];
-    #else
-        __local float4* local_FF_PRM_F4 = 0;
+    #if (defined(USE_VAR1) || defined(USE_VAR2))
+        #if (defined(USE_35) || defined(USE_37) || defined(USE_53) || defined(USE_56) || defined(USE_61) || defined(USE_69) || defined(USE_95))
+            // FF PRM_F
+            __attribute__((aligned(16)))
+            __local float local_FF_PRM_F[FF_PRM_NUM_F_SIZE];
+            for(int i = lid; i < (FF_PRM_NUM_F_SIZE >> 2); i += lsize)
+                ((__local float4*)local_FF_PRM_F)[i] = ((__global float4*)FF_PRM_F)[i];
+        #else
+            __local float* local_FF_PRM_F = 0;
+        #endif
+        #if (defined(USE_27) || defined(USE_31) || defined(USE_32) || defined(USE_34) || defined(USE_36) || defined(USE_47) || defined(USE_49) || defined(USE_50) || defined(USE_51) || defined(USE_52) || defined(USE_63) || defined(USE_66) || defined(USE_69) || defined(USE_71) || defined(USE_72) || defined(USE_73) || defined(USE_74) || defined(USE_78) || defined(USE_79) || defined(USE_97) || defined(USE_98) || defined(USE_99) || defined(USE_101) || defined(USE_102))
+            // FF PRM_F2
+            __attribute__((aligned(16)))
+            __local float2 local_FF_PRM_F2[FF_PRM_NUM_F2_SIZE];
+            for(int i = lid; i < (FF_PRM_NUM_F2_SIZE >> 1); i += lsize)
+                ((__local float4*)local_FF_PRM_F2)[i] = ((__global float4*)FF_PRM_F2)[i];
+        #else
+            __local float2* local_FF_PRM_F2 = 0;
+        #endif
+        #if (defined(USE_30) || defined(USE_38) || defined(USE_47) || defined(USE_48) || defined(USE_57) || defined(USE_63) || defined(USE_99) || defined(USE_105))
+            // FF PRM_F3
+            __local float4 local_FF_PRM_F3[FF_PRM_NUM_F3_SIZE]; // Marked as F3 becasue it was meant to be a vector array from vex
+            for(int i = lid; i < FF_PRM_NUM_F3_SIZE; i += lsize)
+                local_FF_PRM_F3[i] = FF_PRM_F3[i];
+        #else
+            __local float4* local_FF_PRM_F3 = 0;
+        #endif
+        #if (defined(USE_28) || defined(USE_29) || defined(USE_67) || defined(USE_75) || defined(USE_76) || defined(USE_77) || defined(USE_94) || defined(USE_96) || defined(USE_102))
+            // FF PRM_F4
+            __local float4 local_FF_PRM_F4[FF_PRM_NUM_F4_SIZE];
+            for(int i = lid; i < FF_PRM_NUM_F4_SIZE; i += lsize)
+                local_FF_PRM_F4[i] = FF_PRM_F4[i];
+        #else
+            __local float4* local_FF_PRM_F4 = 0;
+        #endif
     #endif
 #else
     // FF PRM_F
