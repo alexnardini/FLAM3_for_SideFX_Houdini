@@ -12,6 +12,27 @@
 <br>
 
 # <img width="32" height="32" src="../../../icons/icon_cvex_compileSVG.svg" /> CVEX Source
+## File name: [**`cvex_OCLspecialize.vfl`**](cvex_OCLspecialize.vfl)
+## Houdini version: H20.5 and up
+### Description:
+Build OpenCL pre-processor options and flags for kernel specialization.<br/>
+This is specifically for the Chaos Game ( _iterators/xforms_ ).
+
+<br>
+<br>
+
+# <img width="32" height="32" src="../../../icons/icon_cvex_compileSVG.svg" /> CVEX Source
+## File name: [**`cvex_OCLspecialize_ff.vfl`**](cvex_OCLspecialize_ff.vfl)
+## Houdini version: H20.5 and up
+### Description:
+Build OpenCL pre-processor options and flags for kernel specialization.<br/>
+This is specifically for the FF ( _finalxform_ ).
+
+<br>
+<br>
+
+
+# <img width="32" height="32" src="../../../icons/icon_cvex_compileSVG.svg" /> CVEX Source
 ## File name: [**`cvex_TFFAcamcull.vfl`**](cvex_TFFAcamcull.vfl)
 ## Houdini version: H19 and up
 ### Description:
