@@ -106,14 +106,14 @@ import toolutils
 
 # Set some HDA infos
 __v__ = 2
-__version__ = "2.2.95"
+__version__ = "2.3.00"
 __status__  = "Production"
 # Note:
 # The intgers contained into this __h_versions__ tuple must be Houdini version numbers composed of 3 digits:
 # 190, 195, 200, 205, 210 and so on.
 __h_versions__: tuple = (220,)
 __range_type__: bool = False # True for closed range. False for open range
-__vcc_compiler__ = "22.0.453"
+__vcc_compiler__ = "22.0.521"
 __opencl__ = "1.2"
 
 
@@ -230,14 +230,14 @@ import toolutils
 
 # Set some HDA infos
 __v__ = 2
-__version__ = "2.2.41"
+__version__ = "2.2.46"
 __status__  = "Production"
 # Note:
 # The intgers contained into this __h_versions__ tuple must be Houdini version numbers composed of 3 digits:
 # 190, 195, 200, 205, 210 and so on.
 __h_versions__: tuple = (210,)
 __range_type__: bool = True # True for closed range. False for open range
-__vcc_compiler__ = "22.0.368"
+__vcc_compiler__ = "22.0.521"
 __opencl__ = "1.2"
 
 
@@ -344,14 +344,14 @@ import toolutils
 
 # Set some HDA infos
 __v__ = 2
-__version__ = "2.2.07"
+__version__ = "2.2.12"
 __status__  = "Production"
 # Note:
 # The intgers contained into this __h_versions__ tuple must be Houdini version numbers composed of 3 digits:
 # 190, 195, 200, 205, 210 and so on.
 __h_versions__: tuple = (205,)
 __range_type__: bool = True # True for closed range. False for open range
-__vcc_compiler__ = "22.0.368"
+__vcc_compiler__ = "22.0.521"
 __opencl__ = "1.2"
 
 
