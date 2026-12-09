@@ -3411,11 +3411,13 @@ static float2 CL_V_COT(
 
 #ifdef USE_SPECIALIZE
     #ifdef USE_F3C
-        float cotsin, cotcos;
-        sincos_fast(in.x, &cotsin, &cotcos);
+        float2 xy = in * 2.0f;
 
-        float cotsinh = sinh(in.y);
-        float cotcosh = cosh(in.y);
+        float cotsin, cotcos;
+        sincos_fast(xy.x, &cotsin, &cotcos);
+
+        float cotsinh = sinh(xy.y);
+        float cotcosh = cosh(xy.y);
     #else
         float2 xy = in * (float)M_PI_2;
 
@@ -3555,11 +3557,13 @@ static float2 CL_V_TANH(
 
 #ifdef USE_SPECIALIZE
     #ifdef USE_F3C
-        float tanhsin, tanhcos;
-        sincos_fast(in.y, &tanhsin, &tanhcos);
+        float2 xy = in * 2.0f;
 
-        float tanhsinh = sinh(in.x);
-        float tanhcosh = cosh(in.x);
+        float tanhsin, tanhcos;
+        sincos_fast(xy.y, &tanhsin, &tanhcos);
+
+        float tanhsinh = sinh(xy.x);
+        float tanhcosh = cosh(xy.x);
     #else
         float2 xy = in * (float)M_PI_2;
 
@@ -3743,11 +3747,13 @@ static float2 CL_V_COTH(
 
 #ifdef USE_SPECIALIZE
     #ifdef USE_F3C
-        float cothsin, cothcos;
-        sincos_fast(in.y, &cothsin, &cothcos);
+        float2 xy = in * 2.0f;
 
-        float cothsinh = sinh(in.x);
-        float cothcosh = cosh(in.x);
+        float cothsin, cothcos;
+        sincos_fast(xy.y, &cothsin, &cothcos);
+
+        float cothsinh = sinh(xy.x);
+        float cothcosh = cosh(xy.x);
     #else
         float2 xy = in * (float)M_PI_2;
 
