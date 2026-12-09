@@ -1,0 +1,289 @@
+/*
+ /  ███████╗██╗░░░░░░█████╗░███╗░░░███╗██████╗░██╗░░██╗
+ /  ██╔════╝██║░░░░░██╔══██╗████╗░████║╚════██╗██║░░██║
+ /  █████╗░░██║░░░░░███████║██╔████╔██║░█████╔╝███████║
+ /  ██╔══╝░░██║░░░░░██╔══██║██║╚██╔╝██║░╚═══██╗██╔══██║
+ /  ██║░░░░░███████╗██║░░██║██║░╚═╝░██║██████╔╝██║░░██║
+ /  ╚═╝░░░░░╚══════╝╚═╝░░╚═╝╚═╝░░░░░╚═╝╚═════╝░╚═╝░░╚═╝
+ /
+ /  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+ /  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+ /  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ /  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+ /  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ /  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR
+ /  IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+ /
+ /  Tested on:  Houdini 20.5
+ /              Houdini 21.0
+ /              Houdini 22.0
+ /
+ /  Title:      FLAM3H™. SideFX Houdini FLAM3: 2D
+ /  Author:     Alessandro Nardini
+ /  date:       December 2026, Last revised December 2026
+ /  License:    GPL
+ /  Copyright:  2026, © F stands for liFe ( made in Italy )
+ /
+ /  info:       Based on the original: "The Fractal Flame Algorithm"
+ /  Authors:    Scott Draves, Erik Reckase
+ /
+ /  Paper:      https://flam3.com/flame_draves.pdf
+ /  Date:       September 2003, Last revised November 2008
+ /
+ /  Github:     https://github.com/scottdraves/flam3
+ /  Date:       December 2002, Last revised May 2015
+ /
+ /  Name:       SPECIALIZE "CVEX"
+ /
+ /  Comment:    GENERATE PRE-PROCESSOR KERNEL OPTIONS AND FLAGS.
+*/
+
+
+#pragma opname  "cvex_OCLspecialize"
+#pragma oplabel "cvex_OCLspecialize"
+#pragma opmininputs 0
+#pragma opmaxinputs 0
+
+
+#define DUSE "-DUSE_"
+
+#define OCL_VERSION "-cl-std=CL1.2"
+#define DUSE_CL_FAST "-cl-fast-relaxed-math"
+#define DUSE_FMA "-DUSE_FMA"
+#define DUSE_NATIVE "-DUSE_NATIVE"
+#define DUSE_RNG_X128 "-DUSE_RNG_X128"
+#define DUSE_F3C "-DUSE_F3C"
+
+#define DUSERES "-DUSE_RES="
+#define DUSESHDSIZE "-DUSE_SHD_SIZE="
+#define DUSEXAOSSIZE "-DUSE_XAOS_SIZE="
+#define SPECIALIZE chi("gpu_specialize")
+
+
+void _cvex_OCLspecialize(string _bound_kernel_options)
+{
+    // init compiler flags array
+    string build[];
+
+    // init all unique variation type array
+    int all_unique[];
+
+    // OpenCL version Flag
+    append(build, OCL_VERSION);
+
+    // TOGGLES
+    int ocl_nv = chi("ocl_nv");
+    int ocl_nv_maxreg = chi("ocl_nv_maxreg");
+    int use_cl_fast = chi("use_cl_fast");
+    int use_fma = chi("use_fma");
+    int use_native = chi("use_native");
+    int use_rng_x128 = chi("use_rng_x128");
+    // Build toggles Flags
+    if(ocl_nv) append(build, concat("-cl-nv-maxrregcount=", itoa(ocl_nv_maxreg)));
+    if(use_cl_fast) append(build, DUSE_CL_FAST);
+    if(use_fma) append(build, DUSE_FMA);
+    if(use_native) append(build, DUSE_NATIVE);
+    if(use_rng_x128) append(build, DUSE_RNG_X128);
+
+    // If we are specializing the kernels
+    if(SPECIALIZE){
+        
+        append(build, concat(DUSE, "SPECIALIZE"));
+
+        // Flam3 Compatibility
+        int F3C = chi("f3c");
+        if(F3C) append(build, DUSE_F3C);
+
+        // Iterators count data
+        int RES = detail(-6, "RES");
+        append(build, concat(DUSERES, itoa(RES)));
+        
+        // SHADER data
+        int SHD_SIZE = detail(-7, "SHD_SIZE");
+        append(build, concat(DUSESHDSIZE, itoa(SHD_SIZE)));
+        
+        // XAOS data
+        int XS = detail(-5, "XS");
+        if(XS){
+            append(build, concat(DUSE, "XAOS"));
+            int XST_SIZE = detail(-5, "XST_SIZE");
+            append(build, concat(DUSEXAOSSIZE, itoa(XST_SIZE)));
+        }
+        
+        // PRE data
+        float pbw[] = detail(-1, "pbw");
+        int p1t[] = detail(-1, "p1t");
+        int p1w_zero = detail(-1, "p1w_zero");
+        int p2t[] = detail(-1, "p2t");
+        int p2w_zero = detail(-1, "p2w_zero");
+        // VAR data
+        int v1t[] = detail(-2, "v1t");
+        int v1w_zero = detail(-2, "v1w_zero");
+        int v2t[] = detail(-2, "v2t");
+        int v2w_zero = detail(-2, "v2w_zero");
+        int v3t[] = detail(-2, "v3t");
+        int v3w_zero = detail(-2, "v3w_zero");
+        int v4t[] = detail(-2, "v4t");
+        int v4w_zero = detail(-2, "v4w_zero");
+        // POST data
+        int P1t[] = detail(-3, "P1t");
+        int P1w_zero = detail(-3, "P1w_zero");
+        
+        // POST AFFINE data
+        int post[] = detail(-4, "POST");
+        int post_zero = detail(-4, "POST_ZERO");
+        
+        // init array for all variations
+        int all[];
+
+        // PRE slots flags
+        if(max(pbw)>0){
+            append(build, concat(DUSE, "PB"));
+            if(min(pbw)>0) append(build, concat(DUSE, "PB_ALL"));
+        }
+        int p1t_len = len(p1t);
+        if(p1t_len){
+            append(build, concat(DUSE, "PRE1"));
+            if(!p1w_zero) append(build, concat(DUSE, "PRE1_ALL"));
+            // VARIATIONS FLAGS
+            int unique[];
+            foreach(int value; sort(p1t))
+            {
+                if(find(unique, value) < 0)
+                {
+                    append(unique, value);
+                    append(build, concat(DUSE, "PRE1_", itoa(value)));
+                }
+            }
+            append(all, unique);
+        }
+        int p2t_len = len(p2t);
+        if(p2t_len){
+            append(build, concat(DUSE, "PRE2"));
+            if(!p2w_zero) append(build, concat(DUSE, "PRE2_ALL"));
+            // VARIATIONS FLAGS
+            int unique[];
+            foreach(int value; sort(p2t))
+            {
+                if(find(unique, value) < 0)
+                {
+                    append(unique, value);
+                    append(build, concat(DUSE, "PRE2_", itoa(value)));
+                }
+            }
+            append(all, unique);
+        }
+        // VAR slots flags
+        int v1t_len = len(v1t);
+        if(v1t_len){
+            append(build, concat(DUSE, "VAR1"));
+            if(!v1w_zero) append(build, concat(DUSE, "VAR1_ALL"));
+            // VARIATIONS FLAGS
+            int unique[];
+            foreach(int value; sort(v1t))
+            {
+                if(find(unique, value) < 0)
+                {
+                    append(unique, value);
+                    append(build, concat(DUSE, "VAR1_", itoa(value)));
+                }
+            }
+            append(all, unique);
+        }
+        int v2t_len = len(v2t);
+        if(v2t_len){
+            append(build, concat(DUSE, "VAR2"));
+            if(!v2w_zero) append(build, concat(DUSE, "VAR2_ALL"));
+            // VARIATIONS FLAGS
+            int unique[];
+            foreach(int value; sort(v2t))
+            {
+                if(find(unique, value) < 0)
+                {
+                    append(unique, value);
+                    append(build, concat(DUSE, "VAR2_", itoa(value)));
+                }
+            }
+            append(all, unique);
+        }
+        int v3t_len = len(v3t);
+        if(v3t_len){
+            append(build, concat(DUSE, "VAR3"));
+            if(!v3w_zero) append(build, concat(DUSE, "VAR3_ALL"));
+            // VARIATIONS FLAGS
+            int unique[];
+            foreach(int value; sort(v3t))
+            {
+                if(find(unique, value) < 0)
+                {
+                    append(unique, value);
+                    append(build, concat(DUSE, "VAR3_", itoa(value)));
+                }
+            }
+            append(all, unique);
+        }
+        int v4t_len = len(v4t);
+        if(v4t_len){
+            append(build, concat(DUSE, "VAR4"));
+            if(!v4w_zero) append(build, concat(DUSE, "VAR4_ALL"));
+            // VARIATIONS FLAGS
+            int unique[];
+            foreach(int value; sort(v4t))
+            {
+                if(find(unique, value) < 0)
+                {
+                    append(unique, value);
+                    append(build, concat(DUSE, "VAR4_", itoa(value)));
+                }
+            }
+            append(all, unique);
+        }
+        // POST slots flags
+        int P1t_len = len(P1t);
+        if(P1t_len){
+            append(build, concat(DUSE, "POST1"));
+            if(!P1w_zero) append(build, concat(DUSE, "POST1_ALL"));
+            // VARIATIONS FLAGS
+            int unique[];
+            foreach(int value; sort(P1t))
+            {
+                if(find(unique, value) < 0)
+                {
+                    append(unique, value);
+                    append(build, concat(DUSE, "POST1_", itoa(value)));
+                }
+            }
+            append(all, unique);
+        }
+        // POST AFFINE flag
+        int post_max = max(post);
+        if(post_max){
+            append(build, concat(DUSE, "POST_AFFINE"));
+            if(!post_zero) append(build, concat(DUSE, "POST_AFFINE_ALL"));
+        }
+        
+        // ALL VARIATIONS FLAGS
+        int unique[];
+        foreach(int value; sort(all))
+        {
+            if(find(unique, value) < 0)
+            {
+                append(unique, value);
+                append(build, concat(DUSE, itoa(value)));
+            }
+        }
+        // This is not needed at the moment
+        // all_unique = unique;
+    }
+
+    _bound_kernel_options = join(build, " ");
+}
+
+
+cvex
+cvex_OCLspecialize(
+    export string kernel_options = "";
+    )
+{
+    _cvex_OCLspecialize(kernel_options);
+}

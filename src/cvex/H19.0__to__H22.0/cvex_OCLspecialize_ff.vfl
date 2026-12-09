@@ -1,0 +1,156 @@
+/*
+ /  ███████╗██╗░░░░░░█████╗░███╗░░░███╗██████╗░██╗░░██╗
+ /  ██╔════╝██║░░░░░██╔══██╗████╗░████║╚════██╗██║░░██║
+ /  █████╗░░██║░░░░░███████║██╔████╔██║░█████╔╝███████║
+ /  ██╔══╝░░██║░░░░░██╔══██║██║╚██╔╝██║░╚═══██╗██╔══██║
+ /  ██║░░░░░███████╗██║░░██║██║░╚═╝░██║██████╔╝██║░░██║
+ /  ╚═╝░░░░░╚══════╝╚═╝░░╚═╝╚═╝░░░░░╚═╝╚═════╝░╚═╝░░╚═╝
+ /
+ /  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+ /  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+ /  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ /  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+ /  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ /  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR
+ /  IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+ /
+ /  Tested on:  Houdini 20.5
+ /              Houdini 21.0
+ /              Houdini 22.0
+ /
+ /  Title:      FLAM3H™. SideFX Houdini FLAM3: 2D
+ /  Author:     Alessandro Nardini
+ /  date:       December 2026, Last revised December 2026
+ /  License:    GPL
+ /  Copyright:  2026, © F stands for liFe ( made in Italy )
+ /
+ /  info:       Based on the original: "The Fractal Flame Algorithm"
+ /  Authors:    Scott Draves, Erik Reckase
+ /
+ /  Paper:      https://flam3.com/flame_draves.pdf
+ /  Date:       September 2003, Last revised November 2008
+ /
+ /  Github:     https://github.com/scottdraves/flam3
+ /  Date:       December 2002, Last revised May 2015
+ /
+ /  Name:       SPECIALIZE "CVEX"
+ /
+ /  Comment:    GENERATE PRE-PROCESSOR KERNEL OPTIONS AND FLAGS.
+*/
+
+
+#pragma opname  "cvex_OCLspecialize_ff"
+#pragma oplabel "cvex_OCLspecialize_ff"
+#pragma opmininputs 0
+#pragma opmaxinputs 0
+
+
+#define DUSE "-DUSE_"
+
+#define OCL_VERSION "-cl-std=CL1.2"
+#define DUSE_CL_FAST "-cl-fast-relaxed-math"
+#define DUSE_FMA "-DUSE_FMA"
+#define DUSE_NATIVE "-DUSE_NATIVE"
+#define DUSE_RNG_X128 "-DUSE_RNG_X128"
+#define DUSE_F3C "-DUSE_F3C"
+#define SPECIALIZE chi("gpu_specialize")
+
+
+void _cvex_OCLspecialize_ff(string _bound_kernel_options)
+{
+    // init compiler flags array
+    string build[];
+
+    // OpenCL version Flag
+    append(build, OCL_VERSION);
+
+    // Build default Flags
+    append(build, DUSE_CL_FAST);
+    append(build, DUSE_FMA);
+    append(build, DUSE_NATIVE);
+    append(build, DUSE_RNG_X128);
+
+    // If we are specializing the kernels
+    if(SPECIALIZE){
+
+        append(build, concat(DUSE, "SPECIALIZE"));
+        
+        int F3C = chi("f3c");
+        if(F3C) append(build, DUSE_F3C);
+        
+        // PRE data
+        float p1w = detail(-1, "fp1w");
+        int p1t = detail(-1, "fp1t");
+        // VAR data
+        float v1w = detail(-2, "fv1w");
+        int v1t = detail(-2, "fv1t");
+        float v2w = detail(-2, "fv2w");
+        int v2t = detail(-2, "fv2t");
+        // POST data
+        float P1w = detail(-3, "fP1w");
+        int P1t = detail(-3, "fP1t");
+        float P2w = detail(-3, "fP2w");
+        int P2t = detail(-3, "fP2t");
+        
+        // POST AFFINE data
+        int PFF = detail(-4, "PFF");
+        
+        // init array for all variations
+        int all[];
+        
+        // PRE slots flag
+        if(p1w > 0){
+            append(build, concat(DUSE, "PRE1"));
+            append(build, concat(DUSE, "PRE1_", itoa(p1t)));
+            append(all, p1t);
+        }
+        // VAR slots flags
+        if(v1w != 0){
+            append(build, concat(DUSE, "VAR1"));
+            append(build, concat(DUSE, "VAR1_", itoa(v1t)));
+            append(all, v1t);
+        }
+        if(v2w != 0){
+            append(build, concat(DUSE, "VAR2"));
+            append(build, concat(DUSE, "VAR2_", itoa(v2t)));
+            append(all, v2t);
+        }
+        // POST slots flags
+        if(P1w > 0){
+            append(build, concat(DUSE, "POST1"));
+            append(build, concat(DUSE, "POST1_", itoa(P1t)));
+            append(all, P1t);
+        }
+        if(P2w > 0){
+            append(build, concat(DUSE, "POST2"));
+            append(build, concat(DUSE, "POST2_", itoa(P2t)));
+            append(all, P2t);
+        }
+        
+        // POST AFFINE flag
+        if(PFF) append(build, concat(DUSE, "POST_AFFINE"));
+        
+        
+        // ALL VARIATIONS FLAGS
+        int unique[];
+        foreach(int value; sort(all))
+        {
+            if(find(unique, value) < 0)
+            {
+                append(unique, value);
+                append(build, concat(DUSE, itoa(value)));
+            }
+        }
+    }
+
+    _bound_kernel_options = join(build, " ");
+}
+
+
+cvex
+cvex_OCLspecialize_ff(
+    export string kernel_options = "";
+    )
+{
+    _cvex_OCLspecialize_ff(kernel_options);
+}
