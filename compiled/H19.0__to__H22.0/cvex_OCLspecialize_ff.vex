@@ -1,0 +1,287 @@
+;_name	cvex_OCLspecialize_ff
+; ModuleID = 'cvex_OCLspecialize_ff'
+source_filename = "cvex_OCLspecialize_ff"
+
+@0 = private constant [0 x i8*] zeroinitializer
+@1 = private constant [14 x i8] c"-cl-std=CL1.2\00"
+@2 = private constant [22 x i8] c"-cl-fast-relaxed-math\00"
+@3 = private constant [10 x i8] c"-DUSE_FMA\00"
+@4 = private constant [13 x i8] c"-DUSE_NATIVE\00"
+@5 = private constant [15 x i8] c"-DUSE_RNG_X128\00"
+@6 = private constant [15 x i8] c"gpu_specialize\00"
+@7 = private constant [7 x i8] c"-DUSE_\00"
+@8 = private constant [11 x i8] c"SPECIALIZE\00"
+@9 = private constant [4 x i8] c"f3c\00"
+@10 = private constant [10 x i8] c"-DUSE_F3C\00"
+@11 = private constant [5 x i8] c"fp1w\00"
+@12 = private constant [5 x i8] c"fp1t\00"
+@13 = private constant [5 x i8] c"fv1w\00"
+@14 = private constant [5 x i8] c"fv1t\00"
+@15 = private constant [5 x i8] c"fv2w\00"
+@16 = private constant [5 x i8] c"fv2t\00"
+@17 = private constant [5 x i8] c"fP1w\00"
+@18 = private constant [5 x i8] c"fP1t\00"
+@19 = private constant [5 x i8] c"fP2w\00"
+@20 = private constant [5 x i8] c"fP2t\00"
+@21 = private constant [4 x i8] c"PFF\00"
+@22 = private constant [0 x i64] zeroinitializer
+@23 = private constant [5 x i8] c"PRE1\00"
+@24 = private constant [6 x i8] c"PRE1_\00"
+@25 = private constant [5 x i8] c"VAR1\00"
+@26 = private constant [6 x i8] c"VAR1_\00"
+@27 = private constant [5 x i8] c"VAR2\00"
+@28 = private constant [6 x i8] c"VAR2_\00"
+@29 = private constant [6 x i8] c"POST1\00"
+@30 = private constant [7 x i8] c"POST1_\00"
+@31 = private constant [6 x i8] c"POST2\00"
+@32 = private constant [7 x i8] c"POST2_\00"
+@33 = private constant [12 x i8] c"POST_AFFINE\00"
+@34 = private constant [2 x i8] c" \00"
+@35 = private constant [1 x i8] zeroinitializer
+@kernel_options = external global i8*
+@36 = private constant [15 x i8] c"kernel_options\00"
+
+; Function Attrs: alwaysinline nounwind
+define private void @"_cvex_OCLspecialize_ff@S"(i8** %_bound_kernel_options) #0 {
+__llvm_entry:
+  %output = call i8** @"append@[SS"(i8** getelementptr inbounds ([0 x i8*], [0 x i8*]* @0, i64 0, i64 0), i8* getelementptr inbounds ([14 x i8], [14 x i8]* @1, i64 0, i64 0))
+  %output3 = call i8** @"append@[SS"(i8** %output, i8* getelementptr inbounds ([22 x i8], [22 x i8]* @2, i64 0, i64 0))
+  %output5 = call i8** @"append@[SS"(i8** %output3, i8* getelementptr inbounds ([10 x i8], [10 x i8]* @3, i64 0, i64 0))
+  %output7 = call i8** @"append@[SS"(i8** %output5, i8* getelementptr inbounds ([13 x i8], [13 x i8]* @4, i64 0, i64 0))
+  %output9 = call i8** @"append@[SS"(i8** %output7, i8* getelementptr inbounds ([15 x i8], [15 x i8]* @5, i64 0, i64 0))
+  %return = call i64 @"chi@IS"(i8* getelementptr inbounds ([15 x i8], [15 x i8]* @6, i64 0, i64 0))
+  %0 = icmp ne i64 %return, 0
+  br i1 %0, label %true, label %end
+
+true:                                             ; preds = %__llvm_entry
+  %return11 = call i8* @"concat@SSS"(i8* getelementptr inbounds ([7 x i8], [7 x i8]* @7, i64 0, i64 0), i8* getelementptr inbounds ([11 x i8], [11 x i8]* @8, i64 0, i64 0))
+  %output12 = call i8** @"append@[SS"(i8** %output9, i8* %return11)
+  %return13 = call i64 @"chi@IS"(i8* getelementptr inbounds ([4 x i8], [4 x i8]* @9, i64 0, i64 0))
+  %1 = icmp ne i64 %return13, 0
+  br i1 %1, label %true15, label %end16
+
+end:                                              ; preds = %cond, %__llvm_entry
+  %build.0 = phi i8** [ %build.8, %cond ], [ %output9, %__llvm_entry ]
+  %return155 = call i8* @"join@S[SS"(i8** %build.0, i8* getelementptr inbounds ([2 x i8], [2 x i8]* @34, i64 0, i64 0))
+  store i8* %return155, i8** %_bound_kernel_options
+  ret void
+
+true15:                                           ; preds = %true
+  %output18 = call i8** @"append@[SS"(i8** %output12, i8* getelementptr inbounds ([10 x i8], [10 x i8]* @10, i64 0, i64 0))
+  br label %end16
+
+end16:                                            ; preds = %true15, %true
+  %build.1 = phi i8** [ %output18, %true15 ], [ %output12, %true ]
+  %return19 = call i64 @"neg@II"(i64 1)
+  %return20 = call double @"detail@FIS"(i64 %return19, i8* getelementptr inbounds ([5 x i8], [5 x i8]* @11, i64 0, i64 0))
+  %return22 = call i64 @"detail@IIS"(i64 %return19, i8* getelementptr inbounds ([5 x i8], [5 x i8]* @12, i64 0, i64 0))
+  %return23 = call i64 @"neg@II"(i64 2)
+  %return24 = call double @"detail@FIS"(i64 %return23, i8* getelementptr inbounds ([5 x i8], [5 x i8]* @13, i64 0, i64 0))
+  %return26 = call i64 @"detail@IIS"(i64 %return23, i8* getelementptr inbounds ([5 x i8], [5 x i8]* @14, i64 0, i64 0))
+  %return28 = call double @"detail@FIS"(i64 %return23, i8* getelementptr inbounds ([5 x i8], [5 x i8]* @15, i64 0, i64 0))
+  %return30 = call i64 @"detail@IIS"(i64 %return23, i8* getelementptr inbounds ([5 x i8], [5 x i8]* @16, i64 0, i64 0))
+  %return31 = call i64 @"neg@II"(i64 3)
+  %return32 = call double @"detail@FIS"(i64 %return31, i8* getelementptr inbounds ([5 x i8], [5 x i8]* @17, i64 0, i64 0))
+  %return34 = call i64 @"detail@IIS"(i64 %return31, i8* getelementptr inbounds ([5 x i8], [5 x i8]* @18, i64 0, i64 0))
+  %return36 = call double @"detail@FIS"(i64 %return31, i8* getelementptr inbounds ([5 x i8], [5 x i8]* @19, i64 0, i64 0))
+  %return38 = call i64 @"detail@IIS"(i64 %return31, i8* getelementptr inbounds ([5 x i8], [5 x i8]* @20, i64 0, i64 0))
+  %return39 = call i64 @"neg@II"(i64 4)
+  %return40 = call i64 @"detail@IIS"(i64 %return39, i8* getelementptr inbounds ([4 x i8], [4 x i8]* @21, i64 0, i64 0))
+  %return42 = fcmp ogt double %return20, 0.000000e+00
+  br i1 %return42, label %true44, label %end45
+
+true44:                                           ; preds = %end16
+  %return47 = call i8* @"concat@SSS"(i8* getelementptr inbounds ([7 x i8], [7 x i8]* @7, i64 0, i64 0), i8* getelementptr inbounds ([5 x i8], [5 x i8]* @23, i64 0, i64 0))
+  %output48 = call i8** @"append@[SS"(i8** %build.1, i8* %return47)
+  %return51 = call i8* @"itoa@SI"(i64 %return22)
+  %return52 = call i8* @"concat@SSS:S"(i8* getelementptr inbounds ([7 x i8], [7 x i8]* @7, i64 0, i64 0), i8* getelementptr inbounds ([6 x i8], [6 x i8]* @24, i64 0, i64 0), i8* %return51)
+  %output53 = call i8** @"append@[SS"(i8** %output48, i8* %return52)
+  %output56 = call i64* @"append@[II"(i64* getelementptr inbounds ([0 x i64], [0 x i64]* @22, i64 0, i64 0), i64 %return22)
+  br label %end45
+
+end45:                                            ; preds = %true44, %end16
+  %all.0 = phi i64* [ %output56, %true44 ], [ getelementptr inbounds ([0 x i64], [0 x i64]* @22, i64 0, i64 0), %end16 ]
+  %build.2 = phi i8** [ %output53, %true44 ], [ %build.1, %end16 ]
+  %return58 = fcmp one double %return24, 0.000000e+00
+  br i1 %return58, label %true60, label %end61
+
+true60:                                           ; preds = %end45
+  %return63 = call i8* @"concat@SSS"(i8* getelementptr inbounds ([7 x i8], [7 x i8]* @7, i64 0, i64 0), i8* getelementptr inbounds ([5 x i8], [5 x i8]* @25, i64 0, i64 0))
+  %output64 = call i8** @"append@[SS"(i8** %build.2, i8* %return63)
+  %return67 = call i8* @"itoa@SI"(i64 %return26)
+  %return68 = call i8* @"concat@SSS:S"(i8* getelementptr inbounds ([7 x i8], [7 x i8]* @7, i64 0, i64 0), i8* getelementptr inbounds ([6 x i8], [6 x i8]* @26, i64 0, i64 0), i8* %return67)
+  %output69 = call i8** @"append@[SS"(i8** %output64, i8* %return68)
+  %output72 = call i64* @"append@[II"(i64* %all.0, i64 %return26)
+  br label %end61
+
+end61:                                            ; preds = %true60, %end45
+  %all.1 = phi i64* [ %output72, %true60 ], [ %all.0, %end45 ]
+  %build.3 = phi i8** [ %output69, %true60 ], [ %build.2, %end45 ]
+  %return74 = fcmp one double %return28, 0.000000e+00
+  br i1 %return74, label %true76, label %end77
+
+true76:                                           ; preds = %end61
+  %return79 = call i8* @"concat@SSS"(i8* getelementptr inbounds ([7 x i8], [7 x i8]* @7, i64 0, i64 0), i8* getelementptr inbounds ([5 x i8], [5 x i8]* @27, i64 0, i64 0))
+  %output80 = call i8** @"append@[SS"(i8** %build.3, i8* %return79)
+  %return83 = call i8* @"itoa@SI"(i64 %return30)
+  %return84 = call i8* @"concat@SSS:S"(i8* getelementptr inbounds ([7 x i8], [7 x i8]* @7, i64 0, i64 0), i8* getelementptr inbounds ([6 x i8], [6 x i8]* @28, i64 0, i64 0), i8* %return83)
+  %output85 = call i8** @"append@[SS"(i8** %output80, i8* %return84)
+  %output88 = call i64* @"append@[II"(i64* %all.1, i64 %return30)
+  br label %end77
+
+end77:                                            ; preds = %true76, %end61
+  %all.2 = phi i64* [ %output88, %true76 ], [ %all.1, %end61 ]
+  %build.4 = phi i8** [ %output85, %true76 ], [ %build.3, %end61 ]
+  %return90 = fcmp ogt double %return32, 0.000000e+00
+  br i1 %return90, label %true92, label %end93
+
+true92:                                           ; preds = %end77
+  %return95 = call i8* @"concat@SSS"(i8* getelementptr inbounds ([7 x i8], [7 x i8]* @7, i64 0, i64 0), i8* getelementptr inbounds ([6 x i8], [6 x i8]* @29, i64 0, i64 0))
+  %output96 = call i8** @"append@[SS"(i8** %build.4, i8* %return95)
+  %return99 = call i8* @"itoa@SI"(i64 %return34)
+  %return100 = call i8* @"concat@SSS:S"(i8* getelementptr inbounds ([7 x i8], [7 x i8]* @7, i64 0, i64 0), i8* getelementptr inbounds ([7 x i8], [7 x i8]* @30, i64 0, i64 0), i8* %return99)
+  %output101 = call i8** @"append@[SS"(i8** %output96, i8* %return100)
+  %output104 = call i64* @"append@[II"(i64* %all.2, i64 %return34)
+  br label %end93
+
+end93:                                            ; preds = %true92, %end77
+  %all.3 = phi i64* [ %output104, %true92 ], [ %all.2, %end77 ]
+  %build.5 = phi i8** [ %output101, %true92 ], [ %build.4, %end77 ]
+  %return106 = fcmp ogt double %return36, 0.000000e+00
+  br i1 %return106, label %true108, label %end109
+
+true108:                                          ; preds = %end93
+  %return111 = call i8* @"concat@SSS"(i8* getelementptr inbounds ([7 x i8], [7 x i8]* @7, i64 0, i64 0), i8* getelementptr inbounds ([6 x i8], [6 x i8]* @31, i64 0, i64 0))
+  %output112 = call i8** @"append@[SS"(i8** %build.5, i8* %return111)
+  %return115 = call i8* @"itoa@SI"(i64 %return38)
+  %return116 = call i8* @"concat@SSS:S"(i8* getelementptr inbounds ([7 x i8], [7 x i8]* @7, i64 0, i64 0), i8* getelementptr inbounds ([7 x i8], [7 x i8]* @32, i64 0, i64 0), i8* %return115)
+  %output117 = call i8** @"append@[SS"(i8** %output112, i8* %return116)
+  %output120 = call i64* @"append@[II"(i64* %all.3, i64 %return38)
+  br label %end109
+
+end109:                                           ; preds = %true108, %end93
+  %all.4 = phi i64* [ %output120, %true108 ], [ %all.3, %end93 ]
+  %build.6 = phi i8** [ %output117, %true108 ], [ %build.5, %end93 ]
+  %2 = icmp ne i64 %return40, 0
+  br i1 %2, label %true122, label %end123
+
+true122:                                          ; preds = %end109
+  %return125 = call i8* @"concat@SSS"(i8* getelementptr inbounds ([7 x i8], [7 x i8]* @7, i64 0, i64 0), i8* getelementptr inbounds ([12 x i8], [12 x i8]* @33, i64 0, i64 0))
+  %output126 = call i8** @"append@[SS"(i8** %build.6, i8* %return125)
+  br label %end123
+
+end123:                                           ; preds = %true122, %end109
+  %build.7 = phi i8** [ %output126, %true122 ], [ %build.6, %end109 ]
+  %return128 = call i64* @"sort@[I[I"(i64* %all.4)
+  %return129 = call i64 @"len@I[I"(i64* %return128)
+  br label %cond
+
+cond:                                             ; preds = %end143, %end123
+  %unique.0 = phi i64* [ getelementptr inbounds ([0 x i64], [0 x i64]* @22, i64 0, i64 0), %end123 ], [ %unique.1, %end143 ]
+  %__impl_foreach_index.0 = phi i64 [ 0, %end123 ], [ %output153, %end143 ]
+  %build.8 = phi i8** [ %build.7, %end123 ], [ %build.9, %end143 ]
+  %return132 = call i64 @"lt@III"(i64 %__impl_foreach_index.0, i64 %return129)
+  %3 = icmp ne i64 %return132, 0
+  br i1 %3, label %body, label %end
+
+body:                                             ; preds = %cond
+  %return135 = call i64* @"sort@[I[I"(i64* %all.4)
+  %return137 = call i64 @"getcomp@I[II"(i64* %return135, i64 %__impl_foreach_index.0)
+  %return140 = call i64 @"find@I[II"(i64* %unique.0, i64 %return137)
+  %return141 = call i64 @"lt@III"(i64 %return140, i64 0)
+  %4 = icmp ne i64 %return141, 0
+  br i1 %4, label %true142, label %end143
+
+true142:                                          ; preds = %body
+  %output146 = call i64* @"append@[II"(i64* %unique.0, i64 %return137)
+  %return149 = call i8* @"itoa@SI"(i64 %return137)
+  %return150 = call i8* @"concat@SSS"(i8* getelementptr inbounds ([7 x i8], [7 x i8]* @7, i64 0, i64 0), i8* %return149)
+  %output151 = call i8** @"append@[SS"(i8** %build.8, i8* %return150)
+  br label %end143
+
+end143:                                           ; preds = %true142, %body
+  %unique.1 = phi i64* [ %output146, %true142 ], [ %unique.0, %body ]
+  %build.9 = phi i8** [ %output151, %true142 ], [ %build.8, %body ]
+  %output153 = add i64 %__impl_foreach_index.0, 1
+  br label %cond
+}
+
+; Function Attrs: nounwind
+declare i8** @"append@[SS"(i8**, i8*) #1
+
+; Function Attrs: nounwind readnone
+declare i64 @"chi@IS"(i8*) #2
+
+; Function Attrs: nounwind readnone
+declare i8* @"concat@SSS"(i8*, i8*) #2
+
+; Function Attrs: nounwind readnone
+declare i64 @"neg@II"(i64) #2
+
+; Function Attrs: nounwind
+declare double @"detail@FIS"(i64, i8*) #1
+
+; Function Attrs: nounwind
+declare i64 @"detail@IIS"(i64, i8*) #1
+
+; Function Attrs: nounwind readnone
+declare i8* @"itoa@SI"(i64) #2
+
+; Function Attrs: nounwind readnone
+declare i8* @"concat@SSS:S"(i8*, i8*, i8*) #2
+
+; Function Attrs: nounwind
+declare i64* @"append@[II"(i64*, i64) #1
+
+; Function Attrs: nounwind
+declare i64* @"sort@[I[I"(i64*) #1
+
+; Function Attrs: nounwind readnone
+declare i64 @"len@I[I"(i64*) #2
+
+; Function Attrs: nounwind readnone
+declare i64 @"lt@III"(i64, i64) #2
+
+; Function Attrs: nounwind readnone
+declare i64 @"getcomp@I[II"(i64*, i64) #2
+
+; Function Attrs: nounwind
+declare i64 @"find@I[II"(i64*, i64) #1
+
+; Function Attrs: nounwind readnone
+declare i8* @"join@S[SS"(i8**, i8*) #2
+
+; Function Attrs: nounwind
+define void @cvex_OCLspecialize_ff(i8* %kernel_options) #1 {
+__llvm_entry:
+  %"<kernel_options>" = alloca i8*
+  store i8* %kernel_options, i8** %"<kernel_options>"
+  call void @"_cvex_OCLspecialize_ff@S"(i8** %"<kernel_options>")
+  %evalue = load i8*, i8** %"<kernel_options>"
+  %gvalue = call i8* @"_export@SSS"(i8* getelementptr inbounds ([15 x i8], [15 x i8]* @36, i64 0, i64 0), i8* %evalue) #3
+  store i8* %gvalue, i8** @kernel_options
+  ret void
+}
+
+declare i8* @"_export@SSS"(i8*, i8*)
+
+define void @__shader_default_arguments() {
+__llvm_entry:
+  call void @cvex_OCLspecialize_ff(i8* getelementptr inbounds ([1 x i8], [1 x i8]* @35, i64 0, i64 0))
+  ret void
+}
+
+attributes #0 = { alwaysinline nounwind }
+attributes #1 = { nounwind }
+attributes #2 = { nounwind readnone }
+attributes #3 = { nounwind readonly }
+
+!context = !{!0}
+!version = !{!1}
+!precision = !{!2}
+
+!0 = !{!"cvex"}
+!1 = !{!"22.0.521"}
+!2 = !{!"64"}
+
+;_code_end
