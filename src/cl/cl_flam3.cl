@@ -37,6 +37,15 @@
  /  Name:       CL FLAM3 "OPENCL" (From the CVEX code base as a starting point)
  /
  /  Comment:    OpenCL FLAM3
+ /
+ /              To take advantage of GPU parallelism, most, if not all, variations have been adapted to be GPU-friendly.
+ /              Where possible, they have been made branchless and include both a ground-truth implementation 
+ /              and a performance-oriented variant that relies exclusively on OpenCL `native_*()` functions.
+ /              Many mathematical blocks have also been rewritten using lighter-weight approximations better suited to GPU execution.
+ /
+ /              A kernels specialization mode is also provided, 
+ /              stripping away almost all unnecessary code and retaining only 
+ /              the functionality and execution paths required by the current configuration.
 */
 
 
@@ -1510,7 +1519,17 @@ static float2 CL_V_FAN2(
     sincos_fast(a, &sa, &ca);
 
     float2 v = (float2)(ca, sa);
+
+
+#ifdef USE_SPECIALIZE
+    #ifdef USE_F3C
+        return r * v.yx;
+    #else
+        return r * v;
+    #endif
+#else
     return r * (F3C ? v.yx : v);
+#endif
 }
 // ----------------------------
 // 035 VAR RINGS2
@@ -1834,10 +1853,26 @@ static float2 CL_V_CROSS(
 {
 
     float inxy = (in.x - in.y) * (in.x + in.y);
-#ifdef USE_NATIVE
-    float r = native_divide(w, select(Zeps(inxy), Zeps(fabs(inxy)), F3C));
+#ifdef USE_SPECIALIZE
+    #if USE_F3C
+        #ifdef USE_NATIVE
+            float r = native_divide(w, Zeps(fabs(inxy)));
+        #else
+            float r = w / Zeps(fabs(inxy));
+        #endif
+    #else
+        #ifdef USE_NATIVE
+            float r = native_divide(w, Zeps(inxy));
+        #else
+            float r = w / Zeps(inxy);
+        #endif
+    #endif
 #else
-    float r = w / select(Zeps(inxy), Zeps(fabs(inxy)), F3C);
+    #ifdef USE_NATIVE
+        float r = native_divide(w, select(Zeps(inxy), Zeps(fabs(inxy)), F3C));
+    #else
+        float r = w / select(Zeps(inxy), Zeps(fabs(inxy)), F3C);
+    #endif
 #endif
 
     return r * in;
@@ -2316,24 +2351,47 @@ static float2 CL_V_EDISC(
 #endif
 
     float xmax = Zeps((r1 + r2) * 0.5f);
-#ifdef USE_NATIVE
-    float t = native_sqrt(xmax - 1.0f);
-    float aa1 = native_log(xmax + t);
-    #ifdef USE_FMA
-        float aa2 = fma(-2.0f, (float)F3C, 1.0f) * acos(native_divide(in.x, xmax));
-    #else
-        float aa2 = (1.0f - 2.0f * (float)F3C) * acos(native_divide(in.x, xmax));
-    #endif
 
+#ifdef USE_SPECIALIZE
+    #ifdef USE_F3C
+        #ifdef USE_NATIVE
+            float t = native_sqrt(xmax - 1.0f);
+            float aa1 = native_log(xmax + t);
+            float aa2 = -acos(native_divide(in.x, xmax));
+        #else
+            float t = sqrt(xmax - 1.0f);
+            float aa1 = log(xmax + t);
+            float aa2 = -acos(in.x / xmax);
+        #endif
+    #else
+        #ifdef USE_NATIVE
+            float t = native_sqrt(xmax - 1.0f);
+            float aa1 = native_log(xmax + t);
+            float aa2 = acos(native_divide(in.x, xmax));
+        #else
+            float t = sqrt(xmax - 1.0f);
+            float aa1 = log(xmax + t);
+            float aa2 = acos(in.x / xmax);
+        #endif
+    #endif
 #else
-    float t = sqrt(xmax - 1.0f);
-    float aa1 = log(xmax + t);
-    #ifdef USE_FMA
-        float aa2 = fma(-2.0f, (float)F3C, 1.0f) * acos(in.x / xmax);
+    #ifdef USE_NATIVE
+        float t = native_sqrt(xmax - 1.0f);
+        float aa1 = native_log(xmax + t);
+        #ifdef USE_FMA
+            float aa2 = fma(-2.0f, (float)F3C, 1.0f) * acos(native_divide(in.x, xmax));
+        #else
+            float aa2 = (1.0f - 2.0f * (float)F3C) * acos(native_divide(in.x, xmax));
+        #endif
     #else
-        float aa2 = (1.0f - 2.0f * (float)F3C) * acos(in.x / xmax);
+        float t = sqrt(xmax - 1.0f);
+        float aa1 = log(xmax + t);
+        #ifdef USE_FMA
+            float aa2 = fma(-2.0f, (float)F3C, 1.0f) * acos(in.x / xmax);
+        #else
+            float aa2 = (1.0f - 2.0f * (float)F3C) * acos(in.x / xmax);
+        #endif
     #endif
-
 #endif
 
 #ifdef USE_NATIVE
@@ -2431,8 +2489,16 @@ static float2 CL_V_ESCHER(
     float vc = 0.5f * (1.0f + ceb);
     float vd = 0.5f * seb;
 
+#ifdef USE_SPECIALIZE
+    #ifdef USE_F3C
+        float aa = ATAN(in.yx);
+    #else
+        float aa = ATAN(in);
+    #endif
+#else
     float2 _in = F3C ? in.yx : in;
     float aa = ATAN(_in);
+#endif
 
 #ifdef USE_FMA
     float exp_arg = fma(vc, lnr, -vd * aa);
@@ -3060,19 +3126,48 @@ static float2 CL_V_SIN(
     const int F3C
     )
 {
-    float2 xy = in * (F3C ? 1.0f : (float)M_PI_2);
 
-    #ifdef USE_NATIVE
-    return w * (float2)(
-        native_sin(xy.x) * cosh(xy.y),
-        native_cos(xy.x) * sinh(xy.y)
-    );
+#ifdef USE_SPECIALIZE
+    #ifdef USE_F3C
+        #ifdef USE_NATIVE
+            return w * (float2)(
+                native_sin(in.x) * cosh(in.y),
+                native_cos(in.x) * sinh(in.y)
+            );
+        #else
+            return w * (float2)(
+                sin(in.x) * cosh(in.y),
+                cos(in.x) * sinh(in.y)
+            );
+        #endif
     #else
-    return w * (float2)(
-        sin(xy.x) * cosh(xy.y),
-        cos(xy.x) * sinh(xy.y)
-    );
+        float2 xy = in * (float)M_PI_2;
+        #ifdef USE_NATIVE
+            return w * (float2)(
+                native_sin(xy.x) * cosh(xy.y),
+                native_cos(xy.x) * sinh(xy.y)
+            );
+        #else
+            return w * (float2)(
+                sin(xy.x) * cosh(xy.y),
+                cos(xy.x) * sinh(xy.y)
+            );
+        #endif
     #endif
+#else
+    float2 xy = in * (F3C ? 1.0f : (float)M_PI_2);
+    #ifdef USE_NATIVE
+        return w * (float2)(
+            native_sin(xy.x) * cosh(xy.y),
+            native_cos(xy.x) * sinh(xy.y)
+        );
+    #else
+        return w * (float2)(
+            sin(xy.x) * cosh(xy.y),
+            cos(xy.x) * sinh(xy.y)
+        );
+    #endif
+#endif
 }
 // ----------------------------
 // 083 VAR COS
@@ -3083,19 +3178,48 @@ static float2 CL_V_COS(
     const int F3C
     )
 {
-    float2 xy = in * (F3C ? 1.0f : (float)M_PI_2);
 
-    #ifdef USE_NATIVE
-    return w * (float2)(
-        native_cos(xy.x)  * cosh(xy.y),
-        -native_sin(xy.x) * sinh(xy.y)
-    );
+#ifdef USE_SPECIALIZE
+    #ifdef USE_F3C
+        #ifdef USE_NATIVE
+            return w * (float2)(
+                native_cos(in.x)  * cosh(in.y),
+                -native_sin(in.x) * sinh(in.y)
+            );
+        #else
+            return w * (float2)(
+                cos(in.x)  * cosh(in.y),
+                -sin(in.x) * sinh(in.y)
+            );
+        #endif
     #else
-    return w * (float2)(
-        cos(xy.x)  * cosh(xy.y),
-        -sin(xy.x) * sinh(xy.y)
-    );
+        float2 xy = in * (float)M_PI_2;
+        #ifdef USE_NATIVE
+            return w * (float2)(
+                native_cos(xy.x)  * cosh(xy.y),
+                -native_sin(xy.x) * sinh(xy.y)
+            );
+        #else
+            return w * (float2)(
+                cos(xy.x)  * cosh(xy.y),
+                -sin(xy.x) * sinh(xy.y)
+            );
+        #endif
     #endif
+#else
+    float2 xy = in * (F3C ? 1.0f : (float)M_PI_2);
+    #ifdef USE_NATIVE
+        return w * (float2)(
+            native_cos(xy.x)  * cosh(xy.y),
+            -native_sin(xy.x) * sinh(xy.y)
+        );
+    #else
+        return w * (float2)(
+            cos(xy.x)  * cosh(xy.y),
+            -sin(xy.x) * sinh(xy.y)
+        );
+    #endif
+#endif
 }
 // ----------------------------
 // 084 VAR TAN
@@ -3107,6 +3231,38 @@ static float2 CL_V_TAN(
     )
 {
 
+#ifdef USE_SPECIALIZE
+    #ifdef USE_F3C
+        float tansin, tancos;
+        sincos_fast(2.0f * in.x, &tansin, &tancos);
+
+        float iny2 = 2.0f * in.y;
+        float tansinh = sinh(iny2);
+        float tancosh = cosh(iny2);
+        #ifdef USE_NATIVE
+            float den = w * native_recip(Zeps(tancos + tancosh));
+        #else
+            float den = w / Zeps(tancos + tancosh);
+        #endif
+            return den * (float2)(tansin, tansinh);
+    #else
+        float2 xy = in * (float)M_PI_2;
+
+        #ifdef USE_NATIVE
+            float den = native_divide(w, Zeps(native_cos(xy.x) + cosh(xy.y)));
+            return den * (float2)(
+                native_sin(xy.x), 
+                sinh(xy.y)
+            );
+        #else
+            float den = w / Zeps(cos(xy.x) + cosh(xy.y));
+            return den * (float2)(
+                sin(xy.x), 
+                sinh(xy.y)
+            );
+        #endif
+    #endif
+#else
     if(F3C){
         float tansin, tancos;
         sincos_fast(2.0f * in.x, &tansin, &tancos);
@@ -3138,6 +3294,7 @@ static float2 CL_V_TAN(
         );
     #endif
     }
+#endif
 }
 // ----------------------------
 // 085 VAR SEC
@@ -3149,6 +3306,26 @@ static float2 CL_V_SEC(
     )
 {
 
+#ifdef USE_SPECIALIZE
+    #ifdef USE_F3C
+        float secsin, seccos;
+        sincos_fast(in.x, &secsin, &seccos);
+
+        float secsinh = sinh(in.y);
+        float seccosh = cosh(in.y);
+        float2 xy2 = in * 2.0f;
+    #else
+        float2 xy = in * (float)M_PI;
+
+        float secsin, seccos;
+        sincos_fast(xy.x, &secsin, &seccos);
+
+        float secsinh = sinh(xy.y);
+        float seccosh = cosh(xy.y);
+        float2 xy2 = xy * 2.0f;
+    #endif
+
+#else
     float2 xy = in * (F3C ? 1.0f : (float)M_PI);
 
     float secsin, seccos;
@@ -3157,6 +3334,7 @@ static float2 CL_V_SEC(
     float secsinh = sinh(xy.y);
     float seccosh = cosh(xy.y);
     float2 xy2 = xy * 2.0f;
+#endif
 
 #ifdef USE_NATIVE
     float den = w * (native_divide(2.0f, Zeps(native_cos(xy2.x) + cosh(xy2.y))));
@@ -3179,6 +3357,25 @@ static float2 CL_V_CSC(
     )
 {
 
+#ifdef USE_SPECIALIZE
+    #ifdef USE_F3C
+        float cscsin, csccos;
+        sincos_fast(in.x, &cscsin, &csccos);
+
+        float cscsinh = sinh(in.y);
+        float csccosh = cosh(in.y);
+        float2 xy2 = in * 2.0f;
+    #else
+        float2 xy = in * (float)M_PI_2;
+
+        float cscsin, csccos;
+        sincos_fast(xy.x, &cscsin, &csccos);
+
+        float cscsinh = sinh(xy.y);
+        float csccosh = cosh(xy.y);
+        float2 xy2 = xy * 2.0f;
+    #endif
+#else
     float2 xy = in * (F3C ? 1.0f : (float)M_PI_2);
 
     float cscsin, csccos;
@@ -3187,6 +3384,7 @@ static float2 CL_V_CSC(
     float cscsinh = sinh(xy.y);
     float csccosh = cosh(xy.y);
     float2 xy2 = xy * 2.0f;
+#endif
 
 #ifdef USE_NATIVE
     float den = native_divide(w * 2.0f, Zeps(cosh(xy2.y) - native_cos(xy2.x)));
@@ -3211,6 +3409,23 @@ static float2 CL_V_COT(
     )
 {
 
+#ifdef USE_SPECIALIZE
+    #ifdef USE_F3C
+        float cotsin, cotcos;
+        sincos_fast(in.x, &cotsin, &cotcos);
+
+        float cotsinh = sinh(in.y);
+        float cotcosh = cosh(in.y);
+    #else
+        float2 xy = in * (float)M_PI_2;
+
+        float cotsin, cotcos;
+        sincos_fast(xy.x, &cotsin, &cotcos);
+
+        float cotsinh = sinh(xy.y);
+        float cotcosh = cosh(xy.y);
+    #endif
+#else
     float2 xy = in * (F3C ? 2.0f : (float)M_PI_2);
 
     float cotsin, cotcos;
@@ -3218,6 +3433,7 @@ static float2 CL_V_COT(
 
     float cotsinh = sinh(xy.y);
     float cotcosh = cosh(xy.y);
+#endif
 
 #ifdef USE_NATIVE
     float den = native_divide(w, (cotcosh - cotcos));
@@ -3225,11 +3441,25 @@ static float2 CL_V_COT(
     float den = w / (cotcosh - cotcos);
 #endif
 
+#ifdef USE_SPECIALIZE
+    #ifdef USE_F3C
+        return den * (float2)(
+            cotsin, 
+            -cotsinh
+        );
+    #else
+        return den * (float2)(
+            cotsin, 
+            cotsinh
+        );
+    #endif
+#else
     float y_sign = F3C ? -1.0f : 1.0f;
-
     return den * (float2)(
         cotsin, 
-        y_sign * cotsinh);
+        y_sign * cotsinh
+    );
+#endif
 }
 // ----------------------------
 // 088 VAR SINH
@@ -3241,6 +3471,23 @@ static float2 CL_V_SINH(
     )
 {
 
+#ifdef USE_SPECIALIZE
+    #ifdef USE_F3C
+        float sinhsin, sinhcos;
+        sincos_fast(in.y, &sinhsin, &sinhcos);
+
+        float sinhsinh = sinh(in.x);
+        float sinhcosh = cosh(in.x);
+    #else
+        float2 xy = in * (float)M_PI_4;
+
+        float sinhsin, sinhcos;
+        sincos_fast(xy.y, &sinhsin, &sinhcos);
+
+        float sinhsinh = sinh(xy.x);
+        float sinhcosh = cosh(xy.x);
+    #endif
+#else
     float2 xy = in * (F3C ? 1.0f : (float)M_PI_4);
 
     float sinhsin, sinhcos;
@@ -3248,6 +3495,7 @@ static float2 CL_V_SINH(
 
     float sinhsinh = sinh(xy.x);
     float sinhcosh = cosh(xy.x);
+#endif
 
     return w * (float2)(
         sinhsinh * sinhcos, 
@@ -3264,6 +3512,23 @@ static float2 CL_V_COSH(
     )
 {
 
+#ifdef USE_SPECIALIZE
+    #ifdef USE_F3C
+        float coshsin, coshcos;
+        sincos_fast(in.y, &coshsin, &coshcos);
+
+        float coshsinh = sinh(in.x);
+        float coshcosh = cosh(in.x);
+    #else
+        float2 xy = in * (float)M_PI_2;
+
+        float coshsin, coshcos;
+        sincos_fast(xy.y, &coshsin, &coshcos);
+
+        float coshsinh = sinh(xy.x);
+        float coshcosh = cosh(xy.x);
+    #endif
+#else
     float2 xy = in * (F3C ? 1.0f : (float)M_PI_2);
 
     float coshsin, coshcos;
@@ -3271,6 +3536,7 @@ static float2 CL_V_COSH(
 
     float coshsinh = sinh(xy.x);
     float coshcosh = cosh(xy.x);
+#endif
 
     return w * (float2)(
         coshcosh * coshcos, 
@@ -3287,6 +3553,23 @@ static float2 CL_V_TANH(
     )
 {
 
+#ifdef USE_SPECIALIZE
+    #ifdef USE_F3C
+        float tanhsin, tanhcos;
+        sincos_fast(in.y, &tanhsin, &tanhcos);
+
+        float tanhsinh = sinh(in.x);
+        float tanhcosh = cosh(in.x);
+    #else
+        float2 xy = in * (float)M_PI_2;
+
+        float tanhsin, tanhcos;
+        sincos_fast(xy.y, &tanhsin, &tanhcos);
+
+        float tanhsinh = sinh(xy.x);
+        float tanhcosh = cosh(xy.x);
+    #endif
+#else
     float2 xy = in * (F3C ? 2.0f : (float)M_PI_2);
 
     float tanhsin, tanhcos;
@@ -3294,6 +3577,7 @@ static float2 CL_V_TANH(
 
     float tanhsinh = sinh(xy.x);
     float tanhcosh = cosh(xy.x);
+#endif
 
 #ifdef USE_NATIVE
     float den = native_recip(Zeps(tanhcos + tanhcosh));
@@ -3313,6 +3597,35 @@ static float2 CL_V_SECH(
     )
 {
     
+#ifdef USE_SPECIALIZE
+    #ifdef USE_F3C
+        float sechsin, sechcos;
+        sincos_fast(in.y, &sechsin, &sechcos);
+
+        float sechsinh = sinh(in.x);
+        float sechcosh = cosh(in.x);
+
+        #ifdef USE_NATIVE
+            float den = native_divide(w * 2.0f, Zeps(native_cos(2.0f * in.y) + cosh(2.0f * in.x)));
+        #else
+            float den = w * 2.0f / Zeps(cos(2.0f * in.y) + cosh(2.0f * in.x));
+        #endif
+    #else
+        float2 xy = in * (float)M_PI_4;
+
+        float sechsin, sechcos;
+        sincos_fast(xy.y, &sechsin, &sechcos);
+
+        float sechsinh = sinh(xy.x);
+        float sechcosh = cosh(xy.x);
+
+        #ifdef USE_NATIVE
+            float den = native_divide(w * 2.0f, Zeps(native_cos(2.0f * xy.y) + cosh(2.0f * xy.x)));
+        #else
+            float den = w * 2.0f / Zeps(cos(2.0f * xy.y) + cosh(2.0f * xy.x));
+        #endif
+    #endif
+#else
     float2 xy = in * (F3C ? 1.0f : (float)M_PI_4);
 
     float sechsin, sechcos;
@@ -3321,18 +3634,33 @@ static float2 CL_V_SECH(
     float sechsinh = sinh(xy.x);
     float sechcosh = cosh(xy.x);
 
-#ifdef USE_NATIVE
-    float den = native_divide(w * 2.0f, Zeps(native_cos(2.0f * xy.y) + cosh(2.0f * xy.x)));
-#else
-    float den = w * 2.0f / Zeps(cos(2.0f * xy.y) + cosh(2.0f * xy.x));
+    #ifdef USE_NATIVE
+        float den = native_divide(w * 2.0f, Zeps(native_cos(2.0f * xy.y) + cosh(2.0f * xy.x)));
+    #else
+        float den = w * 2.0f / Zeps(cos(2.0f * xy.y) + cosh(2.0f * xy.x));
+    #endif
 #endif
 
+#ifdef USE_SPECIALIZE
+    #ifdef USE_F3C
+        return den * (float2)(
+            sechcos * sechcosh, 
+            -(sechsin * sechsinh)
+        );
+    #else
+        return den * (float2)(
+            sechcos * sechcosh, 
+            sechsin * sechsinh
+        );
+    #endif
+#else
     float y_sign = F3C ? -1.0f : 1.0f;
 
     return den * (float2)(
         sechcos * sechcosh, 
         y_sign * sechsin * sechsinh
     );
+#endif
 }
 // ----------------------------
 // 092 VAR CSCH
@@ -3344,9 +3672,28 @@ static float2 CL_V_CSCH(
     )
 {
     
-    float2 xy = in * (F3C ? 1.0f : (float)M_PI_4);
+#ifdef USE_SPECIALIZE
+    #ifdef USE_F3C
+        float cschsin, cschcos;
+        sincos_fast(in.y, &cschsin, &cschcos);
 
-    float2 in2 = 2.0f * xy;
+        float cschsinh = sinh(in.x);
+        float cschcosh = cosh(in.x);
+
+        float2 in2 = 2.0f * in;
+    #else
+        float2 xy = in * (float)M_PI_4;
+
+        float cschsin, cschcos;
+        sincos_fast(xy.y, &cschsin, &cschcos);
+
+        float cschsinh = sinh(xy.x);
+        float cschcosh = cosh(xy.x);
+
+        float2 in2 = 2.0f * xy;
+    #endif
+#else
+    float2 xy = in * (F3C ? 1.0f : (float)M_PI_4);
 
     float cschsin, cschcos;
     sincos_fast(xy.y, &cschsin, &cschcos);
@@ -3354,18 +3701,35 @@ static float2 CL_V_CSCH(
     float cschsinh = sinh(xy.x);
     float cschcosh = cosh(xy.x);
 
+    float2 in2 = 2.0f * xy;
+#endif
+
 #ifdef USE_NATIVE
     float den = native_divide(w * 2.0f, Zeps(cosh(in2.x) - native_cos(in2.y)));
 #else
     float den = w * 2.0f / Zeps(cosh(in2.x) - cos(in2.y));
 #endif
 
+#ifdef USE_SPECIALIZE
+    #ifdef USE_F3C
+        return den * (float2)(
+            cschsinh * cschcos, 
+            -(cschcosh * cschsin)
+        );
+    #else
+        return den * (float2)(
+            cschsinh * cschcos, 
+            cschcosh * cschsin
+        );
+    #endif
+#else
     float y_sign = F3C ? -1.0f : 1.0f;
 
     return den * (float2)(
         cschsinh * cschcos, 
         y_sign * cschcosh * cschsin
     );
+#endif
 }
 // ----------------------------
 // 093 VAR COTH
@@ -3377,6 +3741,23 @@ static float2 CL_V_COTH(
     )
 {
 
+#ifdef USE_SPECIALIZE
+    #ifdef USE_F3C
+        float cothsin, cothcos;
+        sincos_fast(in.y, &cothsin, &cothcos);
+
+        float cothsinh = sinh(in.x);
+        float cothcosh = cosh(in.x);
+    #else
+        float2 xy = in * (float)M_PI_2;
+
+        float cothsin, cothcos;
+        sincos_fast(xy.y, &cothsin, &cothcos);
+
+        float cothsinh = sinh(xy.x);
+        float cothcosh = cosh(xy.x);
+    #endif
+#else
     float2 xy = in * (F3C ? 2.0f : (float)M_PI_2);
 
     float cothsin, cothcos;
@@ -3384,6 +3765,8 @@ static float2 CL_V_COTH(
 
     float cothsinh = sinh(xy.x);
     float cothcosh = cosh(xy.x);
+#endif
+
 #ifdef USE_NATIVE
     float den = native_divide(w, Zeps(cothcosh - cothcos));
 #else
@@ -3524,6 +3907,44 @@ static float2 CL_V_CURVE(
     )
 {
 
+#ifdef USE_SPECIALIZE
+    #ifdef USE_F3C
+        #ifdef USE_NATIVE
+
+            float2 l = native_recip(fmax(lenght * lenght, 1e-20f));
+
+            #ifdef USE_FMA
+                return w * fma(amplitude, native_exp(-in.yx * in.yx * l), in);
+            #else
+                return w * (in + amplitude * native_exp(-in.yx * in.yx * l));
+            #endif
+        #else
+
+            float2 l = 1.0f / fmax((lenght * lenght), 1e-20f);
+
+            #ifdef USE_FMA
+                return w * fma(amplitude, exp(-in.yx * in.yx * l), in);
+            #else
+                return w * (in + amplitude * exp(-in.yx * in.yx * l));
+            #endif
+        #endif
+    #else
+        #ifdef USE_NATIVE
+            #ifdef USE_FMA
+                return w * fma(amplitude, native_exp(native_divide(-in.yx * in.yx, Zeps(lenght))), in);
+            #else
+                return w * (in + amplitude * native_exp(native_divide(-in.yx * in.yx, Zeps(lenght))));
+            #endif
+        #else
+            #ifdef USE_FMA
+                return w * fma(amplitude, exp(-in.yx * in.yx / Zeps(lenght)), in);
+            #else
+                return w * (in + amplitude * exp(-in.yx * in.yx / Zeps(lenght)));
+            #endif
+        #endif
+    #endif
+
+#else
     if(F3C){
     #ifdef USE_NATIVE
 
@@ -3561,6 +3982,7 @@ static float2 CL_V_CURVE(
         #endif
     #endif
     }
+#endif
 }
 // ----------------------------
 // 098 VAR PERSPECTIVE
