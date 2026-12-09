@@ -1014,7 +1014,7 @@
                     type    ordinal
                     nolabel
                     joinnext
-                    default { "0" }
+                    default { "65" }
                     help    "Select a pre variation type"
                     menu usetokenvalue {
                         "65"    "Pre_Blur                                "

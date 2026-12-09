@@ -887,7 +887,7 @@
                     type    ordinal
                     nolabel
                     joinnext
-                    default { "0" }
+                    default { "65" }
                     help    "Select a pre variation type"
                     menu usetokenvalue {
                         "65"    "Pre_Blur                                "
@@ -6074,7 +6074,7 @@
                     label   "modes"
                     type    string
                     default { "32" }
-                    help    "<h2>[Icon:DATATYPES/vex] [Icon:DATATYPES/float_32] [Icon:DATATYPES/float_64] Cvex precision</h2>Switch between the default Single Precision (<i><b>32-bit</b></i>)<br/>or Double Precision (<i><b>64-bit</b></i>).<br/><br/><b>64-bit</b> Double Precision will be really, really slow.<br/>I repeat: <b>really, really slow</b>.<br/><br/>Always use the default <b>32-bit</b> unless you notice some major artifacts and you truly love the fractal Flame you are working on.<br/><br/>When switching to Double Precision (<i><b>64-bit</b></i>) for the very first time,<br/>it will Re-Compile all FLAM3H™ Cvex nodes. Depending on your PC configuration it can take up to <b>1</b>(<i>one</i>) minute.<br/><br/>It is a one time compile process.<br/>"
+                    help    "<h2>[Icon:NETWORKS/vop] Cvex precision [Icon:DATATYPES/float_32] [Icon:DATATYPES/float_64]</h2>Switch between the default Single Precision (<i><b>32-bit</b></i>)<br/>or Double Precision (<i><b>64-bit</b></i>).<br/><br/><b>64-bit</b> Double Precision will be really, really slow.<br/>I repeat: <b>really, really slow</b>.<br/><br/>Always use the default <b>32-bit</b> unless you notice some major artifacts and you truly love the fractal Flame you are working on.<br/><br/>When switching to Double Precision (<i><b>64-bit</b></i>) for the very first time,<br/>it will Re-Compile all FLAM3H™ Cvex nodes. Depending on your PC configuration it can take up to <b>1</b>(<i>one</i>) minute.<br/><br/>It is a one time compile process.<br/>"
                     menu {
                         "32"    "![opdef:/alexnardini::Sop/FLAM3H?icon_optionStarWhiteSVG.svg]32-bit (SP)       "
                         "64"    "64-bit (DP)"
