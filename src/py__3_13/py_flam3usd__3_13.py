@@ -289,7 +289,7 @@ class f3h_web:
     FRACT_WEB_GIT: Final = 'https://github.com/mfeemster/fractorium/tree/master'
     FRACT_HEADING_GIT: Final = 'Fractorium github'
     FRACT_KEY_SITE: Final = 'fractweb'
-    FRACT_WEB_SITE: Final = 'http://fractorium.com/'
+    FRACT_WEB_SITE: Final = 'https://mfeemster.github.io/fractorium-site/'
     FRACT_HEADING_SITE: Final = 'Fractorium web'
     
 
