@@ -14633,6 +14633,8 @@ class in_flame
         Returns:
             (str): value cleaned up from invalid characters
         """  
+        _is_integer: Callable[[float], bool] = float.is_integer
+        
         try:
             float(val)
             
@@ -14651,10 +14653,10 @@ class in_flame
             else:
                 if key_name is not None: print(f"Warning:\nIN xml key: {key_name} -> NOT A VALUE (Corrected)\n")
                 
-                return new_val
+                return str(int(float(new_val))) if _is_integer(float(new_val)) else new_val
             
         else:
-            return val
+            return str(int(float(val))) if _is_integer(float(val)) else val
 
 
     @staticmethod
