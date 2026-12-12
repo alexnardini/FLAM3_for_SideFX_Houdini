@@ -51,6 +51,25 @@ They are all available in this Github repository.
 <br>
 <br>
 
+## <img width="24" height="24" src="./icons/iconSVGR.svg" /> [<ins>v2.3.01 indie</ins>](https://github.com/alexnardini/FLAM3_for_SideFX_Houdini/releases/tag/v2.3.01)  ##
+
+#### FLAM3H™ v2.3.01 indie -> H22.0 UP</br>FLAM3H™ v2.2.47 indie -> H21.0</br>FLAM3H™ v2.2.13 indie -> H20.5</br>FLAM3H™ v1.9.89 indie -> H19.0 to H20 ####
+
+**Known Issue (Houdini 22.0)**: <i>`an issue in H22.0 allows parameters with a range set (unlocked) to spontaneously alter their slider ranges, affecting the UI/UX. This has been logged with SideFX` ( <u>**`#159157`**</u> ). `Development on the H22.0 branch continues. For immediate stability, please use FLAM3H™ for H21.0 version.`</i>
+
+- **Fix**: Java-based editors store almost every numeric field internally as a double (floating point) and serialize them out as "100.0" or "1.0" when saving XML. By contrast, FLAM3H™ Python parsers strictly map **quality** and others to integer types ( **`int()`** ), which caused FLAM3H™ Python parsers to crash ( **`value error`**) on the decimal point. It is now fixed.
+
+
+
+<br>
+<br>
+
+
+
+
+
+
+
 ## <img width="24" height="24" src="./icons/iconSVGR.svg" /> [<ins>v2.3.00 indie</ins>](https://github.com/alexnardini/FLAM3_for_SideFX_Houdini/releases/tag/v2.3.00)  ##
 
 _This is a re-release of the same version with some minor improvements that did not make it in the first attempt_.
