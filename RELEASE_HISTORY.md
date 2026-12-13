@@ -51,6 +51,28 @@ They are all available in this Github repository.
 <br>
 <br>
 
+## <img width="24" height="24" src="./icons/iconSVGR.svg" /> [<ins>v2.3.05 indie</ins>](https://github.com/alexnardini/FLAM3_for_SideFX_Houdini/releases/tag/v2.3.05)  ##
+
+#### FLAM3H™ v2.3.05 indie -> H22.0 UP</br>FLAM3H™ v2.2.51 indie -> H21.0</br>FLAM3H™ v2.2.17 indie -> H20.5</br>FLAM3H™ v1.9.89 indie -> H19.0 to H20 ####
+
+**Known Issue (Houdini 22.0)**: <i>`an issue in H22.0 allows parameters with a range set (unlocked) to spontaneously alter their slider ranges, affecting the UI/UX. This has been logged with SideFX` ( <u>**`#159157`**</u> ). `Development on the H22.0 branch continues. For immediate stability, please use FLAM3H™ for H21.0 version.`</i>
+
+- **New**: Added a shared XML parser factory with explicit security policy when loading XML files.
+- **Fix**: Better handling for when we are loading a flame preset with no palette data ( _F3H module py3.7 was already handling it correctly so I lost along the way ;)_ )
+- **Fix**: Guarded a possible ZeroDivisionError when only one color is present in the loaded JSON palette preset.
+- **Fix**: fixed a check inside in_util_make_PRE and in_util_make_POST.
+
+
+
+<br>
+<br>
+
+
+
+
+
+
+
 ## <img width="24" height="24" src="./icons/iconSVGR.svg" /> [<ins>v2.3.01 indie</ins>](https://github.com/alexnardini/FLAM3_for_SideFX_Houdini/releases/tag/v2.3.01)  ##
 
 #### FLAM3H™ v2.3.01 indie -> H22.0 UP</br>FLAM3H™ v2.2.47 indie -> H21.0</br>FLAM3H™ v2.2.13 indie -> H20.5</br>FLAM3H™ v1.9.89 indie -> H19.0 to H20 ####
