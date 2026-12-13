@@ -14006,6 +14006,7 @@ class in_flame
         
         if self.isvalidtree:
             assert self.flame is not None
+            
             try: palette_attrib: Union[dict, None] = self.flame[idx].find(key).attrib
             except: palette_attrib: Union[dict, None] = None
 
@@ -17606,7 +17607,7 @@ class in_flame_utils
             if flashmessage:
                 _MSG = f"CP ERROR from the Clipboard"
                 flam3h_general_utils.flash_message(node, _MSG)
-                flam3h_general_utils.set_status_msg(f"{node.name()}: {_MSG}. The loaded Palette data has invalid HEX values.", "WARN")
+                flam3h_general_utils.set_status_msg(f"{node.name()}: {_MSG}. The loaded Palette data has invalid HEX values or no HEX values at all.", "WARN")
             else:
                 if attempt_from_clipboard: _MSG: str = "\nFlame IN Clipboard: The loaded Flame preset's Palette has invalid HEX values."
                 else: _MSG: str = "\nFlame IN: The loaded Flame preset's Palette has invalid HEX values."

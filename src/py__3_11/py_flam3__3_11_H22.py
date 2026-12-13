@@ -15985,7 +15985,11 @@ class in_flame
         
         if self.isvalidtree:
             assert self.flame is not None
-            palette_attrib: dict | None = self.flame[idx].find(key).attrib
+            
+            try:
+                palette_attrib: dict | None = self.flame[idx].find(key).attrib
+            except AttributeError:
+                palette_attrib: dict | None = None
             
             if palette_attrib is not None:
                 
@@ -20094,7 +20098,7 @@ class in_flame_utils
             flam3h_general_utils.flash_message(node, _MSG)
             
         # This always
-        _FULL_MSG = f"{node.name()}: {_MSG}. The loaded Palette data has invalid HEX values."
+        _FULL_MSG = f"{node.name()}: {_MSG}. The loaded Palette data has invalid HEX values or no HEX values at all."
         flam3h_general_utils.set_status_msg(_FULL_MSG, "WARN")
         print(_FULL_MSG)
             
