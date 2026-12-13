@@ -106,7 +106,7 @@ import toolutils
 
 # Set some HDA infos
 __v__ = 2
-__version__ = "2.3.01"
+__version__ = "2.3.05"
 __status__  = "Production"
 # Note:
 # The intgers contained into this __h_versions__ tuple must be Houdini version numbers composed of 3 digits:
@@ -230,7 +230,7 @@ import toolutils
 
 # Set some HDA infos
 __v__ = 2
-__version__ = "2.2.47"
+__version__ = "2.2.51"
 __status__  = "Production"
 # Note:
 # The intgers contained into this __h_versions__ tuple must be Houdini version numbers composed of 3 digits:
@@ -344,7 +344,7 @@ import toolutils
 
 # Set some HDA infos
 __v__ = 2
-__version__ = "2.2.13"
+__version__ = "2.2.17"
 __status__  = "Production"
 # Note:
 # The intgers contained into this __h_versions__ tuple must be Houdini version numbers composed of 3 digits:
