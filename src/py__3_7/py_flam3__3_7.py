@@ -13044,7 +13044,7 @@ class _xml
             xmlfile (str): The XML full file path name to evaluate
         """     
         self._xml: str = xmlfile
-        self._tree: lxmlET._ElementTree = lxmlET.parse(xmlfile)
+        self._tree: lxmlET._ElementTree = lxmlET.parse(xmlfile, parser=_xml_tree.xml_parser())
 
 
     # CLASS: PROPERTIES
@@ -13101,6 +13101,7 @@ class _xml_tree:
 class _xml_tree
 
 @STATICMETHODS
+* xml_parser() -> lxmlET.XMLParser:
 * xmlfile_root_chk(xmlfile: Union[str, None], clipboard: bool = False) -> Union[str, None]:
 * xmlfile_isvalidtree_chk(xmlfile: str) -> bool:
 
@@ -13127,19 +13128,39 @@ class _xml_tree
         self._xmlfile_data_clipboard: Union[str, None] = self.xmlfile_root_chk(self._xmlfile, True)
         self._isvalidtree: bool = self.xmlfile_isvalidtree_chk(self._xmlfile)
         if self._xmlfile_data_clipboard is not None:
-            self._tree = lxmlET.ElementTree(lxmlET.fromstring(self._xmlfile_data_clipboard)) # type: ignore
+            self._tree = lxmlET.ElementTree(lxmlET.fromstring(self._xmlfile_data_clipboard, parser=self.xml_parser())) # type: ignore
             self._isvalidtree = True
         elif self._xmlfile_data is not None:
-            self._tree = lxmlET.ElementTree(lxmlET.fromstring(self._xmlfile_data)) # type: ignore
+            self._tree = lxmlET.ElementTree(lxmlET.fromstring(self._xmlfile_data, parser=self.xml_parser())) # type: ignore
             self._isvalidtree = True
         else:
             if self._isvalidtree:
-                self._tree = lxmlET.parse(xmlfile) # type: ignore
+                self._tree = lxmlET.parse(xmlfile, parser=self.xml_parser()) # type: ignore
                 
         # This not private as its cheaper to have it evaluate from this parent class.
         self._name: tuple = self.get_name()
         self._plugins: tuple = self.get_name(XML_FLAME_PLUGINS)
         self._sw_version: tuple = self.get_name(XML_FLAME_VERSION) # type: ignore
+
+
+    @staticmethod
+    def xml_parser() -> lxmlET.XMLParser:
+        """Build a XML Parser for explicit security policy.</br>
+        This must be used everytime we load XML data.</br>
+
+        Args:
+            None:
+            
+        Returns:
+            (lxmlET.XMLParser): a parser with explicit security policy.
+        """
+        return lxmlET.XMLParser(
+            resolve_entities = False, 
+            no_network = True, 
+            load_dtd = False, 
+            recover = False, 
+            huge_tree = False, 
+        )
 
 
     @staticmethod
@@ -13159,14 +13180,17 @@ class _xml_tree
         Returns:
             (Union[str, None]): A new flame preset data valid to be loaded in.
         """
+        
+        parser: lxmlET.XMLParser = _xml_tree.xml_parser()
+        
         try:
             if clipboard:
                 if xmlfile is not None:
-                    tree = lxmlET.ElementTree(lxmlET.fromstring(xmlfile)) # type: ignore
+                    tree = lxmlET.ElementTree(lxmlET.fromstring(xmlfile, parser=parser)) # type: ignore
                 else:
-                    tree = lxmlET.parse(xmlfile) # type: ignore
+                    tree = lxmlET.parse(xmlfile, parser=_xml_tree.xml_parser()) # type: ignore
             else:
-                tree = lxmlET.parse(xmlfile) # type: ignore
+                tree = lxmlET.parse(xmlfile, parser=_xml_tree.xml_parser()) # type: ignore
                 
             root = tree.getroot()
             root_tag = root.tag.lower()
@@ -13206,7 +13230,7 @@ class _xml_tree
             (bool): True if it is a valid flame preset data or False if Not
         """
         try:
-            tree = lxmlET.parse(xmlfile) # type: ignore
+            tree = lxmlET.parse(xmlfile, parser=_xml_tree.xml_parser()) # type: ignore
             if isinstance(tree, lxmlET.ElementTree): # type: ignore
                 root = tree.getroot()
                 if XML_VALID_FLAMES_ROOT_TAG in root.tag.lower():
@@ -14809,7 +14833,7 @@ class in_flame_utils
         Returns:
             (bool): attempt_to_load_from_clipboard ( bool ): Is it a Chaotica's flame preset ? True or False.
         """ 
-        try: tree = lxmlET.parse(xml) # type: ignore
+        try: tree = lxmlET.parse(xml, parser=_xml_tree.xml_parser()) # type: ignore
         except: tree = None
               
         if tree is not None:
@@ -14832,7 +14856,7 @@ class in_flame_utils
             (bool): attempt_to_load_from_clipboard ( bool ): Is it a Chaotica's flame preset ? True or False.
         """     
         xml: str = hou.ui.getTextFromClipboard() # type: ignore
-        try: tree = lxmlET.ElementTree(lxmlET.fromstring(xml)) # type: ignore
+        try: tree = lxmlET.ElementTree(lxmlET.fromstring(xml, parser=_xml_tree.xml_parser())) # type: ignore
         except: tree = None
         
         if tree is not None:
@@ -17766,7 +17790,7 @@ class in_flame_utils
                                                                     * chaos ( bool ): Is it a chaotica XML file type ? True or False.
         """     
         xml: str = hou.ui.getTextFromClipboard() # type: ignore
-        try: tree = lxmlET.ElementTree(lxmlET.fromstring(xml)) # type: ignore
+        try: tree = lxmlET.ElementTree(lxmlET.fromstring(xml, parser=_xml_tree.xml_parser())) # type: ignore
         except: tree = None
         if tree is not None:
             assert xml is not None
