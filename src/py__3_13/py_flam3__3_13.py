@@ -16929,7 +16929,7 @@ class in_flame_utils
             (str | list | None): A converted str, list[str] of variation's names.
         """  
         if isinstance(name, str):
-            if not (name.startswith(xml_keys.DEFAULT_VAR_PRE_PRX) and name.startswith(xml_keys.DEFAULT_VAR_POST_PRX)):
+            if not (name.startswith(xml_keys.DEFAULT_VAR_PRE_PRX) or name.startswith(xml_keys.DEFAULT_VAR_POST_PRX)):
                 return xml_keys.DEFAULT_VAR_PRE_PRX + name
             
         # Should I use: Iterable instead ? Perhaps this way I can catch if something else is being used.
@@ -16951,7 +16951,7 @@ class in_flame_utils
             (str | list[str] | None): A converted str, list[str] of variation's names.
         """  
         if isinstance(name, str):
-            if not (name.startswith(xml_keys.DEFAULT_VAR_PRE_PRX) and name.startswith(xml_keys.DEFAULT_VAR_POST_PRX)):
+            if not (name.startswith(xml_keys.DEFAULT_VAR_PRE_PRX) or name.startswith(xml_keys.DEFAULT_VAR_POST_PRX)):
                 return xml_keys.DEFAULT_VAR_POST_PRX + name
             
         # Should I use: Iterable instead ? Perhaps this way I can catch if something else is being used.

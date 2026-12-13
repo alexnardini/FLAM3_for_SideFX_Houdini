@@ -14731,7 +14731,7 @@ class in_flame_utils
             (Union[str, list[str], None]): A converted str, list[str], tuple[str] of variation's names.
         """  
         if isinstance(name, str):
-            if not (name.startswith(V_PRX_PRE) and name.startswith(V_PRX_POST)):
+            if not (name.startswith(V_PRX_PRE) or name.startswith(V_PRX_POST)):
                 return V_PRX_PRE + name
             
         # Should I use: Iterable instead ? Perhaps this way I can catch if something else is being used.
@@ -14753,7 +14753,7 @@ class in_flame_utils
             (Union[str, list[str], None]): A converted str, list[str], tuple[str] of variation's names.
         """  
         if isinstance(name, str):
-            if not (name.startswith(V_PRX_PRE) and name.startswith(V_PRX_POST)):
+            if not (name.startswith(V_PRX_PRE) or name.startswith(V_PRX_POST)):
                 return V_PRX_POST + name
             
         # Should I use: Iterable instead ? Perhaps this way I can catch if something else is being used.
