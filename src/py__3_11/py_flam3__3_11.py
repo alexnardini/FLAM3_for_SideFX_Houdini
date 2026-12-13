@@ -12300,7 +12300,10 @@ class flam3h_palette_utils
         _CHECK: bool = True
         if rgb_from_XML_PALETTE:
             _len: int = len(rgb_from_XML_PALETTE)
-            POSs: list[int | float] = list(it_islice(it_count(0, 1.0/(_len-1)), _len))
+            try:
+                POSs: list[int | float] = list(it_islice(it_count(0, 1.0/(_len-1)), _len))
+            except ZeroDivisionError:
+                POSs: list[int | float] = [0.0]
             BASEs: list[hou.EnumValue] = [hou.rampBasis.Linear] * _len # type: ignore
             
         else:
@@ -15228,7 +15231,10 @@ class in_flame
                         rgb_from_XML_PALETTE: list[list[float]] = (RGBs_array / 255.0).tolist()
                         format: str | None = dict(palette_attrib).get(xml_keys.XML_PALETTE_FORMAT)
                         ramp_keys_count: int = len(rgb_from_XML_PALETTE)
-                        POSs: list[int | float] = list(it_islice(it_count(0, 1.0/(ramp_keys_count-1)), (ramp_keys_count)))
+                        try:
+                            POSs: list[int | float] = list(it_islice(it_count(0, 1.0/(ramp_keys_count-1)), (ramp_keys_count)))
+                        except ZeroDivisionError:
+                            POSs: list[int | float] = [0.0]
                         BASESs: list = [hou.rampBasis.Linear] * (ramp_keys_count) # type: ignore
                         
                         return hou.Ramp(BASESs, POSs, rgb_from_XML_PALETTE), ramp_keys_count, str(format)
