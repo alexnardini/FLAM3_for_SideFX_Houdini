@@ -14504,6 +14504,7 @@ class in_flame
 @METHODS
 * __is_valid_idx(self, idx: int) -> int:
 * __get_xforms(self, idx: int, key: str) -> tuple[dict, ...] | None:
+* __get_finalxforms(self, idx: int, key: str) -> tuple[dict, ...] | None:
 * __get_xaos(self, xforms: tuple[dict, ...] | None, key: str = xml_keys.XML_XF_XAOS) -> tuple[list[str] | list[Never], ...] | None:
 * __get_affine(self, xforms: tuple[dict, ...] | None, key: str, type: int = 0) -> tuple[tuple[hou.Vector2, ...] | list[Never], ...] | None:
 * __get_keyvalue(self, xforms: tuple[dict, ...] | None, key: str, msg: bool = True) -> tuple[float | str, ...] | None:
@@ -14594,6 +14595,8 @@ class in_flame
         Returns:
             (str): value cleaned up from invalid characters
         """  
+        _is_integer: Callable[[float], bool] = float.is_integer
+        
         new: list[str] = []
         knots: list[str] = val.strip().split(' ')
         for idx, k in enumerate(knots):
@@ -14613,10 +14616,10 @@ class in_flame
                     if key_name is not None: print(f"Warning:\nIN xml key: {key_name}[{idx}] -> NOT A VALUE\n")
                     
                 else:
-                    new.append(new_val)
+                    new.append(str(int(float(new_val))) if _is_integer(float(new_val)) else new_val)
                     if key_name is not None: print(f"Warning:\nIN xml key: {key_name}[{idx}] -> NOT A VALUE (Corrected)\n")
             else:
-                new.append(k)
+                new.append(str(int(float(k))) if _is_integer(float(k)) else k)
                 
         return ' '.join(new)
 
@@ -14671,6 +14674,8 @@ class in_flame
         Returns:
             (list[str]): a list of affine values cleaned up from invalid characters
         """  
+        _is_integer: Callable[[float], bool] = float.is_integer
+        
         new: list[str] = []
         if not vals and key_name is not None:
             _d: str | None = XML_TO_F3H_LIST_DEFAULT_VALS.get(key_name)
@@ -14694,10 +14699,10 @@ class in_flame
                     if key_name is not None: print(f"Warning:\nIN xml key: {key_name}[{idx}] -> NOT A VALUE\n")
                     
                 else:
-                    _new_append(new_val)
+                    _new_append(str(int(float(new_val))) if _is_integer(float(new_val)) else new_val)
                     if key_name is not None: print(f"Warning:\nIN xml key: {key_name}[{idx}] -> NOT A VALUE (Corrected)\n")
             else:
-                _new_append(val)
+                _new_append(str(int(float(val))) if _is_integer(float(val)) else val)
                 
         return new
     
@@ -14714,6 +14719,8 @@ class in_flame
         Returns:
             (str): a string of spaced joined affine values cleaned up from invalid characters
         """  
+        _is_integer: Callable[[float], bool] = float.is_integer
+        
         new: list[str] = []
         if not vals and key_name is not None:
             new_vals: str | None = XML_TO_F3H_LIST_DEFAULT_VALS.get(key_name)
@@ -14737,11 +14744,11 @@ class in_flame
                     if key_name is not None: print(f"Warning:\nIN xml key: {key_name}[{idx}] -> NOT A VALUE\n")
                     
                 else:
-                    _new_append(new_val)
+                    _new_append(str(int(float(new_val))) if _is_integer(float(new_val)) else new_val)
                     if key_name is not None: print(f"Warning:\nIN xml key: {key_name}[{idx}] -> NOT A VALUE (Corrected)\n")
                     
             else:
-                _new_append(val)
+                _new_append(str(int(float(val))) if _is_integer(float(val)) else val)
                     
         return ' '.join(new)
 
@@ -14994,6 +15001,45 @@ class in_flame
             if xforms:
                 _lower: Callable[[str], str] = str.lower
                 return tuple(dict(zip([_lower(x) for x in xf.keys()], xf.values())) for xf in xforms)
+                
+                # xforms_lower = []
+                # for xf in xforms:
+                #     k = [str(x).lower() for x in xf.keys()]
+                #     kv = zip(k, xf.values())
+                #     xforms_lower.append(dict(kv))
+                
+            return None
+            
+        return None
+    
+    
+    def __get_finalxforms(self, idx: int, key: str) -> tuple[dict, ...] | None:
+        """ Get choosen fractal flame's finalxforms collected inside a dict each.</br>
+        Every finalxform in xforms is a dict coming directly from the parsed XML file.</br>
+        
+        <b>Note</b>:
+            - FLAM3 standard only allow 1 finalxform per flame.
+            - Here, if it find more only the first one will be used.
+
+        Args:
+            (self):
+            idx(int): flame idx out of all flames included in the loaded flame file
+            key(str): use "xform" for transforms and "finalxform" for final flame transform
+
+        Returns:
+            (tuple[dict, ...] | None): a tuple of all xforms inside the selected flame or None
+        """
+        if  self.isvalidtree:
+            assert self.flame is not None
+            xforms: list = [xf.attrib for xf in self.flame[idx].iter(key)]
+            if xforms:
+                _lower: Callable[[str], str] = str.lower
+                # Only one 'finalxform' is allowed
+                if key == xml_keys.XML_FF and len(xforms)>1:
+                    print(f"Warning: FF\nMultiple finalxforms -> USING THE FIRST ONE\n")
+                    return tuple(dict(zip([_lower(x) for x in xf.keys()], xf.values())) for xf in [xforms[0]])
+                else:
+                    return tuple(dict(zip([_lower(x) for x in xf.keys()], xf.values())) for xf in xforms)
                 
                 # xforms_lower = []
                 # for xf in xforms:
@@ -15423,7 +15469,7 @@ class in_flame_iter_data(in_flame):
         self._f3h_post: tuple[tuple[hou.Vector2, ...] | list[Never], ...] | None  = self._in_flame__get_affine(self.xforms, xml_keys.f3h.XML_POST_AFFINE) # type: ignore
         self._f3h_post_angle: tuple[float, ...] | None = self._in_flame__get_keyvalue(self.xforms, xml_keys.f3h.XML_POST_AFFINE_ANGLE) # type: ignore
         
-        self._finalxform: tuple[dict, ...] | None = self._in_flame__get_xforms(self.idx, xml_keys.XML_FF) # type: ignore
+        self._finalxform: tuple[dict, ...] | None = self._in_flame__get_finalxforms(self.idx, xml_keys.XML_FF) # type: ignore
         self._finalxform_coefs: tuple[tuple[hou.Vector2, ...] | list[Never], ...] | None = self._in_flame__get_affine(self.finalxform, xml_keys.XML_PRE_AFFINE, 1) # type: ignore
         self._finalxform_f3h_coefs: tuple[tuple[hou.Vector2, ...] | list[Never], ...] | None = self._in_flame__get_affine(self.finalxform, xml_keys.f3h.XML_PRE_AFFINE, 1) # type: ignore
         self._finalxform_f3h_coefs_angle: tuple[float, ...] | None = self._in_flame__get_keyvalue(self.finalxform, xml_keys.f3h.XML_PRE_AFFINE_ANGLE) # type: ignore
