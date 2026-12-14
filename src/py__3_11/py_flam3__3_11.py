@@ -20010,6 +20010,7 @@ class out_flame_utils:
 class out_flame_utils
 
 @STATICMETHODS
+* write_xml_atomic(filepath: str, tree: lxmlET._ElementTree) -> None:
 * out_render_curves_set_data_defaults(node: hou.SopNode) -> None:
 * out_render_curves_retrive_data(node: hou.SopNode) -> None:
 * out_render_curves_set_and_retrieve_defaults(node: hou.SopNode) -> None:
@@ -20148,7 +20149,54 @@ class out_flame_utils
         self._flam3h_cp_lookup_samples: int = self._node.parm(f3h_tabs.CP.PRM_RAMP_LOOKUP_SAMPLES).eval()
         self._flam3h_cp_basis: int = self._node.parm(f3h_tabs.CP.PRM_RAMP_LOOKUP_SAMPLES_BASES).eval()
         
-    
+
+    @staticmethod
+    def write_xml_atomic(filepath: str, tree: lxmlET._ElementTree) -> None:
+        """Safely save a XML Flame preset.</br>
+        
+        Args:
+            filepath(str): The full filepath to save into.
+            tree(lxmlET._ElementTree): The data to save into the filepath.</br>This content is first generated using:</br>class: <b>out_flame_utils</b></br>def <b>out_build_XML(self, flame: lxmlET._Element, msg: bool = True) -> bool:</b>
+
+        Returns:
+            (None):
+        """
+        
+        directory: str = os.path.dirname(os.path.abspath(filepath))
+        fd, temp_path = tempfile.mkstemp(
+            prefix=".f3h_flame_", 
+            suffix=".tmp", 
+            dir=directory, 
+        )
+        os.close(fd)
+        
+        try:
+            
+            tree.write(temp_path)
+            lxmlET.parse(temp_path, parser=_xml_tree.xml_parser())
+            os.replace(temp_path, filepath)
+            
+            try:
+                os.remove(temp_path)
+                
+            except OSError:
+                pass
+                
+            
+        except BaseException:
+            
+            try:
+                os.remove(temp_path)
+                
+            except OSError:
+                pass
+            
+            finally:
+                _MSG: str = f"ERROR XML SAVE: The XML Flame preset could not be saved."
+                flam3h_general_utils.set_status_msg(_MSG, 'WARN')
+                print(_MSG) 
+
+
     @staticmethod
     def out_render_curves_set_data_defaults(node: hou.SopNode) -> None:
         """Set the defaults values into the color correction curves data parameters.</br>
@@ -22673,7 +22721,7 @@ class out_flame_utils
         if self.out_build_XML(flame):
             self._out_pretty_print(root)
             tree: lxmlET._ElementTree = lxmlET.ElementTree(root)
-            tree.write(outpath)
+            self.write_xml_atomic(outpath, tree)
             
             prm = node.parm(f3h_tabs.OUT.PRM_FLAME_PRESET_NAME)
             flam3h_prm_utils.set(node, prm, '')
@@ -22771,7 +22819,7 @@ class out_flame_utils
         if self.out_build_XML(flame):
             self._out_pretty_print(root)
             tree: lxmlET._ElementTree = lxmlET.ElementTree(root)
-            tree.write(out_path)
+            self.write_xml_atomic(out_path, tree)
 
             prm = node.parm(f3h_tabs.OUT.PRM_FLAME_PRESET_NAME)
             flam3h_prm_utils.set(node, prm, '')
