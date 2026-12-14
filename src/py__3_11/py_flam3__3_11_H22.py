@@ -21,6 +21,7 @@ import nodesearch
 
 import os
 import json
+import tempfile
 import colorsys
 import platform
 import traceback
@@ -11958,6 +11959,7 @@ class flam3h_palette_utils:
 class flam3h_palette_utils
 
 @STATICMETHODS
+* write_json_atomic(filepath: str, content: str) -> None:
 * build_ramp_palette_default(ramp_parm: hou.Parm) -> None:
 * build_ramp_palette_temp(ramp_tmp_parm: hou.Parm) -> None:
 * build_ramp_palette_error() -> tuple[list, list, list]:
@@ -12022,6 +12024,95 @@ class flam3h_palette_utils
         self._node: hou.SopNode = kwargs['node']
         self._palette_plus_do: int = self._node.parm(f3h_tabs.CP.PRM_PALETTE_256_PLUS).eval()
         
+        
+    @staticmethod
+    def write_json_atomic(filepath: str, content: str) -> None:
+        """Safely save a json palette preset.</br>
+        
+        Args:
+            filepath(str): The full filepath to save into.
+            content(str): The data to save into the filepath.</br>This content is generated using:</br>class: <b>flam3h_palette_utils</b></br>def <b>flam3h_ramp_save_JSON_DATA(self) -> tuple[dict, str]:</b>
+
+        Returns:
+            (None):
+        """
+        
+        def isJSON_F3H_for_atomic(filepath: str) -> bool:
+            """Try to get the palette preset we are trying to save from the JSON FLAM3H™ palette file.</br>
+
+            Args:
+                filepath(str): The JSON FLAM3H™ Palette file path.</br>IN FLAM3H™ this path is always guaranteed to be valid and fully resolved with the use of:</br>class: <b>out_flame_utils</b></br>def <b>out_check_outpath(node: hou.SopNode, infile: str, file_ext: str, prx: str, out: bool = True, auto_name: bool = True) -> str | bool:</b>
+
+            Returns:
+                (bool): True if valid, or False if not.
+            """
+            try:
+                with open(filepath, 'r') as r:
+                    
+                    try:
+                        last_name, last_data = next(reversed(json.load(r).items()))
+                    except StopIteration:
+                        return False
+                    
+                    try:
+                        last_data[f3h_tabs.CP.DEFAULT_JSON_KEY_NAME_HEX]
+                        return True
+                    except KeyError:
+                        _MSG: str = f"ERROR JSON KEY: The JSON Palette preset do not have valid FLAM3H™ keys in it."
+                        print(_MSG)
+                        return False
+            
+            except PermissionError:
+                return False
+            
+            except FileNotFoundError:
+                return False
+            
+            except json.decoder.JSONDecodeError:
+                return False
+        
+        
+        directory: str = os.path.dirname(os.path.abspath(filepath))
+        fd, temp_path = tempfile.mkstemp(
+            prefix=".f3h_json_", 
+            suffix=".tmp", 
+            dir=directory, 
+        )
+        
+        try:
+            
+            with os.fdopen(fd, "w") as f:
+                f.write(content)
+                f.flush()
+                os.fsync(f.fileno())
+        
+            if isJSON_F3H_for_atomic(temp_path):
+                os.replace(temp_path, filepath)
+            else:
+                try:
+                    os.remove(temp_path)
+                    
+                except OSError:
+                    pass
+                
+                finally:
+                    _MSG: str = f"ERROR JSON SAVE: The JSON Palette preset could not be succesfully validated."
+                    flam3h_general_utils.set_status_msg(_MSG, 'WARN')
+                    print(_MSG)
+            
+        except BaseException:
+            
+            try:
+                os.remove(temp_path)
+                
+            except OSError:
+                pass
+            
+            finally:
+                _MSG: str = f"ERROR JSON SAVE: The JSON Palette preset could not be saved."
+                flam3h_general_utils.set_status_msg(_MSG, 'WARN')
+                print(_MSG)    
+            
         
     @staticmethod
     def build_ramp_palette_default(ramp_parm: hou.Parm) -> None:
@@ -12861,13 +12952,11 @@ class flam3h_palette_utils
                         if self.kwargs["ctrl"]:
                             
                             if not os.path.exists(out_path_checked):
-                                with open(out_path_checked,'w') as w:
-                                    w.write(json_data)
+                                self.write_json_atomic(out_path_checked, json_data)
                                     
                             elif json_file and f3h_json_file:
                                 os.remove(out_path_checked)
-                                with open(out_path_checked,'w') as w:
-                                    w.write(json_data)
+                                self.write_json_atomic(out_path_checked, json_data)
                                     
                             else:
                                 _MSG: str = f"{node.name()}: Palette JSON SAVE: Although the JSON file you loaded is legitimate, it does not contain any valid FLAM3H™ Palette data."
@@ -12885,8 +12974,7 @@ class flam3h_palette_utils
                                 prevdata.update(newdata)
                                 data: dict | str = json.dumps(prevdata, indent = 4)
                                 assert isinstance(data, str)
-                                with open(out_path_checked, 'w') as w:
-                                    w.write(data)
+                                self.write_json_atomic(out_path_checked, data)
                                     
                             # Otherwise mean it is either not a F3H json file, empty or not exist,
                             # just create one with the current ramp in it
@@ -12897,8 +12985,7 @@ class flam3h_palette_utils
                             else:
                                 # If the file do not exist, lets create it and save the palette in it
                                 if not os.path.isfile(out_path_checked):
-                                    with open(out_path_checked,'w') as w:
-                                        w.write(json_data)
+                                    self.write_json_atomic(out_path_checked, json_data)
                                     # Mark as a new file
                                     _isNEW = True
 
