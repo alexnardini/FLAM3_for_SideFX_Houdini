@@ -21,6 +21,7 @@ import nodesearch
 
 import os
 import json
+import tempfile
 import colorsys
 import platform
 import traceback
