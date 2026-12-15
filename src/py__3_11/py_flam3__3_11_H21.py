@@ -166,6 +166,7 @@ from numpy.typing import NDArray
                     f3h_userData
                     f3h_cachedUserData
                     f3h_affineDefaults
+                    f3h_atomic
                     f3h_ffPrmPrx
                     f3h_varsIdentifiers
                     f3h_copyPaste
@@ -557,6 +558,16 @@ class f3h_affineDefaults:
     DEFAULT_DICT: Final[dict[str, hou.Vector2 | float]] = {"affine_x": hou.Vector2((1.0, 0.0)), "affine_y": hou.Vector2((0.0, 1.0)), "affine_o": hou.Vector2((0.0, 0.0)), "angle": float(0.0)} # X, Y, O, ANGLE
     DEFAULT_VALS: Final[list[tuple[float, ...] | float]] = [(1.0, 0.0), (0.0, 1.0), (0.0, 0.0), 0.0]
     DEFAULT_IDENT: Final[list[float]] = [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+
+
+class f3h_atomic:
+    '''
+    FLAM3H™ atomic prefix, suffix and anything related.</br>
+    
+    '''
+    prefix_xml: Final = '.f3h_flame_'
+    prefix_json: Final = '.f3h_json_'
+    suffix: Final = '.tmp'
 
 
 class f3h_ffPrmPrx:
@@ -11880,8 +11891,8 @@ class flam3h_palette_utils
         
         directory: str = os.path.dirname(os.path.abspath(filepath))
         fd, temp_path = tempfile.mkstemp(
-            prefix=".f3h_json_", 
-            suffix=".tmp", 
+            prefix=f3h_atomic.prefix_json, 
+            suffix=f3h_atomic.suffix, 
             dir=directory, 
         )
         
@@ -20710,8 +20721,8 @@ class out_flame_utils
         
         directory: str = os.path.dirname(os.path.abspath(filepath))
         fd, temp_path = tempfile.mkstemp(
-            prefix=".f3h_flame_", 
-            suffix=".tmp", 
+            prefix=f3h_atomic.prefix_xml, 
+            suffix=f3h_atomic.suffix, 
             dir=directory, 
         )
         os.close(fd)
