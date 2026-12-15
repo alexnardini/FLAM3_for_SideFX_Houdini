@@ -12034,7 +12034,6 @@ class flam3h_palette_utils
             filepath(str): The full filepath to save into.
             content(str): The data to save into the filepath.</br>This content is generated using:</br>class: <b>flam3h_palette_utils</b></br>def <b>flam3h_ramp_save_JSON_DATA(self) -> tuple[dict, str]:</b>
             
-            
         Returns:
             (None):
         """
@@ -12089,11 +12088,6 @@ class flam3h_palette_utils
                 os.fsync(f.fileno())
         
             if isJSON_F3H_for_atomic(temp_path):
-                if remove:
-                    try:
-                        os.remove(filepath)
-                    except OSError:
-                        pass
                 os.replace(temp_path, filepath)
             else:
                 try:
