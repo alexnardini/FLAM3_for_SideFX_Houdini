@@ -12161,6 +12161,13 @@ class flam3h_palette_utils
         Returns:
             (None):
         """
+        # New method
+        for prm in ramp_parm.multiParmInstances():
+            prm.lock(False)
+            prm.deleteAllKeyframes()
+            
+        
+        '''Old method
         # pre-compute some data
         parm_path: str = ramp_parm.path()
         posList_len: int = len(ramp_parm.evalAsRamp().keys()) + 1
@@ -12178,6 +12185,7 @@ class flam3h_palette_utils
             if color_parm:
                 color_parm.lock(False)
                 color_parm.deleteAllKeyframes()
+        '''
 
         
     @staticmethod 
