@@ -19,7 +19,7 @@ _The following are Houdini versions where FLAM3H™ is fully functional, tested 
 - **H22.0 CL***
 - **H21.0 CL**
 - **H20.5 CL**
-- **H19.0** to **H20.0**
+- **H19.0** to **H20.0** ( _no longer maintained_ )
 
 _(*)_ _Indicate the version allowed to run on future Houdini releases._
 
