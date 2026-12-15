@@ -11349,7 +11349,7 @@ class flam3h_palette_utils
         
 
     @staticmethod
-    def write_json_atomic(filepath: str, content: str, remove: bool = False) -> None:
+    def write_json_atomic(filepath: str, content: str) -> None:
         """Safely save a json palette preset.</br>
         
         Args:
@@ -11410,11 +11410,6 @@ class flam3h_palette_utils
                 os.fsync(f.fileno())
         
             if isJSON_F3H_for_atomic(temp_path):
-                if remove:
-                    try:
-                        os.remove(filepath)
-                    except OSError:
-                        pass
                 os.replace(temp_path, filepath)
             else:
                 try:
