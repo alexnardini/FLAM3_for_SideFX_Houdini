@@ -11849,7 +11849,6 @@ class flam3h_palette_utils
         Args:
             filepath(str): The full filepath to save into.
             content(str): The data to save into the filepath.</br>This content is generated using:</br>class: <b>flam3h_palette_utils</b></br>def <b>flam3h_ramp_save_JSON_DATA(self) -> tuple[dict, str]:</b>
-            remove(bool): Default to: <b>False</b></br>Remove the filepath before writing the new one.
             
         Returns:
             (None):
@@ -12775,7 +12774,7 @@ class flam3h_palette_utils
                                 self.write_json_atomic(out_path_checked, json_data)
                                     
                             elif json_file and f3h_json_file:
-                                self.write_json_atomic(out_path_checked, json_data, remove=True)
+                                self.write_json_atomic(out_path_checked, json_data)
                                 
                             else:
                                 _MSG: str = f"{node.name()}: Palette JSON SAVE: Although the JSON file you loaded is legitimate, it does not contain any valid FLAM3H™ Palette data."
