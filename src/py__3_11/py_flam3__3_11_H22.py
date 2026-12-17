@@ -12073,13 +12073,16 @@ class flam3h_palette_utils
                         F3H_Exception.F3H_traceback_print_infos(e, extra_info=_MSG)
                         return False
             
-            except PermissionError:
+            except PermissionError as e:
+                F3H_Exception.F3H_traceback_print_infos(e, extra_info="ERROR JSON: premission error.")
                 return False
             
-            except FileNotFoundError:
+            except FileNotFoundError as e:
+                F3H_Exception.F3H_traceback_print_infos(e, extra_info="ERROR JSON: file not found.")
                 return False
             
-            except json.decoder.JSONDecodeError:
+            except json.decoder.JSONDecodeError as e:
+                F3H_Exception.F3H_traceback_print_infos(e, extra_info="ERROR JSON: json decoder error.")
                 return False
         
         
