@@ -12068,9 +12068,9 @@ class flam3h_palette_utils
                     try:
                         last_data[f3h_tabs.CP.DEFAULT_JSON_KEY_NAME_HEX]
                         return True
-                    except KeyError:
+                    except (KeyError, TypeError) as e:
                         _MSG: str = f"ERROR JSON KEY: The JSON Palette preset do not have valid FLAM3H™ keys in it."
-                        print(_MSG)
+                        F3H_Exception.F3H_traceback_print_infos(e, extra_info=_MSG)
                         return False
             
             except PermissionError:
@@ -12091,38 +12091,36 @@ class flam3h_palette_utils
         )
         
         try:
-            
+
             with os.fdopen(fd, "w") as f:
                 f.write(content)
                 f.flush()
                 os.fsync(f.fileno())
-        
+
             if isJSON_F3H_for_atomic(temp_path):
                 os.replace(temp_path, filepath)
+
             else:
-                try:
-                    os.remove(temp_path)
-                    
-                except OSError:
-                    pass
-                
-                finally:
-                    _MSG: str = f"ERROR JSON SAVE: The JSON Palette preset could not be succesfully validated."
-                    flam3h_general_utils.set_status_msg(_MSG, 'WARN')
-                    print(_MSG)
-            
-        except BaseException:
-            
-            try:
-                os.remove(temp_path)
-                
-            except OSError:
-                pass
-            
-            finally:
-                _MSG: str = f"ERROR JSON SAVE: The JSON Palette preset could not be saved."
+
+                _MSG: str = f"ERROR JSON SAVE: The JSON Palette preset could not be succesfully validated."
                 flam3h_general_utils.set_status_msg(_MSG, 'WARN')
-                print(_MSG)    
+                print(_MSG)
+
+        except Exception as e:
+
+            _MSG: str = "ERROR JSON SAVE: The JSON Palette preset could not be saved."
+            F3H_Exception.F3H_traceback_print_infos(e, extra_info=_MSG)
+            flam3h_general_utils.set_status_msg(_MSG, 'WARN')
+            print(_MSG)
+
+        finally:
+
+            try:
+                if os.path.exists(temp_path):
+                    os.remove(temp_path)
+
+            except OSError as e:
+                F3H_Exception.F3H_traceback_print_infos(e, extra_info="ERROR JSON CLEANUP: Could not remove temporary file.")
             
         
     @staticmethod
@@ -21023,30 +21021,33 @@ class out_flame_utils
         os.close(fd)
         
         try:
-            
+
             tree.write(temp_path)
             lxmlET.parse(temp_path, parser=_xml_tree.xml_parser())
             os.replace(temp_path, filepath)
-            
+
+        except lxmlET.XMLSyntaxError as e:
+
+            _MSG: str = "ERROR XML: The XML file contains syntax issues."
+            F3H_Exception.F3H_traceback_print_infos(e, extra_info=_MSG)
+            flam3h_general_utils.set_status_msg(_MSG, 'WARN')
+            print(_MSG)
+
+        except Exception as e:
+
+            _MSG: str = "ERROR XML SAVE: The XML Flame preset could not be saved."
+            F3H_Exception.F3H_traceback_print_infos(e, extra_info=_MSG)
+            flam3h_general_utils.set_status_msg(_MSG, 'WARN')
+            print(_MSG)
+
+        finally:
+
             try:
-                os.remove(temp_path)
-                
-            except OSError:
-                pass
-                
-            
-        except BaseException:
-            
-            try:
-                os.remove(temp_path)
-                
-            except OSError:
-                pass
-            
-            finally:
-                _MSG: str = f"ERROR XML SAVE: The XML Flame preset could not be saved."
-                flam3h_general_utils.set_status_msg(_MSG, 'WARN')
-                print(_MSG) 
+                if os.path.exists(temp_path):
+                    os.remove(temp_path)
+
+            except OSError as e:
+                F3H_Exception.F3H_traceback_print_infos(e, extra_info="ERROR XML CLEANUP: Could not remove temporary file.")
 
 
     @staticmethod
