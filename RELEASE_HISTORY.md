@@ -57,6 +57,7 @@ _This is a re-release of the same version with some minor improvements that did 
 
 #### FLAM3H™ v2.3.10 indie -> H22.0 UP</br>FLAM3H™ v2.2.56 indie -> H21.0</br>FLAM3H™ v2.2.22 indie -> H20.5</br>FLAM3H™ v1.9.89 indie -> H19.0 to H20 ( _no longer maintained_ ) #### 
 
+## _The following issue has been fixed starting from H22.0.543_
 **Known Issue (Houdini 22.0)**: <i>`an issue in H22.0 allows parameters with a range set (unlocked) to spontaneously alter their slider ranges, affecting the UI/UX. This has been logged with SideFX` ( <u>**`#159157`**</u> ). `Development on the H22.0 branch continues. For immediate stability, please use FLAM3H™ for H21.0 version.`</i>
 
 - **New**: Added atomic file writing to prevent partial writes by writing to a temporary file and atomically replacing the destination ( _palette( **JSON** ) and flame( **XML** ) presets_ ). This prevents invalid or partially written JSON/XML from overwriting the existing file.
@@ -78,6 +79,7 @@ _This is a re-release of the same version with some minor improvements that did 
 
 #### FLAM3H™ v2.3.05 indie -> H22.0 UP</br>FLAM3H™ v2.2.51 indie -> H21.0</br>FLAM3H™ v2.2.17 indie -> H20.5</br>FLAM3H™ v1.9.89 indie -> H19.0 to H20 ####
 
+## _The following issue has been fixed starting from H22.0.543_
 **Known Issue (Houdini 22.0)**: <i>`an issue in H22.0 allows parameters with a range set (unlocked) to spontaneously alter their slider ranges, affecting the UI/UX. This has been logged with SideFX` ( <u>**`#159157`**</u> ). `Development on the H22.0 branch continues. For immediate stability, please use FLAM3H™ for H21.0 version.`</i>
 
 - **New**: Added a shared XML parser factory with explicit security policy when loading XML files.
@@ -100,6 +102,7 @@ _This is a re-release of the same version with some minor improvements that did 
 
 #### FLAM3H™ v2.3.01 indie -> H22.0 UP</br>FLAM3H™ v2.2.47 indie -> H21.0</br>FLAM3H™ v2.2.13 indie -> H20.5</br>FLAM3H™ v1.9.89 indie -> H19.0 to H20 ####
 
+## _The following issue has been fixed starting from H22.0.543_
 **Known Issue (Houdini 22.0)**: <i>`an issue in H22.0 allows parameters with a range set (unlocked) to spontaneously alter their slider ranges, affecting the UI/UX. This has been logged with SideFX` ( <u>**`#159157`**</u> ). `Development on the H22.0 branch continues. For immediate stability, please use FLAM3H™ for H21.0 version.`</i>
 
 - **Fix**: Java-based editors store almost every numeric field internally as a double (floating point) and serialize them out as "100.0" or "1.0" when saving XML. By contrast, FLAM3H™ Python parsers strictly map **quality** and others to integer types ( **`int()`** ), which caused FLAM3H™ Python parsers to crash ( **`value error`**) on the decimal point. It is now fixed.
@@ -123,6 +126,7 @@ _This is a re-release of the same version with some minor improvements that did 
 
 _This update require a restart of Houdini to fully pickup the changes_.
 
+## _The following issue has been fixed starting from H22.0.543_
 **Known Issue (Houdini 22.0)**: <i>`an issue in H22.0 allows parameters with a range set (unlocked) to spontaneously alter their slider ranges, affecting the UI/UX. This has been logged with SideFX` ( <u>**`#159157`**</u> ). `Development on the H22.0 branch continues. For immediate stability, please use FLAM3H™ for H21.0 version.`</i>
 
 - **New**: OpenCL kernel specialization now run within its own compiled cvex nodes.
@@ -168,6 +172,7 @@ _This is a re-release of the same version with some minor improvements that did 
 
 _This update require a restart of Houdini to fully pickup the changes_.
 
+## _The following issue has been fixed starting from H22.0.543_
 **Known Issue (Houdini 22.0)**: <i>`an issue in H22.0 allows parameters with a range set (unlocked) to spontaneously alter their slider ranges, affecting the UI/UX. This has been logged with SideFX` ( <u>**`#159157`**</u> ). `Development on the H22.0 branch continues. For immediate stability, please use FLAM3H™ for H21.0 version.`</i>
 
 - **Fix**: When saving out flame presets containing FF/iterators with all their **VAR** weights set to **0**(_Zero_) they were not properly loaded back. It is now fixed.
@@ -190,6 +195,7 @@ _This update require a restart of Houdini to fully pickup the changes_.
 
 _This update require a restart of Houdini to fully pickup the changes_.
 
+## _The following issue has been fixed starting from H22.0.543_
 **Known Issue (Houdini 22.0)**: <i>`an issue in H22.0 allows parameters with a range set (unlocked) to spontaneously alter their slider ranges, affecting the UI/UX. This has been logged with SideFX` ( <u>**`#159157`**</u> ). `Development on the H22.0 branch continues. For immediate stability, please use FLAM3H™ for H21.0 version.`</i>
 
 - **OpenCL code updates**: More conservative use of the GPU local memory when using specialized kernels.
@@ -213,6 +219,7 @@ _This is a re-release of the same version with some minor improvements that did 
 
 _This update require a restart of Houdini to fully pickup the changes_.
 
+## _The following issue has been fixed starting from H22.0.543_
 **Known Issue (Houdini 22.0)**: <i>`an issue in H22.0 allows parameters with a range set (unlocked) to spontaneously alter their slider ranges, affecting the UI/UX. This has been logged with SideFX` ( <u>**`#159157`**</u> ). `Development on the H22.0 branch continues. For immediate stability, please use FLAM3H™ for H21.0 version.`</i>
 
 - **OpenCL code updates H20.5, H21, H22 UP**: Improved OpenCL kernels specialization:
@@ -241,6 +248,7 @@ _This update require a restart of Houdini to fully pickup the changes_.
 
 _This update require a restart of Houdini to fully pickup the changes_.
 
+## _The following issue has been fixed starting from H22.0.543_
 **Known Issue (Houdini 22.0)**: <i>`an issue in H22.0 allows parameters with a range set (unlocked) to spontaneously alter their slider ranges, affecting the UI/UX. This has been logged with SideFX` ( <u>**`#159157`**</u> ). `Development on the H22.0 branch continues. For immediate stability, please use FLAM3H™ for H21.0 version.`</i>
 
 - **New H20.5, H21, H22 UP**: Introducing OpenCL Kernels Specialization:
@@ -272,6 +280,7 @@ _This is a re-release of the same version with some minor improvements that did 
 
 _This update require a restart of Houdini to fully pickup the changes_.
 
+## _The following issue has been fixed starting from H22.0.543_
 **Known Issue (Houdini 22.0)**: <i>`an issue in H22.0 allows parameters with a range set (unlocked) to spontaneously alter their slider ranges, affecting the UI/UX. This has been logged with SideFX` ( <u>**`#159157`**</u> ). `Development on the H22.0 branch continues. For immediate stability, please use FLAM3H™ for H21.0 version.`</i>
 
 - **Small fixes/improvements as part of an ongoing polishing pass**
@@ -295,6 +304,7 @@ _This is a re-release of the same version with some minor improvements that did 
 
 _This update require a restart of Houdini to fully pickup the changes_.
 
+## _The following issue has been fixed starting from H22.0.543_
 **Known Issue (Houdini 22.0)**: <i>`an issue in H22.0 allows parameters with a range set (unlocked) to spontaneously alter their slider ranges, affecting the UI/UX. This has been logged with SideFX` ( <u>**`#159157`**</u> ). `Development on the H22.0 branch continues. For immediate stability, please use FLAM3H™ for H21.0 version.`</i>
 
 - **Fix**: Updated all metadata.
@@ -331,6 +341,7 @@ _This is a re-release of the same version with some minor improvements that did 
 
 _This update require a restart of Houdini to fully pickup the changes_.
 
+## _The following issue has been fixed starting from H22.0.543_
 **Known Issue (Houdini 22.0)**: <i>`an issue in H22.0 allows parameters with a range set (unlocked) to spontaneously alter their slider ranges, affecting the UI/UX. This has been logged with SideFX` ( <u>**`#159157`**</u> ). `Development on the H22.0 branch continues. For immediate stability, please use FLAM3H™ for H21.0 version.`</i>
 
 - **New H22 ONLY**: Many improvements on most of the HDA asset UI icons.
@@ -373,6 +384,7 @@ _This is a re-release of the same version with some minor improvements that did 
 
 _This update require a restart of Houdini to fully pickup the changes_.
 
+## _The following issue has been fixed starting from H22.0.543_
 **Known Issue (Houdini 22.0)**: <i>`an issue in H22.0 allows parameters with a range set (unlocked) to spontaneously alter their slider ranges, affecting the UI/UX. This has been logged with SideFX` ( <u>**`#159157`**</u> ). `Development on the H22.0 branch continues. For immediate stability, please use FLAM3H™ for H21.0 version.`</i>
 
 - **New H22 ONLY**: Updated and improved most of the HDAs assets icons and documentation's icons. This include an improved design for all the UI swirly star and palette icons.
@@ -402,6 +414,7 @@ _This update require a restart of Houdini to fully pickup the changes_.
 
 #### FLAM3H™ v2.1.38 indie -> H22.0 UP</br>FLAM3H™ v2.0.97 indie -> H21.0</br>FLAM3H™ v2.0.66 indie -> H20.5</br>FLAM3H™ v1.9.89 indie -> H19.0 to H20 ####
 
+## _The following issue has been fixed starting from H22.0.543_
 **Known Issue (Houdini 22.0)**: <i>`an issue in H22.0 allows parameters with a range set (unlocked) to spontaneously alter their slider ranges, affecting the UI/UX. This has been logged with SideFX` ( <u>**`#159157`**</u> ). `Development on the H22.0 branch continues. For immediate stability, please use FLAM3H™ for H21.0 version.`</i>
 
 - **Fix H22 NEW UI ONLY**: Improved few more parameters tooltips here and there.
@@ -433,6 +446,7 @@ _This update require a restart of Houdini to fully pickup the changes_.
 
 _This is a re-release of the same version with some minor improvements that did not make it in the first attempt_.
 
+## _The following issue has been fixed starting from H22.0.543_
 **Known Issue (Houdini 22.0)**: <i>`an issue in H22.0 allows parameters with a range set (unlocked) to spontaneously alter their slider ranges, affecting the UI/UX. This has been logged with SideFX` ( <u>**`#159157`**</u> ). `Development on the H22.0 branch continues. For immediate stability, please use FLAM3H™ for H21.0 version.`</i>
 
 - **New H22 ONLY**: FLAM3H™ now run also on H22 Python 3.11 distribution.
@@ -460,6 +474,7 @@ _This is a re-release of the same version with some minor improvements that did 
 
 _This is a re-release of the same version with some minor improvements that did not make it in the first attempt_.
 
+## _The following issue has been fixed starting from H22.0.543_
 **Known Issue (Houdini 22.0)**: <i>`an issue in H22.0 allows parameters with a range set (unlocked) to spontaneously alter their slider ranges, affecting the UI/UX. This has been logged with SideFX` ( <u>**`#159157`**</u> ). `Development on the H22.0 branch continues. For immediate stability, please use FLAM3H™ for H21.0 version.`</i>
 
 - **Fix H22 NEW UI ONLY**: Improved parameters tooltips ( _more icons from the Houdini's **`hicon:/..`** catalog being used and better formatting where needed_ ).
@@ -487,6 +502,7 @@ _This is a re-release of the same version with some minor improvements that did 
 
 _This is a re-release of the same version with some minor improvements that did not make it in the first attempt_.
 
+## _The following issue has been fixed starting from H22.0.543_
 **Known Issue (Houdini 22.0)**: <i>`an issue in H22.0 allows parameters with a range set (unlocked) to spontaneously alter their slider ranges, affecting the UI/UX. This has been logged with SideFX` ( <u>**`#159157`**</u> ). `Development on the H22.0 branch continues. For immediate stability, please use FLAM3H™ for H21.0 version.`</i>
 
 - **Fix**: A rare bug sometime prevented FLAM3H™ to update its **`last_loaded_xml`** data when rendering with Karma interactively in the viewport while loading different flame files. It has now been guarded against, even though it rarely happened.
@@ -507,6 +523,7 @@ _This is a re-release of the same version with some minor improvements that did 
 
 #### FLAM3H™ v2.1.24 indie -> H22.0 UP</br>FLAM3H™ v2.0.95 indie -> H21.0</br>FLAM3H™ v2.0.64 indie -> H20.5</br>FLAM3H™ v1.9.89 indie -> H19.0 to H20 ####
 
+## _The following issue has been fixed starting from H22.0.543_
 **Known Issue (Houdini 22.0)**: <i>`an issue in H22.0 allows parameters with a range set (unlocked) to spontaneously alter their slider ranges, affecting the UI/UX. This has been logged with SideFX` ( <u>**`#159157`**</u> ). `Development on the H22.0 branch continues. For immediate stability, please use FLAM3H™ for H21.0 version.`</i>
 
 - **New H22 NEW UI ONLY**: All parametric variations parameter tooltips have been revamped with more informative icons.
@@ -530,6 +547,7 @@ _This is a re-release of the same version with some minor improvements that did 
 
 #### FLAM3H™ v2.1.22 indie -> H22.0 UP</br>FLAM3H™ v2.0.95 indie -> H21.0</br>FLAM3H™ v2.0.64 indie -> H20.5</br>FLAM3H™ v1.9.89 indie -> H19.0 to H20 ####
 
+## _The following issue has been fixed starting from H22.0.543_
 **Known Issue (Houdini 22.0)**: <i>`an issue in H22.0 allows parameters with a range set (unlocked) to spontaneously alter their slider ranges, affecting the UI/UX. This has been logged with SideFX` ( <u>**`#159157`**</u> ). `Development on the H22.0 branch continues. For immediate stability, please use FLAM3H™ for H21.0 version.`</i>
 
 - **New H22 NEW UI ONLY**: All parameter tooltips have been revamped with more informative icons and improved formatting.
@@ -554,6 +572,7 @@ _This is a re-release of the same version with some minor improvements that did 
 
 _This is a re-release of the same version with some minor improvements that did not make it in the first attempt_.
 
+## _The following issue has been fixed starting from H22.0.543_
 **Known Issue (Houdini 22.0)**: <i>`an issue in H22.0 allows parameters with a range set (unlocked) to spontaneously alter their slider ranges, affecting the UI/UX. This has been logged with SideFX` ( <u>**`#159157`**</u> ). `Development on the H22.0 branch continues. For immediate stability, please use FLAM3H™ for H21.0 version.`</i>
 
 - **New**: All the FLAM3H™ node’s user and cached data has been renamed. The names are now prefixed with "**f3h::**", and some data items have slightly different names. Sorry for the inconvenience, but this change will make things better moving forward.
@@ -575,6 +594,7 @@ _This is a re-release of the same version with some minor improvements that did 
 
 #### FLAM3H™ v2.1.15 indie -> H22.0 UP</br>FLAM3H™ v2.0.91 indie -> H21.0</br>FLAM3H™ v2.0.62 indie -> H20.5</br>FLAM3H™ v1.9.88 indie -> H19.0 to H20 ####
 
+## _The following issue has been fixed starting from H22.0.543_
 **Known Issue (Houdini 22.0)**: <i>`an issue in H22.0 allows parameters with a range set (unlocked) to spontaneously alter their slider ranges, affecting the UI/UX. This has been logged with SideFX` ( <u>**`#159157`**</u> ). `Development on the H22.0 branch continues. For immediate stability, please use FLAM3H™ for H21.0 version.`</i>
 
 - **New H22 ONLY**: Added a version of the HDA that uses the old Houdini 22.0 UI skin instead.
@@ -616,6 +636,7 @@ _This is a re-release of the same version with some minor improvements that did 
 
 #### FLAM3H™ v2.1.12 indie -> H22.0 UP</br>FLAM3H™ v2.0.90 indie -> H21.0</br>FLAM3H™ v2.0.62 indie -> H20.5</br>FLAM3H™ v1.9.88 indie -> H19.0 to H20 ####
 
+## _The following issue has been fixed starting from H22.0.543_
 **Known Issue (Houdini 22.0)**: <i>`an issue in H22.0 allows parameters with a range set (unlocked) to spontaneously alter their slider ranges, affecting the UI/UX. This has been logged with SideFX` ( <u>**`#159157`**</u> ). `Development on the H22.0 branch continues. For immediate stability, please use FLAM3H™ for H21.0 version.`</i>
 
 _This update require a restart of Houdini to fully pickup the changes_.
@@ -656,6 +677,7 @@ _This update require a restart of Houdini to fully pickup the changes_.
 
 _This is a re-release of the same version with some minor improvements that did not make it in the first attempt_.
 
+## _The following issue has been fixed starting from H22.0.543_
 **Known Issue (Houdini 22.0)**: <i>`an issue in H22.0 allows parameters with a range set (unlocked) to spontaneously alter their slider ranges, affecting the UI/UX. This has been logged with SideFX` ( <u>**`#159157`**</u> ). `Development on the H22.0 branch continues. For immediate stability, please use FLAM3H™ for H21.0 version.`</i>
 
 - **New**: Extra Files Option `/Source` data now all point to the local github repository location. This allow to easily reload and update all the extra files in one click (_Reload All Files_). Such a quality of life improvements considering how many files especially icons and source files are being uploaded into the HDA extra files section.
@@ -721,6 +743,7 @@ _This is a re-release of the same version with some minor improvements that did 
 
 _This is a re-release of the same version with some minor improvements that did not make it in the first attempt_.
 
+## _The following issue has been fixed starting from H22.0.543_
 **Known Issue (Houdini 22.0)**: <i>`an issue in H22.0 allows parameters with a range set (unlocked) to spontaneously alter their slider ranges, affecting the UI/UX. This has been logged with SideFX` ( <u>**`#159157`**</u> ). `Development on the H22.0 branch continues. For immediate stability, please use FLAM3H™ for H21.0 version.`</i>
 
 - **New H21, H22 or higher**: Each Palette Recipe HDA definition now has its own Help card. For example, you can easily view one using a Python SOP with the following code (_In case you are not familiar with Python and Houdini HDA definitions_):
@@ -762,6 +785,7 @@ _This is a re-release of the same version with some minor improvements that did 
 
 _This is a re-release of the same version with some minor improvements that did not make it in the first attempt_.
 
+## _The following issue has been fixed starting from H22.0.543_
 **Known Issue (Houdini 22.0)**: <i>`an issue in H22.0 allows parameters with a range set (unlocked) to spontaneously alter their slider ranges, affecting the UI/UX. This has been logged with SideFX` ( <u>**`#159157`**</u> ). `Development on the H22.0 branch continues. For immediate stability, please use FLAM3H™ for H21.0 version.`</i>
 
 - **New H21, H22 or higher**: The palette presets shipped with FLAM3H™ (JSON format) have been now converted into Houdini's native Recipes. They are not as light weight but they take advantage of the internal Recipes system, showup when you right-click on the FLAM3H™ CP tab palette parameter under the recipes sub-menu and showup inside the ramp presets gallery panel which is really nice. They total to 696 palette presets both as JSON and Recipes format (_The JSON format is native to FLAM3H™ and is also used for things like copying and pasting palette presets between different FLAM3H™ nodes, from the Clipboard, or from third-party standalone applications such as Fractorium or Apophysis, and so on_).
@@ -789,6 +813,7 @@ _This is a re-release of the same version with some minor improvements that did 
 
 #### FLAM3H™ v2.0.75 indie -> H22.0 UP</br>FLAM3H™ v2.0.60 indie -> H21.0</br>FLAM3H™ v2.0.53 indie -> H20.5</br>FLAM3H™ v1.9.88 indie -> H19.0 to H20 ####
 
+## _The following issue has been fixed starting from H22.0.543_
 **Known Issue (Houdini 22.0)**: <i>`an issue in H22.0 allows parameters with a range set (unlocked) to spontaneously alter their slider ranges, affecting the UI/UX. This has been logged with SideFX` ( <u>**`#159157`**</u> ). `Development on the H22.0 branch continues. For immediate stability, please use FLAM3H™ for H21.0 version.`</i>
 
 - **New**: An additional Detail integer attribute call **`xml_flam3`** is also provided to the xforms handles VIZ geometry so it is easier to check the current Flame preset compatibility.
@@ -812,6 +837,7 @@ _This is a re-release of the same version with some minor improvements that did 
 
 #### FLAM3H™ v2.0.72 indie -> H22.0 UP</br>FLAM3H™ v2.0.58 indie -> H21.0</br>FLAM3H™ v2.0.51 indie -> H20.5</br>FLAM3H™ v1.9.87 indie -> H19.0 to H20 ####
 
+## _The following issue has been fixed starting from H22.0.543_
 **Known Issue (Houdini 22.0)**: <i>`an issue in H22.0 allows parameters with a range set (unlocked) to spontaneously alter their slider ranges, affecting the UI/UX. This has been logged with SideFX` ( <u>**`#159157`**</u> ). `Development on the H22.0 branch continues. For immediate stability, please use FLAM3H™ for H21.0 version.`</i>
 
 - **Small fixes/improvements as part of an ongoing polishing pass.**
@@ -833,6 +859,7 @@ _This is a re-release of the same version with some minor improvements that did 
 
 #### FLAM3H™ v2.0.71 indie -> H22.0 UP</br>FLAM3H™ v2.0.57 indie -> H21.0</br>FLAM3H™ v2.0.50 indie -> H20.5</br>FLAM3H™ v1.9.87 indie -> H19.0 to H20 ####
 
+## _The following issue has been fixed starting from H22.0.543_
 **Known Issue (Houdini 22.0)**: <i>`an issue in H22.0 allows parameters with a range set (unlocked) to spontaneously alter their slider ranges, affecting the UI/UX. This has been logged with SideFX` ( <u>**`#159157`**</u> ). `Development on the H22.0 branch continues. For immediate stability, please use FLAM3H™ for H21.0 version.`</i>
 
 _This update require a restart of Houdini to fully pickup the changes_.
@@ -866,6 +893,7 @@ _This update require a restart of Houdini to fully pickup the changes_.
 
 _This is a re-release of the same version with some minor improvements that did not make it in the first attempt_.
 
+## _The following issue has been fixed starting from H22.0.543_
 **Known Issue (Houdini 22.0)**: <i>`an issue in H22.0 allows parameters with a range set (unlocked) to spontaneously alter their slider ranges, affecting the UI/UX. This has been logged with SideFX` ( <u>**`#159157`**</u> ). `Development on the H22.0 branch continues. For immediate stability, please use FLAM3H™ for H21.0 version.`</i>
 
 _This update require a restart of Houdini to fully pickup the changes_.
@@ -904,6 +932,7 @@ _This update require a restart of Houdini to fully pickup the changes_.
 
 _This is a re-release of the same version with some minor improvements that did not make it in the first attempt_.
 
+## _The following issue has been fixed starting from H22.0.543_
 **Known Issue (Houdini 22.0)**: <i>`an issue in H22.0 allows parameters with a range set (unlocked) to spontaneously alter their slider ranges, affecting the UI/UX. This has been logged with SideFX` ( <u>**`#159157`**</u> ). `Development on the H22.0 branch continues. For immediate stability, please use FLAM3H™ for H21.0 version.`</i>
 
 _This update require a restart of Houdini to fully pickup the changes_.
@@ -935,6 +964,7 @@ _This update require a restart of Houdini to fully pickup the changes_.
 
 _This is a re-release of the same version with some minor improvements that did not make it in the first attempt_.
 
+## _The following issue has been fixed starting from H22.0.543_
 **Known Issue (Houdini 22.0)**: <i>`an issue in H22.0 allows parameters with a range set (unlocked) to spontaneously alter their slider ranges, affecting the UI/UX. This has been logged with SideFX` ( <u>**`#159157`**</u> ). `Development on the H22.0 branch continues. For immediate stability, please use FLAM3H™ for H21.0 version.`</i>
 
 _This update require a restart of Houdini to fully pickup the changes_.
@@ -957,6 +987,7 @@ _This update require a restart of Houdini to fully pickup the changes_.
 
 #### FLAM3H™ v2.0.60 indie -> H22.0 UP</br>FLAM3H™ v2.0.48 indie -> H21.0</br>FLAM3H™ v2.0.42 indie -> H20.5</br>FLAM3H™ v1.9.86 indie -> H19.0 to H20 ####
 
+## _The following issue has been fixed starting from H22.0.543_
 **Known Issue (Houdini 22.0)**: <i>`an issue in H22.0 allows parameters with a range set (unlocked) to spontaneously alter their slider ranges, affecting the UI/UX. This has been logged with SideFX` ( <u>**`#159157`**</u> ). `Development on the H22.0 branch continues. For immediate stability, please use FLAM3H™ for H21.0 version.`</i>
 
 _This update require a restart of Houdini to fully pickup the changes_.
@@ -980,6 +1011,7 @@ _This update require a restart of Houdini to fully pickup the changes_.
 
 #### FLAM3H™ v2.0.58 indie -> H22.0 UP</br>FLAM3H™ v2.0.46 indie -> H21.0</br>FLAM3H™ v2.0.38 indie -> H20.5</br>FLAM3H™ v1.9.86 indie -> H19.0 to H20 ####
 
+## _The following issue has been fixed starting from H22.0.543_
 **Known Issue (Houdini 22.0)**: <i>`an issue in H22.0 allows parameters with a range set (unlocked) to spontaneously alter their slider ranges, affecting the UI/UX. This has been logged with SideFX` ( <u>**`#159157`**</u> ). `Development on the H22.0 branch continues. For immediate stability, please use FLAM3H™ for H21.0 version.`</i>
 
 _This update require a restart of Houdini to fully pickup the changes_.
@@ -1007,6 +1039,7 @@ _This update require a restart of Houdini to fully pickup the changes_.
 
 #### FLAM3H™ v2.0.56 indie -> H22.0 UP</br>FLAM3H™ v2.0.45 indie -> H21.0</br>FLAM3H™ v2.0.37 indie -> H20.5</br>FLAM3H™ v1.9.86 indie -> H19.0 to H20 ####
 
+## _The following issue has been fixed starting from H22.0.543_
 **Known Issue (Houdini 22.0)**: <i>`an issue in H22.0 allows parameters with a range set (unlocked) to spontaneously alter their slider ranges, affecting the UI/UX. This has been logged with SideFX` ( <u>**`#159157`**</u> ). `Development on the H22.0 branch continues. For immediate stability, please use FLAM3H™ for H21.0 version.`</i>
 
 _This update require a restart of Houdini to fully pickup the changes_.
@@ -1033,6 +1066,7 @@ _This update require a restart of Houdini to fully pickup the changes_.
 
 #### FLAM3H™ v2.0.52 indie -> H22.0 UP</br>FLAM3H™ v2.0.41 indie -> H21.0</br>FLAM3H™ v2.0.33 indie -> H20.5</br>FLAM3H™ v1.9.85 indie -> H19.0 to H20 ####
 
+## _The following issue has been fixed starting from H22.0.543_
 **Known Issue (Houdini 22.0)**: <i>`an issue in H22.0 allows parameters with a range set (unlocked) to spontaneously alter their slider ranges, affecting the UI/UX. This has been logged with SideFX` ( <u>**`#159157`**</u> ). `Development on the H22.0 branch continues. For immediate stability, please use FLAM3H™ for H21.0 version.`</i>
 
 _This update require a restart of Houdini to fully pickup the changes_.
@@ -1057,6 +1091,7 @@ _This update require a restart of Houdini to fully pickup the changes_.
 
 #### FLAM3H™ v2.0.49 indie -> H22.0 UP</br>FLAM3H™ v2.0.38 indie -> H21.0</br>FLAM3H™ v2.0.32 indie -> H20.5</br>FLAM3H™ v1.9.85 indie -> H19.0 to H20 ####
 
+## _The following issue has been fixed starting from H22.0.543_
 **Known Issue (Houdini 22.0)**: <i>`an issue in H22.0 allows parameters with a range set (unlocked) to spontaneously alter their slider ranges, affecting the UI/UX. This has been logged with SideFX` ( <u>**`#159157`**</u> ). `Development on the H22.0 branch continues. For immediate stability, please use FLAM3H™ for H21.0 version.`</i>
 
 _This update require a restart of Houdini to fully pickup the changes_.
