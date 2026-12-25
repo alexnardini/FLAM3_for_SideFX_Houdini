@@ -1,4 +1,5 @@
 from __future__ import annotations
+from ast import Attribute
 
 
 # ███████╗██╗░░░░░░█████╗░███╗░░░███╗██████╗░██╗░░██╗
@@ -6633,13 +6634,25 @@ class flam3h_general_utils
         
         if all:
             flam3h_prm_utils.setParms(node, parms_mb_dict)
+            # since H22
+            for prm_name in parms_mb_dict.keys():
+                try:
+                    node.parm(prm_name).setRangeToDefault()
+                except AttributeError:
+                    pass
             
         else:
             
             # Lets unlock and delete keyframes anyway
             for prm_name in parms_mb_dict.keys():
-                node.parm(prm_name).lock(False)
-                node.parm(prm_name).deleteAllKeyframes()
+                prm: hou.Parm = node.parm(prm_name)
+                prm.lock(False)
+                prm.deleteAllKeyframes()
+                # since H22
+                try:
+                    prm.setRangeToDefault()
+                except AttributeError:
+                    pass
             
             prm_fps: int = node.parm(f3h_tabs.MB.PRM_FPS).eval()
             prm_samples: int = node.parm(f3h_tabs.MB.PRM_SAMPLES).eval()
@@ -10617,6 +10630,12 @@ class flam3h_iterator_utils
         elif self.kwargs["alt"]:
             current[f3h_affineNames.DEFAULT_KEY_A].lock(False)
             current[f3h_affineNames.DEFAULT_KEY_A].deleteAllKeyframes()
+            # since H22
+            try:
+                current[f3h_affineNames.DEFAULT_KEY_A].setRangeToDefault()
+            except AttributeError:
+                pass
+            
             if current[f3h_affineNames.DEFAULT_KEY_A].eval() != f3h_affineDefaults.DEFAULT_DICT.get(f3h_affineNames.DEFAULT_KEY_A):
                 check = False
                 current[f3h_affineNames.DEFAULT_KEY_A].set(f3h_affineDefaults.DEFAULT_DICT.get(f3h_affineNames.DEFAULT_KEY_A))
@@ -10639,6 +10658,12 @@ class flam3h_iterator_utils
                     current[f3h_affineNames.DEFAULT_KEY_AY].set(f3h_affineDefaults.DEFAULT_DICT.get(f3h_affineNames.DEFAULT_KEY_AY))
                     current[f3h_affineNames.DEFAULT_KEY_AO].set(f3h_affineDefaults.DEFAULT_DICT.get(f3h_affineNames.DEFAULT_KEY_AO))
                     current[f3h_affineNames.DEFAULT_KEY_A].set(f3h_affineDefaults.DEFAULT_DICT.get(f3h_affineNames.DEFAULT_KEY_A))
+                    # since H22
+                    try:
+                        current[f3h_affineNames.DEFAULT_KEY_A].setRangeToDefault()
+                    except AttributeError:
+                        pass
+                    
                     # Print to Houdini's status bar
                     _MSG: str = f"{node.name()}: Iterator.{s_mp_index} PRE Affine ALL -> RESET"
                     flam3h_general_utils.set_status_msg(_MSG, 'MSG')
@@ -10705,6 +10730,12 @@ class flam3h_iterator_utils
             elif self.kwargs["alt"]:
                 current[f3h_affineNames.DEFAULT_KEY_A].lock(False)
                 current[f3h_affineNames.DEFAULT_KEY_A].deleteAllKeyframes()
+                # since H22
+                try:
+                    current[f3h_affineNames.DEFAULT_KEY_A].setRangeToDefault()
+                except AttributeError:
+                    pass
+                
                 if current[f3h_affineNames.DEFAULT_KEY_A].eval() != f3h_affineDefaults.DEFAULT_DICT.get(f3h_affineNames.DEFAULT_KEY_A):
                     check = False
                     # post affine
@@ -10728,6 +10759,12 @@ class flam3h_iterator_utils
                         current[f3h_affineNames.DEFAULT_KEY_AY].set(f3h_affineDefaults.DEFAULT_DICT.get(f3h_affineNames.DEFAULT_KEY_AY))
                         current[f3h_affineNames.DEFAULT_KEY_AO].set(f3h_affineDefaults.DEFAULT_DICT.get(f3h_affineNames.DEFAULT_KEY_AO))
                         current[f3h_affineNames.DEFAULT_KEY_A].set(f3h_affineDefaults.DEFAULT_DICT.get(f3h_affineNames.DEFAULT_KEY_A))
+                        # since H22
+                        try:
+                            current[f3h_affineNames.DEFAULT_KEY_A].setRangeToDefault()
+                        except AttributeError:
+                            pass
+                        
                         # Print to Houdini's status bar
                         _MSG: str = f"{node.name()}: Iterator.{s_mp_index} POST Affine ALL -> RESET"
                         flam3h_general_utils.set_status_msg(_MSG, 'MSG')
@@ -10791,6 +10828,12 @@ class flam3h_iterator_utils
         elif self.kwargs["alt"]:
             current[f3h_affineNames.DEFAULT_KEY_A].lock(False)
             current[f3h_affineNames.DEFAULT_KEY_A].deleteAllKeyframes()
+            # since H22
+            try:
+                current[f3h_affineNames.DEFAULT_KEY_A].setRangeToDefault()
+            except AttributeError:
+                pass
+            
             if current[f3h_affineNames.DEFAULT_KEY_A].eval() != f3h_affineDefaults.DEFAULT_DICT.get(f3h_affineNames.DEFAULT_KEY_A):
                 check = False
                 current[f3h_affineNames.DEFAULT_KEY_A].set(f3h_affineDefaults.DEFAULT_DICT.get(f3h_affineNames.DEFAULT_KEY_A))
@@ -10813,6 +10856,12 @@ class flam3h_iterator_utils
                     current[f3h_affineNames.DEFAULT_KEY_AY].set(f3h_affineDefaults.DEFAULT_DICT.get(f3h_affineNames.DEFAULT_KEY_AY))
                     current[f3h_affineNames.DEFAULT_KEY_AO].set(f3h_affineDefaults.DEFAULT_DICT.get(f3h_affineNames.DEFAULT_KEY_AO))
                     current[f3h_affineNames.DEFAULT_KEY_A].set(f3h_affineDefaults.DEFAULT_DICT.get(f3h_affineNames.DEFAULT_KEY_A))
+                    # since H22
+                    try:
+                        current[f3h_affineNames.DEFAULT_KEY_A].setRangeToDefault()
+                    except AttributeError:
+                        pass
+                    
                     # Print to Houdini's status bar
                     _MSG: str = f"{node.name()}: FF PRE Affine ALL -> RESET"
                     flam3h_general_utils.set_status_msg(_MSG, 'MSG')
@@ -10878,6 +10927,12 @@ class flam3h_iterator_utils
             elif self.kwargs["alt"]:
                 current[f3h_affineNames.DEFAULT_KEY_A].lock(False)
                 current[f3h_affineNames.DEFAULT_KEY_A].deleteAllKeyframes()
+                # since H22
+                try:
+                    current[f3h_affineNames.DEFAULT_KEY_A].setRangeToDefault()
+                except AttributeError:
+                    pass
+                
                 if current[f3h_affineNames.DEFAULT_KEY_A].eval() != f3h_affineDefaults.DEFAULT_DICT.get(f3h_affineNames.DEFAULT_KEY_A):
                     check = False
                     # post affine
@@ -10901,6 +10956,12 @@ class flam3h_iterator_utils
                         current[f3h_affineNames.DEFAULT_KEY_AY].set(f3h_affineDefaults.DEFAULT_DICT.get(f3h_affineNames.DEFAULT_KEY_AY))
                         current[f3h_affineNames.DEFAULT_KEY_AO].set(f3h_affineDefaults.DEFAULT_DICT.get(f3h_affineNames.DEFAULT_KEY_AO))
                         current[f3h_affineNames.DEFAULT_KEY_A].set(f3h_affineDefaults.DEFAULT_DICT.get(f3h_affineNames.DEFAULT_KEY_A))
+                        # since H22
+                        try:
+                            current[f3h_affineNames.DEFAULT_KEY_A].setRangeToDefault()
+                        except AttributeError:
+                            pass
+                        
                         # Print to Houdini's status bar
                         _MSG: str = f"{node.name()}: FF POST Affine ALL -> RESET"
                         flam3h_general_utils.set_status_msg(_MSG, 'MSG')
@@ -11240,10 +11301,10 @@ class flam3h_iterator_utils
                 prm.deleteAllKeyframes()
                 prm.revertToDefaults()
                 # since H22
-            try:
-                prm.setRangeToDefault()
-            except AttributeError:
-                pass
+                try:
+                    prm.setRangeToDefault()
+                except AttributeError:
+                    pass
                 
         for prm_name in n.prm_parametrics_tuple:
             for prefix in (f3h_ffPrmPrx.PRM, f3h_ffPrmPrx.PRM_PP):
@@ -11252,10 +11313,10 @@ class flam3h_iterator_utils
                 prm.deleteAllKeyframes()
                 prm.revertToDefaults()
                 # since H22
-            try:
-                prm.setRangeToDefault()
-            except AttributeError:
-                pass
+                try:
+                    prm.setRangeToDefault()
+                except AttributeError:
+                    pass
 
         # FF note
         node.parm(f"{f3h_ffPrmPrx.PRM}{n.main_note}").set("iterator_FF")
@@ -22698,6 +22759,13 @@ class out_flame_utils
                                                                         }
         
         flam3h_prm_utils.setParms(node, parms_out_sensor_data)
+        # since H22
+        for prm_name in parms_out_sensor_data.keys():
+            try:
+                node.parm(prm_name).setRangeToDefault()
+            except AttributeError:
+                pass
+            
         
     def reset_OUT_render(self) -> None:
         """Reset the OUT Render settings parameters tab.</br>
@@ -22719,6 +22787,12 @@ class out_flame_utils
                                                                 }
         
         flam3h_prm_utils.setParms(node, parms_out_render_data)
+        # since H22
+        for prm_name in parms_out_render_data.keys():
+            try:
+                node.parm(prm_name).setRangeToDefault()
+            except AttributeError:
+                pass
 
 
     def reset_OUT_kwargs(self) -> None:
