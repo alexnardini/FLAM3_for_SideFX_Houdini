@@ -3666,25 +3666,26 @@ true:                                             ; preds = %__llvm_entry
   %w37 = load double, double* %w
   %output39 = fmul double %w37, %SQRT
   %cosa41 = load double, double* %cosa
-  %output43 = fadd double %cosa41, %output11
-  %sina44 = load double, double* %sina
-  %output46 = fsub double %sina44, %output12
-  %return47 = call <2 x double> @"set@UFF"(double %output43, double %output46)
+  %sina42 = load double, double* %sina
+  %return43 = call <2 x double> @"set@UFF"(double %cosa41, double %sina42)
   %cast = call <2 x double> @"set@UF"(double %output39)
-  %output48 = call <2 x double> @"mul@UU"(<2 x double> %cast, <2 x double> %return47)
-  store <2 x double> %output48, <2 x double>* %p
+  %output44 = call <2 x double> @"mul@UU"(<2 x double> %cast, <2 x double> %return43)
+  %return47 = call double @"neg@FF"(double %output12)
+  %return48 = call <2 x double> @"set@UFF"(double %output11, double %return47)
+  %output49 = call <2 x double> @"add@UU"(<2 x double> %output44, <2 x double> %return48)
+  store <2 x double> %output49, <2 x double>* %p
   br label %end
 
 false:                                            ; preds = %__llvm_entry
-  %output52 = call double @"div@FF"(double %output8, double %SQRT)
-  %output53 = fadd double 1.000000e+00, %output52
-  %output54 = fmul double %w22, %output53
-  %output58 = fadd double %output15, %output11
-  %output61 = fsub double %output18, %output12
-  %return62 = call <2 x double> @"set@UFF"(double %output58, double %output61)
-  %cast63 = call <2 x double> @"set@UF"(double %output54)
-  %output64 = call <2 x double> @"mul@UU"(<2 x double> %cast63, <2 x double> %return62)
-  store <2 x double> %output64, <2 x double>* %p
+  %output53 = call double @"div@FF"(double %output8, double %SQRT)
+  %output54 = fadd double 1.000000e+00, %output53
+  %output55 = fmul double %w22, %output54
+  %cast60 = call <2 x double> @"set@UF"(double %output55)
+  %output61 = call <2 x double> @"mul@UU"(<2 x double> %cast60, <2 x double> %return)
+  %return64 = call double @"neg@FF"(double %output12)
+  %return65 = call <2 x double> @"set@UFF"(double %output11, double %return64)
+  %output66 = call <2 x double> @"add@UU"(<2 x double> %output61, <2 x double> %return65)
+  store <2 x double> %output66, <2 x double>* %p
   br label %end
 
 end:                                              ; preds = %false, %true
@@ -13230,7 +13231,7 @@ attributes #4 = { nounwind readonly }
 !precision = !{!2}
 
 !0 = !{!"cvex"}
-!1 = !{!"22.0.521"}
+!1 = !{!"22.0.508"}
 !2 = !{!"64"}
 !3 = !{!""}
 
