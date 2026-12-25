@@ -1389,12 +1389,14 @@ void V_LAZYSUSAN(
         sincos(aa, sina, cosa);
         rr = w * rr;
 
-        p = rr * set(cosa + lx, sina - ly);
+        p = rr * set(cosa, sina) + set(lx, -ly);
+
     }
     else{
         rr = w * (1.0 + space / rr);
 
-        p = rr * set(xx + lx, yy - ly);
+        p = rr * set(xx, yy) + set(lx, -ly);
+
     }
 }
 // ----------------------------

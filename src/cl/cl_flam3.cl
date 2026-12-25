@@ -2577,10 +2577,8 @@ static float2 CL_V_LAZYSUSAN(
 
         r = w * r;
 
-        return r * (float2)(
-            ca + lazy.x, 
-            sa - lazy.y
-        );
+        return r * (float2)(ca, sa) + (float2)(lazy.x, -lazy.y);
+
     }
     else{
 
@@ -2590,10 +2588,8 @@ static float2 CL_V_LAZYSUSAN(
         r = w * (1.0f + lazysusan.z / r);
     #endif
 
-        return r * (float2)(
-            xx + lazy.x, 
-            yy - lazy.y
-        );
+        return r * (float2)(xx, yy) + (float2)(lazy.x, -lazy.y);
+
     }
 }
 // ----------------------------
