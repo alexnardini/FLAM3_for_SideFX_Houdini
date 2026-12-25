@@ -55,7 +55,7 @@ They are all available in this Github repository.
 
 #### FLAM3H™ v2.3.12 indie -> H22.0 UP</br>FLAM3H™ v2.2.58 indie -> H21.0</br>FLAM3H™ v2.2.24 indie -> H20.5</br>FLAM3H™ v1.9.89 indie -> H19.0 to H20 ( _no longer maintained_ ) #### 
 
-- **Small fixes/improvements as part of an ongoing polishing pass H22 UP ONLY**:
+- **Small fixes/improvements as part of an ongoing polishing pass**:
    - Fixed Lazysusan variation as it was not matching the output of the original Flam3 ( _**GPU** and **CPU**_ ).
    - H22 reset parameter's kwargs definitions now reset also the parameters slider ranges.
 
