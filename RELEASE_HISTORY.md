@@ -51,6 +51,24 @@ They are all available in this Github repository.
 <br>
 <br>
 
+## <img width="24" height="24" src="./icons/iconSVGR.svg" /> [<ins>v2.3.12 indie</ins>](https://github.com/alexnardini/FLAM3_for_SideFX_Houdini/releases/tag/v2.3.12)  ##
+
+#### FLAM3H™ v2.3.12 indie -> H22.0 UP</br>FLAM3H™ v2.2.58 indie -> H21.0</br>FLAM3H™ v2.2.24 indie -> H20.5</br>FLAM3H™ v1.9.89 indie -> H19.0 to H20 ( _no longer maintained_ ) #### 
+
+- **Small fixes/improvements as part of an ongoing polishing pass H22 UP ONLY**:
+   - Fixed Lazysusan variation as it was not matching the output of the original Flam3 ( _**GPU** and **CPU**_ ).
+   - H22 reset parameter's kwargs definitions now reset also the parameters slider ranges.
+
+
+<br>
+<br>
+
+
+
+
+
+
+
 ## <img width="24" height="24" src="./icons/iconSVGR.svg" /> [<ins>v2.3.10 indie</ins>](https://github.com/alexnardini/FLAM3_for_SideFX_Houdini/releases/tag/v2.3.10)  ##
 
 _This is a re-release of the same version with some minor improvements that did not make it in the first attempt_.
