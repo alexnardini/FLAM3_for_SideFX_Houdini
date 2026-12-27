@@ -14554,9 +14554,9 @@ class xml_keys:
         XML_POST_AFFINE_ANGLE: Final = 'f3h_post_angle'
         
         # It happen that Houdini sometime round value to many, many decimals.
-        # I am limiting this to max 8 decimals on export so not to have the xml file explode with trailing floats...
+        # I am limiting this to max 10 decimals on export so not to have the xml file explode with trailing floats...
         # Increase this if for some reason you need more precision.
-        DEFAULT_ROUND_DECIMAL_COUNT: Final = 8
+        DEFAULT_ROUND_DECIMAL_COUNT: Final = 10
         
         # LIMITS for the number of variations FLAM3H™ allow based on their type.
         DEFAULT_MAX_ITER_VARS: Final = 4

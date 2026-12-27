@@ -12547,9 +12547,9 @@ set its Weight to 0(Zero) instead."""
 
 
 # It happen that Houdini sometime round value to many, many decimals.
-# I am limiting this to max 8 decimals on export so not to have the xml file explode with trailing floats...
+# I am limiting this to max 10 decimals on export so not to have the xml file explode with trailing floats...
 # Increase this if for some reason you need more precision.
-ROUND_DECIMAL_COUNT: int = 8
+ROUND_DECIMAL_COUNT: int = 10
 
 # XML
 XML_FLAME_NAME = 'flame'
