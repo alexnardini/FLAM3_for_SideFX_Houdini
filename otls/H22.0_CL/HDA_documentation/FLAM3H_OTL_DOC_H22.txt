@@ -5832,7 +5832,7 @@ _Documentation for each of them is also provided_.
     fully developed within the SideFX Houdini environment, no HDK.
 
     It makes real-time fractal flame editing in Houdini possible<br />
-    by running billions of iterations per second on AMD and Nvidia GPUs.<br />
+    by running billions of iterations per second on [AMD|Wp:AMD] and [Nvidia|Wp:Nvidia] GPUs.<br />
 
     By defaults, the GPU mode intentionally uses general-purpose OpenCL kernels.<br />
     It lets you explore different combinations of variations and settings<br />
