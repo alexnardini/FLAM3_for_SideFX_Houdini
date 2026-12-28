@@ -60,7 +60,7 @@ _This is a re-release of the same version with some minor improvements that did 
 - **Small fixes/improvements as part of an ongoing polishing pass**:
    - _Worth a mention_:
       - Fixed Lazysusan variation as it was not matching the output of the original Flam3 ( _**GPU** and **CPU**_ ).
-      - Fixed Elliptic variation with negative weight values.
+      - Fixed Elliptic variation with negative weight values ( _**GPU**_ ).
       - H22 reset parameter's kwargs definitions now reset also the parameters slider ranges.
 
 
