@@ -7581,8 +7581,15 @@ class flam3h_iterator_utils
             else:
                 prm_from = node.parm(f"{prm[0]}{id}")
                 prm_to = node.parm(f"{prm_list_affine_from[idx][0]}{id}")
+                
                 prm_to.lock(False)
                 prm_to.deleteAllKeyframes()
+                # since H22
+                try:
+                    prm_to.setRangeToDefault()
+                except AttributeError:
+                    pass
+                
                 keyframes: tuple[hou.Keyframe, ...] = prm_from.keyframes()
                 if keyframes:
                     for k in keyframes:
