@@ -2440,7 +2440,7 @@ static float2 CL_V_ELLIPTIC(
 
     float wscale = w * 0.636619772367581343076f; // (2.0f / M_PI);
     float logterm = log1p(xmaxm1 + ssx);
-    float y = copysign(wscale * logterm, in.y);
+    float y = wscale * copysign(logterm, in.y);
 
     return (float2)(
         wscale * asin(clamp(a, -1.0f, 1.0f)),
