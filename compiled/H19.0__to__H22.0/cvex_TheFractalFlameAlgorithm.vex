@@ -2171,35 +2171,39 @@ __llvm_entry:
   %output = call { double, double } @"assign@FFU"(<2 x double> %julian1)
   %output2 = extractvalue { double, double } %output, 0
   %output3 = extractvalue { double, double } %output, 1
+  %return = call double @"abs@FF"(double %output2)
   %output7 = call double @"div@FF"(double %output3, double %output2)
   %output8 = call double @"div@FF"(double %output7, double 2.000000e+00)
-  %return = call double @"nrandom@F:S"(i8* getelementptr inbounds ([8 x i8], [8 x i8]* @0, i64 0, i64 0))
-  %output10 = fmul double %output2, %return
-  %return11 = call double @"trunc@FF"(double %output10)
-  %cast = fptosi double %return11 to i64
-  %_p12 = load <2 x double>, <2 x double>* %_p
-  store <2 x double> %_p12, <2 x double>* %0
+  %return10 = call double @"nrandom@F:S"(i8* getelementptr inbounds ([8 x i8], [8 x i8]* @0, i64 0, i64 0))
+  %output11 = fmul double %return, %return10
+  %return12 = call double @"trunc@FF"(double %output11)
+  %cast = fptosi double %return12 to i64
+  %_p13 = load <2 x double>, <2 x double>* %_p
+  store <2 x double> %_p13, <2 x double>* %0
   %ATANYX = call double @"ATANYX@FU"(<2 x double>* %0)
-  %cast14 = sitofp i64 %cast to double
-  %output15 = fmul double 0x401921FB54442D18, %cast14
-  %output16 = fadd double %ATANYX, %output15
-  %output18 = call double @"div@FF"(double %output16, double %output2)
-  %w19 = load double, double* %w
-  %_p20 = load <2 x double>, <2 x double>* %_p
-  store <2 x double> %_p20, <2 x double>* %1
+  %cast15 = sitofp i64 %cast to double
+  %output16 = fmul double 0x401921FB54442D18, %cast15
+  %output17 = fadd double %ATANYX, %output16
+  %output19 = call double @"div@FF"(double %output17, double %output2)
+  %w20 = load double, double* %w
+  %_p21 = load <2 x double>, <2 x double>* %_p
+  store <2 x double> %_p21, <2 x double>* %1
   %SUMSQ = call double @"SUMSQ@FU"(<2 x double>* %1)
-  %return22 = call double @"pow@FFF"(double %SUMSQ, double %output8)
-  %output23 = fmul double %w19, %return22
-  store double %output18, double* %2
+  %return23 = call double @"pow@FFF"(double %SUMSQ, double %output8)
+  %output24 = fmul double %w20, %return23
+  store double %output19, double* %2
   call void @"sincos@FFF"(double* %2, double* %sina, double* %cosa)
-  %cosa26 = load double, double* %cosa
-  %sina27 = load double, double* %sina
-  %return28 = call <2 x double> @"set@UFF"(double %cosa26, double %sina27)
-  %cast29 = call <2 x double> @"set@UF"(double %output23)
-  %output30 = call <2 x double> @"mul@UU"(<2 x double> %cast29, <2 x double> %return28)
-  store <2 x double> %output30, <2 x double>* %p
+  %cosa27 = load double, double* %cosa
+  %sina28 = load double, double* %sina
+  %return29 = call <2 x double> @"set@UFF"(double %cosa27, double %sina28)
+  %cast30 = call <2 x double> @"set@UF"(double %output24)
+  %output31 = call <2 x double> @"mul@UU"(<2 x double> %cast30, <2 x double> %return29)
+  store <2 x double> %output31, <2 x double>* %p
   ret void
 }
+
+; Function Attrs: nounwind
+declare double @"abs@FF"(double) #2
 
 ; Function Attrs: alwaysinline nounwind
 define private void @"V_JULIASCOPE@UUFU"(<2 x double>* %p, <2 x double>* %_p, double* %w, <2 x double>* %juliascope) #0 {
@@ -2218,45 +2222,46 @@ __llvm_entry:
   %_p4 = load <2 x double>, <2 x double>* %_p
   store <2 x double> %_p4, <2 x double>* %0
   %ATANYX = call double @"ATANYX@FU"(<2 x double>* %0)
+  %return = call double @"abs@FF"(double %output2)
   %output8 = call double @"div@FF"(double %output3, double %output2)
   %output9 = call double @"div@FF"(double %output8, double 2.000000e+00)
-  %return = call double @"nrandom@F:S"(i8* getelementptr inbounds ([8 x i8], [8 x i8]* @0, i64 0, i64 0))
-  %output11 = fmul double %output2, %return
-  %return12 = call double @"trunc@FF"(double %output11)
-  %cast = fptosi double %return12 to i64
-  %return14 = and i64 %cast, 1
-  %return15 = call i64 @"eq@III"(i64 %return14, i64 0)
-  %3 = icmp ne i64 %return15, 0
-  %cast17 = sitofp i64 %cast to double
-  %output18 = fmul double 0x401921FB54442D18, %cast17
+  %return11 = call double @"nrandom@F:S"(i8* getelementptr inbounds ([8 x i8], [8 x i8]* @0, i64 0, i64 0))
+  %output12 = fmul double %return, %return11
+  %return13 = call double @"trunc@FF"(double %output12)
+  %cast = fptosi double %return13 to i64
+  %return15 = and i64 %cast, 1
+  %return16 = call i64 @"eq@III"(i64 %return15, i64 0)
+  %3 = icmp ne i64 %return16, 0
+  %cast18 = sitofp i64 %cast to double
+  %output19 = fmul double 0x401921FB54442D18, %cast18
   br i1 %3, label %true, label %false
 
 true:                                             ; preds = %__llvm_entry
-  %output20 = fadd double %output18, %ATANYX
-  %output22 = call double @"div@FF"(double %output20, double %output2)
+  %output21 = fadd double %output19, %ATANYX
+  %output23 = call double @"div@FF"(double %output21, double %output2)
   br label %end
 
 false:                                            ; preds = %__llvm_entry
-  %output27 = fsub double %output18, %ATANYX
-  %output29 = call double @"div@FF"(double %output27, double %output2)
+  %output28 = fsub double %output19, %ATANYX
+  %output30 = call double @"div@FF"(double %output28, double %output2)
   br label %end
 
 end:                                              ; preds = %false, %true
-  %phi = phi double [ %output22, %true ], [ %output29, %false ]
+  %phi = phi double [ %output23, %true ], [ %output30, %false ]
   store double %phi, double* %1
   call void @"sincos@FFF"(double* %1, double* %sina, double* %cosa)
-  %w31 = load double, double* %w
-  %_p32 = load <2 x double>, <2 x double>* %_p
-  store <2 x double> %_p32, <2 x double>* %2
+  %w32 = load double, double* %w
+  %_p33 = load <2 x double>, <2 x double>* %_p
+  store <2 x double> %_p33, <2 x double>* %2
   %SUMSQ = call double @"SUMSQ@FU"(<2 x double>* %2)
-  %return34 = call double @"pow@FFF"(double %SUMSQ, double %output9)
-  %output35 = fmul double %w31, %return34
-  %cosa37 = load double, double* %cosa
-  %sina38 = load double, double* %sina
-  %return39 = call <2 x double> @"set@UFF"(double %cosa37, double %sina38)
-  %cast40 = call <2 x double> @"set@UF"(double %output35)
-  %output41 = call <2 x double> @"mul@UU"(<2 x double> %cast40, <2 x double> %return39)
-  store <2 x double> %output41, <2 x double>* %p
+  %return35 = call double @"pow@FFF"(double %SUMSQ, double %output9)
+  %output36 = fmul double %w32, %return35
+  %cosa38 = load double, double* %cosa
+  %sina39 = load double, double* %sina
+  %return40 = call <2 x double> @"set@UFF"(double %cosa38, double %sina39)
+  %cast41 = call <2 x double> @"set@UF"(double %output36)
+  %output42 = call <2 x double> @"mul@UU"(<2 x double> %cast41, <2 x double> %return40)
+  store <2 x double> %output42, <2 x double>* %p
   ret void
 }
 
@@ -2789,9 +2794,6 @@ end:                                              ; preds = %false, %true
   store <2 x double> %output27, <2 x double>* %p
   ret void
 }
-
-; Function Attrs: nounwind
-declare double @"abs@FF"(double) #2
 
 ; Function Attrs: alwaysinline nounwind
 define private void @"V_DISC2@UUFUV"(<2 x double>* %p, <2 x double>* %_p, double* %w, <2 x double>* %disc2, <3 x double>* %disc2_pc) #0 {
