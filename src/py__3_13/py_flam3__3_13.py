@@ -6686,6 +6686,8 @@ class flam3h_general_utils
                 for key, value in parms_mb_dict.items():
                     if key not in (f3h_tabs.MB.PRM_DO, f3h_tabs.MB.PRM_VIZ):
                         flam3h_prm_utils.set(node, key, value)
+                        # since H22
+                        node.parm(key).setRangeToDefault()
                 
                 _MSG: str = f"MB: RESET"
                 self.set_status_msg(f"{node.name()}: {_MSG}", 'MSG')
