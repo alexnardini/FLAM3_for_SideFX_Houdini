@@ -632,7 +632,7 @@ void V_JULIAN(
     float power, jdist, julian_rN, julian_cn, tmpr, rr, sina, cosa;
     assign(power, jdist, julian);
 
-    julian_rN = power;
+    julian_rN = abs(power);
     julian_cn = jdist / power / 2.0;
     t_rnd = (int)trunc(julian_rN * nrandom('twister'));
     tmpr = ( ATANYX(_p) + M_TAU * t_rnd ) / power;
@@ -656,7 +656,7 @@ void V_JULIASCOPE(
     assign(power, jdist, juliascope);
 
     _ATANYX = ATANYX(_p);
-    julian_rN = power;
+    julian_rN = abs(power);
     julian_cn = jdist / power / 2.0;
     t_rnd = (int)trunc(julian_rN * nrandom('twister'));
     tmpr = ((t_rnd & 1) == 0) ? (M_TAU * t_rnd + _ATANYX) / power : (M_TAU * t_rnd - _ATANYX) / power;
