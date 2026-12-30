@@ -1399,7 +1399,7 @@ static float2 CL_V_JULIAN(
     float r2 = SUMSQ(in);
     float a  = ATANYX(in);
 
-    int t_rnd = (int)(julian.x * x_rng_next_float(state));
+    int t_rnd = (int)(fabs(julian.x) * x_rng_next_float(state));
 
 #ifdef USE_FMA
     float tmpr = fma(M_TAU, t_rnd, a) * inv_jx;
@@ -1438,7 +1438,7 @@ static float2 CL_V_JULIASCOPE(
     float _ATANYX = ATANYX(in);
     float julian_cn = juliascope.y * inv_jx * 0.5f;
 
-    int t_rnd = (int)(juliascope.x * x_rng_next_float(state));
+    int t_rnd = (int)(fabs(juliascope.x) * x_rng_next_float(state));
 
     float sign = (t_rnd & 1) ? -1.0f : 1.0f;
 #ifdef USE_FMA
@@ -2350,28 +2350,28 @@ static float2 CL_V_EDISC(
     float r2 = sqrt(tmp - tmp2);
 #endif
 
-    float xmax = Zeps((r1 + r2) * 0.5f);
+    float xmax = fmax((r1 + r2) * 0.5f, 1.0f);
 
 #ifdef USE_SPECIALIZE
     #ifdef USE_F3C
         #ifdef USE_NATIVE
             float t = native_sqrt(xmax - 1.0f);
             float aa1 = native_log(xmax + t);
-            float aa2 = -acos(native_divide(in.x, xmax));
+            float aa2 = -acos(clamp(native_divide(in.x, xmax), -1.0f, 1.0f));
         #else
             float t = sqrt(xmax - 1.0f);
             float aa1 = log(xmax + t);
-            float aa2 = -acos(in.x / xmax);
+            float aa2 = -acos(clamp(in.x / xmax, -1.0f, 1.0f));
         #endif
     #else
         #ifdef USE_NATIVE
             float t = native_sqrt(xmax - 1.0f);
             float aa1 = native_log(xmax + t);
-            float aa2 = acos(native_divide(in.x, xmax));
+            float aa2 = acos(clamp(native_divide(in.x, xmax), -1.0f, 1.0f));
         #else
             float t = sqrt(xmax - 1.0f);
             float aa1 = log(xmax + t);
-            float aa2 = acos(in.x / xmax);
+            float aa2 = acos(clamp(in.x / xmax, -1.0f, 1.0f));
         #endif
     #endif
 #else
@@ -2379,17 +2379,17 @@ static float2 CL_V_EDISC(
         float t = native_sqrt(xmax - 1.0f);
         float aa1 = native_log(xmax + t);
         #ifdef USE_FMA
-            float aa2 = fma(-2.0f, (float)F3C, 1.0f) * acos(native_divide(in.x, xmax));
+            float aa2 = fma(-2.0f, (float)F3C, 1.0f) * acos(clamp(native_divide(in.x, xmax), -1.0f, 1.0f));
         #else
-            float aa2 = (1.0f - 2.0f * (float)F3C) * acos(native_divide(in.x, xmax));
+            float aa2 = (1.0f - 2.0f * (float)F3C) * acos(clamp(native_divide(in.x, xmax), -1.0f, 1.0f));
         #endif
     #else
         float t = sqrt(xmax - 1.0f);
         float aa1 = log(xmax + t);
         #ifdef USE_FMA
-            float aa2 = fma(-2.0f, (float)F3C, 1.0f) * acos(in.x / xmax);
+            float aa2 = fma(-2.0f, (float)F3C, 1.0f) * acos(clamp(in.x / xmax, -1.0f, 1.0f));
         #else
-            float aa2 = (1.0f - 2.0f * (float)F3C) * acos(in.x / xmax);
+            float aa2 = (1.0f - 2.0f * (float)F3C) * acos(clamp(in.x / xmax, -1.0f, 1.0f));
         #endif
     #endif
 #endif
@@ -3434,9 +3434,9 @@ static float2 CL_V_COT(
 #endif
 
 #ifdef USE_NATIVE
-    float den = native_divide(w, (cotcosh - cotcos));
+    float den = native_divide(w, Zeps(cotcosh - cotcos));
 #else
-    float den = w / (cotcosh - cotcos);
+    float den = w / Zeps(cotcosh - cotcos);
 #endif
 
 #ifdef USE_SPECIALIZE
