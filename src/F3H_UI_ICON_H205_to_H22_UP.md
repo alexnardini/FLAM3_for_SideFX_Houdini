@@ -135,7 +135,7 @@ hicon:/SVGIcons.index?NETWORKS_vop.svg
 <p align="left"><img width="80" height="80" src="../icons/icon_optionOCLSVG.svg" /></br>See <a href="../THIRD-PARTY_NOTICES.md#2-opencl">Third-Party Notices</a> for usage details.</p>
 
 ```
-opdef:/alexnardini::Sop/FLAM3H?icon_optionToolOCLSVG.svg
+opdef:/alexnardini::Sop/FLAM3H?icon_optionOCLSVG.svg
 ```
 
 ### <img width="16" height="16" src="../icons/icon_buttonButtonSVG.svg" /> H21, H22* Button icon (_v2.x_)
@@ -157,7 +157,7 @@ opdef:/alexnardini::Sop/FLAM3H?icon_optionToolOCLSVG.svg
 <p align="left"><img width="80" height="80" src="../icons/icon_optionOCLSpecSVG.svg" /></br>See <a href="../THIRD-PARTY_NOTICES.md#2-opencl">Third-Party Notices</a> for usage details.</p>
 
 ```
-opdef:/alexnardini::Sop/FLAM3H?icon_optionToolOCLSpecSVG.svg
+opdef:/alexnardini::Sop/FLAM3H?icon_optionOCLSpecSVG.svg
 ```
 
 ### <img width="16" height="16" src="../icons/icon_buttonButtonSVG.svg" /> H21, H22* Button icon (_v2.x_)
