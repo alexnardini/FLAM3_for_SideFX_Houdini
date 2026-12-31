@@ -17752,7 +17752,7 @@ class in_flame_utils
         prm_ccb_name: str | None = XML_RENDER_HOUDINI_DICT.get(xml_keys.XML_CC_CURVE_BLUE)
         assert prm_ccb_name is not None
         prm_ccb = node.parm(prm_ccb_name)
-        prm_ccb_val: str = f3r.out_curve_green[preset_id]
+        prm_ccb_val: str = f3r.out_curve_blue[preset_id]
         if prm_ccb_val in xml_keys.DEFAULT_CC_CURVE_ALL:
             flam3h_prm_utils.private_prm_set(node, prm_ccb, xml_keys.DEFAULT_CC_CURVE)
         else:
