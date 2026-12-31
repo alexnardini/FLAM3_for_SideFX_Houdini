@@ -2728,12 +2728,13 @@ class flam3h_scripts
             (None):
         """  
 
+        _len: Callable[[list[Any]], int] = len
         # Iterators
         iter_num: int = node.parm(f3h_tabs.PRM_ITERATORS_COUNT).eval()
         prm_list_post_affine: tuple[tuple[str, int], ...] = flam3h_iterator().sec_postAffine
         prm_list_post_affine_XYOA: tuple[tuple[str, int], ...] = prm_list_post_affine[1:]
-        keyframes_iters: list[list[int]] = [[item for sublist in k for item in sublist] for k in [[[1 if p.keyframes() else 0 for p in node.parmTuple(f"{prm_list_post_affine_XYOA[idx][0]}{id + 1}")] if prm_list_post_affine_XYOA[idx][1] else [1 if node.parm(f"{prm_list_post_affine_XYOA[idx][0]}{id + 1}").keyframes() else 0] for idx in range(len(prm_list_post_affine_XYOA))] for id in range(iter_num)]]
-        collect_iters: list[list[tuple[float, ...] | float]] = [[node.parmTuple(f"{prm_list_post_affine_XYOA[idx][0]}{id + 1}").eval() if prm_list_post_affine_XYOA[idx][1] else node.parm(f"{prm_list_post_affine_XYOA[idx][0]}{id + 1}").eval() for idx in range(len(prm_list_post_affine_XYOA))] for id in range(iter_num)]
+        keyframes_iters: list[list[int]] = [[item for sublist in k for item in sublist] for k in [[[1 if p.keyframes() else 0 for p in node.parmTuple(f"{prm_list_post_affine_XYOA[idx][0]}{id + 1}")] if prm_list_post_affine_XYOA[idx][1] else [1 if node.parm(f"{prm_list_post_affine_XYOA[idx][0]}{id + 1}").keyframes() else 0] for idx in range(_len(prm_list_post_affine_XYOA))] for id in range(iter_num)]]
+        collect_iters: list[list[tuple[float, ...] | float]] = [[node.parmTuple(f"{prm_list_post_affine_XYOA[idx][0]}{id + 1}").eval() if prm_list_post_affine_XYOA[idx][1] else node.parm(f"{prm_list_post_affine_XYOA[idx][0]}{id + 1}").eval() for idx in range(_len(prm_list_post_affine_XYOA))] for id in range(iter_num)]
         for id, affine in enumerate(collect_iters):
             prm_iter_name: str = f"{prm_list_post_affine[0][0]}{id + 1}"
             if node.parm(prm_iter_name).eval() and 1 not in keyframes_iters[id] and affine == f3h_affineDefaults.DEFAULT_VALS:
@@ -2746,8 +2747,8 @@ class flam3h_scripts
         # FF
         prm_list_post_affine_FF: tuple[tuple[str, int], ...] = flam3h_iterator_FF().sec_postAffine_FF
         prm_list_post_affine_FF_XYOA: tuple[tuple[str, int], ...] = prm_list_post_affine_FF[1:]
-        keyframes_FF: list[int] = [item for sublist in [[1 if p.keyframes() else 0 for p in node.parmTuple(f"{prm_list_post_affine_FF_XYOA[idx][0]}")] if prm_list_post_affine_FF_XYOA[idx][1] else [1 if node.parm(f"{prm_list_post_affine_FF_XYOA[idx][0]}").keyframes() else 0] for idx in range(len(prm_list_post_affine_FF_XYOA))] for item in sublist]
-        collect_FF: list[tuple[float, ...] | float] = [node.parmTuple(f"{prm_list_post_affine_FF_XYOA[idx][0]}").eval() if prm_list_post_affine_FF_XYOA[idx][1] else node.parm(f"{prm_list_post_affine_FF_XYOA[idx][0]}").eval() for idx in range(len(prm_list_post_affine_FF_XYOA))]
+        keyframes_FF: list[int] = [item for sublist in [[1 if p.keyframes() else 0 for p in node.parmTuple(f"{prm_list_post_affine_FF_XYOA[idx][0]}")] if prm_list_post_affine_FF_XYOA[idx][1] else [1 if node.parm(f"{prm_list_post_affine_FF_XYOA[idx][0]}").keyframes() else 0] for idx in range(_len(prm_list_post_affine_FF_XYOA))] for item in sublist]
+        collect_FF: list[tuple[float, ...] | float] = [node.parmTuple(f"{prm_list_post_affine_FF_XYOA[idx][0]}").eval() if prm_list_post_affine_FF_XYOA[idx][1] else node.parm(f"{prm_list_post_affine_FF_XYOA[idx][0]}").eval() for idx in range(_len(prm_list_post_affine_FF_XYOA))]
         prm_ff_name: str = f"{prm_list_post_affine_FF[0][0]}"
         if node.parm(prm_ff_name).eval() and 1 not in keyframes_FF and collect_FF == f3h_affineDefaults.DEFAULT_VALS:
             prm_node = node.parm(prm_ff_name)
@@ -7485,10 +7486,11 @@ class flam3h_iterator_utils
             (bool): True if the affine are default values and False if they are not.
         """   
 
+        _len: Callable[[list[Any]], int] = len
         if post:
             prm_list_affine_XYOA: tuple[tuple[str, int], ...] = prm_list_affine[1:]
-            keyframes_post: list[int] = [item for sublist in [[1 if p.keyframes() else 0 for p in node.parmTuple(f"{prm_list_affine_XYOA[idx][0]}{id}")] if prm_list_affine_XYOA[idx][1] else [1 if node.parm(f"{prm_list_affine_XYOA[idx][0]}{id}").keyframes() else 0] for idx in range(len(prm_list_affine_XYOA))] for item in sublist]
-            collect_post: list[tuple[float, ...] | float] = [node.parmTuple(f"{prm_list_affine_XYOA[idx][0]}{id}").eval() if prm_list_affine_XYOA[idx][1] else node.parm(f"{prm_list_affine_XYOA[idx][0]}{id}").eval() for idx in range(len(prm_list_affine_XYOA))]
+            keyframes_post: list[int] = [item for sublist in [[1 if p.keyframes() else 0 for p in node.parmTuple(f"{prm_list_affine_XYOA[idx][0]}{id}")] if prm_list_affine_XYOA[idx][1] else [1 if node.parm(f"{prm_list_affine_XYOA[idx][0]}{id}").keyframes() else 0] for idx in range(_len(prm_list_affine_XYOA))] for item in sublist]
+            collect_post: list[tuple[float, ...] | float] = [node.parmTuple(f"{prm_list_affine_XYOA[idx][0]}{id}").eval() if prm_list_affine_XYOA[idx][1] else node.parm(f"{prm_list_affine_XYOA[idx][0]}{id}").eval() for idx in range(_len(prm_list_affine_XYOA))]
             if 1 not in keyframes_post and collect_post == f3h_affineDefaults.DEFAULT_VALS:
                 prm_name: str = prm_list_affine[0][0]
                 prm_node = node.parm(f"{prm_name}{id}")
@@ -7502,8 +7504,8 @@ class flam3h_iterator_utils
             
             return False
 
-        keyframes_pre: list[int] = [item for sublist in [[1 if p.keyframes() else 0 for p in node.parmTuple(f"{prm_list_affine[idx][0]}{id}")] if prm_list_affine[idx][1] else [1 if node.parm(f"{prm_list_affine[idx][0]}{id}").keyframes() else 0] for idx in range(len(prm_list_affine))] for item in sublist]
-        collect_pre: list[tuple[float, ...] | float] = [node.parmTuple(f"{prm_list_affine[idx][0]}{id}").eval() if prm_list_affine[idx][1] else node.parm(f"{prm_list_affine[idx][0]}{id}").eval() for idx in range(len(prm_list_affine))]
+        keyframes_pre: list[int] = [item for sublist in [[1 if p.keyframes() else 0 for p in node.parmTuple(f"{prm_list_affine[idx][0]}{id}")] if prm_list_affine[idx][1] else [1 if node.parm(f"{prm_list_affine[idx][0]}{id}").keyframes() else 0] for idx in range(_len(prm_list_affine))] for item in sublist]
+        collect_pre: list[tuple[float, ...] | float] = [node.parmTuple(f"{prm_list_affine[idx][0]}{id}").eval() if prm_list_affine[idx][1] else node.parm(f"{prm_list_affine[idx][0]}{id}").eval() for idx in range(_len(prm_list_affine))]
         if 1 not in keyframes_pre and collect_pre == f3h_affineDefaults.DEFAULT_VALS:
             return True
         
@@ -7528,10 +7530,11 @@ class flam3h_iterator_utils
             (bool): True if the affine are default values and False if they are not.
         """   
         
+        _len: Callable[[list[Any]], int] = len
         if post:
             prm_list_affine_XYOA: tuple[tuple[str, int], ...] = prm_list_affine[1:]
-            keyframes_post: list[int] = [item for sublist in [[1 if p.keyframes() else 0 for p in node.parmTuple(f"{prm_list_affine_XYOA[idx][0]}")] if prm_list_affine_XYOA[idx][1] else [1 if node.parm(f"{prm_list_affine_XYOA[idx][0]}").keyframes() else 0] for idx in range(len(prm_list_affine_XYOA))] for item in sublist]
-            collect_post: list[tuple[float, ...] | float] = [node.parmTuple(f"{prm_list_affine_XYOA[idx][0]}").eval() if prm_list_affine_XYOA[idx][1] else node.parm(f"{prm_list_affine_XYOA[idx][0]}").eval() for idx in range(len(prm_list_affine_XYOA))]
+            keyframes_post: list[int] = [item for sublist in [[1 if p.keyframes() else 0 for p in node.parmTuple(f"{prm_list_affine_XYOA[idx][0]}")] if prm_list_affine_XYOA[idx][1] else [1 if node.parm(f"{prm_list_affine_XYOA[idx][0]}").keyframes() else 0] for idx in range(_len(prm_list_affine_XYOA))] for item in sublist]
+            collect_post: list[tuple[float, ...] | float] = [node.parmTuple(f"{prm_list_affine_XYOA[idx][0]}").eval() if prm_list_affine_XYOA[idx][1] else node.parm(f"{prm_list_affine_XYOA[idx][0]}").eval() for idx in range(_len(prm_list_affine_XYOA))]
             if 1 not in keyframes_post and collect_post == f3h_affineDefaults.DEFAULT_VALS:
                 prm_name: str = prm_list_affine[0][0]
                 prm_node = node.parm(prm_name)
@@ -7545,8 +7548,8 @@ class flam3h_iterator_utils
             
             return False
 
-        keyframes_pre: list[int] = [item for sublist in [[1 if p.keyframes() else 0 for p in node.parmTuple(f"{prm_list_affine[idx][0]}")] if prm_list_affine[idx][1] else [1 if node.parm(f"{prm_list_affine[idx][0]}").keyframes() else 0] for idx in range(len(prm_list_affine))] for item in sublist]
-        collect_pre: list[tuple[float, ...] | float] = [node.parmTuple(f"{prm_list_affine[idx][0]}").eval() if prm_list_affine[idx][1] else node.parm(f"{prm_list_affine[idx][0]}").eval() for idx in range(len(prm_list_affine))]
+        keyframes_pre: list[int] = [item for sublist in [[1 if p.keyframes() else 0 for p in node.parmTuple(f"{prm_list_affine[idx][0]}")] if prm_list_affine[idx][1] else [1 if node.parm(f"{prm_list_affine[idx][0]}").keyframes() else 0] for idx in range(_len(prm_list_affine))] for item in sublist]
+        collect_pre: list[tuple[float, ...] | float] = [node.parmTuple(f"{prm_list_affine[idx][0]}").eval() if prm_list_affine[idx][1] else node.parm(f"{prm_list_affine[idx][0]}").eval() for idx in range(_len(prm_list_affine))]
         if 1 not in keyframes_pre and collect_pre == f3h_affineDefaults.DEFAULT_VALS:
             return True
         
