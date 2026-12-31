@@ -504,13 +504,13 @@ static inline float2 affine(const float2 in, const affine_t affine)
 // Mathematical reference value.
 // Currently evaluated in float precision (remove 'f' for double precision).
 #ifndef M_PI
-    #define M_PI 3.141592653589793238462f
+    #define M_PI 3.141592653589793238462f       // M_PI
 #endif
 #ifndef M_1_PI
-    #define M_1_PI  0.318309886183790671538f
+    #define M_1_PI  0.318309886183790671538f    // (1.0f / M_PI);
 #endif
 #ifndef M_2_PI
-    #define M_2_PI  0.636619772367581343076f
+    #define M_2_PI  0.636619772367581343076f    // (2.0f / M_PI);
 #endif
 // end just in case
 
@@ -521,8 +521,8 @@ static inline float2 affine(const float2 in, const affine_t affine)
 #define EPS     1.1920929e-7f
 #define Zeps(x) select((x), (x) + EPS, isequal((x), (x) * 0.0f))
 
-#define M_TAU   6.283185307179586476925f
-#define M_1_2PI 0.159154943091895335769f
+#define M_TAU   6.283185307179586476925f        // (2.0f * M_PI);
+#define M_1_2PI 0.159154943091895335769f        // (1.0f / M_TAU);
 #define FLOAT_MAX_TAN 8388607.0f
 #define FLOAT_MIN_TAN -FLOAT_MAX_TAN
 
@@ -2438,7 +2438,7 @@ static float2 CL_V_ELLIPTIC(
     float ssx = sqrt(fmax(xmaxm1, 0.0f));
 #endif
 
-    float wscale = w * 0.636619772367581343076f; // (2.0f / M_PI);
+    float wscale = w * M_2_PI;
     float logterm = log1p(xmaxm1 + ssx);
     float y = wscale * copysign(logterm, in.y);
 
