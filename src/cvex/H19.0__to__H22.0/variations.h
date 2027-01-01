@@ -2243,7 +2243,12 @@ void V_BWRAPS(
 
     // PRECALC
     float radius = 0.5 * (cellsize / (1.0 + space*space ));
-    g2 = sqrt(gain) / cellsize + 1e-6;
+
+    // Apophysis
+    g2 = (gain * gain) / cellsize + 1e-6;
+    // Fracrtorium
+    // g2 = (gain * gain) + 1e-6;
+    
     max_bubble = g2 * radius;
     max_bubble = (max_bubble>2.0) ? 1.0 : max_bubble*1.0/( (max_bubble*max_bubble)/4.0+1.0);
     r2 = radius*radius;

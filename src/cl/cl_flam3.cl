@@ -996,7 +996,7 @@ static float2 CL_V_WAVES(
     #ifdef USE_FMA
         fma((float2)(b, e), sin(in.yx * m_D2), in);
     #else
-        in + (float2)(b, e) * sin(in.yx * m_D2);
+        (in + (float2)(b, e) * sin(in.yx * m_D2));
     #endif
 #endif
 }
@@ -4040,7 +4040,10 @@ static float2 CL_V_BWRAPS(
         float radius = 0.5f * (native_divide(bwraps.x, (1.0f + bwraps.y * bwraps.y)));
     #endif
 
-    float g2 = native_divide(native_sqrt(fabs(bwraps.z)), bwraps.x) + 1e-6f;
+    // Apophysis
+    float g2 = native_divide((bwraps.z * bwraps.z), bwraps.x) + 1e-6f;
+    // Fractorium
+    // float g2 = (bwraps.z * bwraps.z) + 1e-6f;
     
 #else
     // precalc
@@ -4050,7 +4053,10 @@ static float2 CL_V_BWRAPS(
         float radius = 0.5f * (bwraps.x / (1.0f + bwraps.y * bwraps.y));
     #endif
 
-    float g2 = sqrt(fabs(bwraps.z)) / bwraps.x + 1e-6f;
+    // Apophysis
+    float g2 = (bwraps.z * bwraps.z) / bwraps.x + 1e-6f;
+    // Fractorium
+    // float g2 = (bwraps.z * bwraps.z) + 1e-6f;
 
 #endif
 
@@ -4202,11 +4208,11 @@ static float2 CL_V_POLYNOMIAL(
     float2 in_abs_w = abs_w * fabs(in);
 
 #ifdef USE_NATIVE
-    float xp = native_powr(abs_w * in_abs_w.x, powr.x);
-    float yp = native_powr(abs_w * in_abs_w.y, powr.y);
+    float xp = native_powr(in_abs_w.x, powr.x);
+    float yp = native_powr(in_abs_w.y, powr.y);
 #else
-    float xp = pow(abs_w * in_abs_w.x, powr.x);
-    float yp = pow(abs_w * in_abs_w.y, powr.y);
+    float xp = pow(in_abs_w.x, powr.x);
+    float yp = pow(in_abs_w.y, powr.y);
 #endif
 #ifdef USE_FMA
     return (float2)(

@@ -5494,100 +5494,100 @@ __llvm_entry:
   %output17 = fadd double 1.000000e+00, %output16
   %output18 = call double @"div@FF"(double %output6, double %output17)
   %output19 = fmul double 5.000000e-01, %output18
-  %return = call double @"sqrt@FF"(double %output8)
-  %output22 = call double @"div@FF"(double %return, double %output6)
-  %output23 = fadd double %output22, 1.000000e-06
-  %output26 = fmul double %output23, %output19
-  %return28 = fcmp ogt double %output26, 2.000000e+00
-  br i1 %return28, label %end, label %false
+  %output22 = fmul double %output8, %output8
+  %output24 = call double @"div@FF"(double %output22, double %output6)
+  %output25 = fadd double %output24, 1.000000e-06
+  %output28 = fmul double %output25, %output19
+  %return = fcmp ogt double %output28, 2.000000e+00
+  br i1 %return, label %end, label %false
 
 false:                                            ; preds = %__llvm_entry
-  %output34 = fmul double %output26, %output26
-  %output35 = call double @"div@FF"(double %output34, double 4.000000e+00)
-  %output36 = fadd double %output35, 1.000000e+00
-  %output37 = call double @"div@FF"(double %output26, double %output36)
+  %output35 = fmul double %output28, %output28
+  %output36 = call double @"div@FF"(double %output35, double 4.000000e+00)
+  %output37 = fadd double %output36, 1.000000e+00
+  %output38 = call double @"div@FF"(double %output28, double %output37)
   br label %end
 
 end:                                              ; preds = %__llvm_entry, %false
-  %phi = phi double [ %output37, %false ], [ 1.000000e+00, %__llvm_entry ]
-  %output40 = fmul double %output19, %output19
-  %output43 = call double @"div@FF"(double %output19, double %phi)
-  %return45 = fcmp oeq double %output6, 0.000000e+00
-  br i1 %return45, label %true47, label %false48
+  %phi = phi double [ %output38, %false ], [ 1.000000e+00, %__llvm_entry ]
+  %output41 = fmul double %output19, %output19
+  %output44 = call double @"div@FF"(double %output19, double %phi)
+  %return46 = fcmp oeq double %output6, 0.000000e+00
+  br i1 %return46, label %true48, label %false49
 
-true47:                                           ; preds = %end
-  %w50 = load double, double* %w
-  %_p51 = load <2 x double>, <2 x double>* %_p
-  %cast = call <2 x double> @"set@UF"(double %w50)
-  %output52 = call <2 x double> @"mul@UU"(<2 x double> %cast, <2 x double> %_p51)
-  store <2 x double> %output52, <2 x double>* %p
-  br label %end49
+true48:                                           ; preds = %end
+  %w51 = load double, double* %w
+  %_p52 = load <2 x double>, <2 x double>* %_p
+  %cast = call <2 x double> @"set@UF"(double %w51)
+  %output53 = call <2 x double> @"mul@UU"(<2 x double> %cast, <2 x double> %_p52)
+  store <2 x double> %output53, <2 x double>* %p
+  br label %end50
 
-false48:                                          ; preds = %end
-  %output55 = call double @"div@FF"(double %output2, double %output6)
-  %return56 = call double @"floor@FF"(double %output55)
-  %output57 = fadd double %return56, 5.000000e-01
-  %output59 = fmul double %output57, %output6
-  %output62 = call double @"div@FF"(double %output3, double %output6)
-  %return63 = call double @"floor@FF"(double %output62)
-  %output64 = fadd double %return63, 5.000000e-01
-  %output66 = fmul double %output64, %output6
-  %output69 = fsub double %output2, %output59
-  %output72 = fsub double %output3, %output66
-  %output75 = fmul double %output69, %output69
-  %output78 = fmul double %output72, %output72
-  %output79 = fadd double %output75, %output78
-  %return81 = fcmp ogt double %output79, %output40
-  br i1 %return81, label %true83, label %false84
+false49:                                          ; preds = %end
+  %output56 = call double @"div@FF"(double %output2, double %output6)
+  %return57 = call double @"floor@FF"(double %output56)
+  %output58 = fadd double %return57, 5.000000e-01
+  %output60 = fmul double %output58, %output6
+  %output63 = call double @"div@FF"(double %output3, double %output6)
+  %return64 = call double @"floor@FF"(double %output63)
+  %output65 = fadd double %return64, 5.000000e-01
+  %output67 = fmul double %output65, %output6
+  %output70 = fsub double %output2, %output60
+  %output73 = fsub double %output3, %output67
+  %output76 = fmul double %output70, %output70
+  %output79 = fmul double %output73, %output73
+  %output80 = fadd double %output76, %output79
+  %return82 = fcmp ogt double %output80, %output41
+  br i1 %return82, label %true84, label %false85
 
-end49:                                            ; preds = %true83, %false84, %true47
+end50:                                            ; preds = %true84, %false85, %true48
   ret void
 
-true83:                                           ; preds = %false48
-  %w86 = load double, double* %w
-  %_p87 = load <2 x double>, <2 x double>* %_p
-  %cast88 = call <2 x double> @"set@UF"(double %w86)
-  %output89 = call <2 x double> @"mul@UU"(<2 x double> %cast88, <2 x double> %_p87)
-  store <2 x double> %output89, <2 x double>* %p
-  br label %end49
+true84:                                           ; preds = %false49
+  %w87 = load double, double* %w
+  %_p88 = load <2 x double>, <2 x double>* %_p
+  %cast89 = call <2 x double> @"set@UF"(double %w87)
+  %output90 = call <2 x double> @"mul@UU"(<2 x double> %cast89, <2 x double> %_p88)
+  store <2 x double> %output90, <2 x double>* %p
+  br label %end50
 
-false84:                                          ; preds = %false48
-  %output92 = fmul double %output69, %output23
-  %output95 = fmul double %output72, %output23
-  %output99 = fmul double %output92, %output92
-  %output102 = fmul double %output95, %output95
-  %output103 = fadd double %output99, %output102
-  %output104 = call double @"div@FF"(double %output103, double 4.000000e+00)
-  %output105 = fadd double %output104, 1.000000e+00
-  %output106 = call double @"div@FF"(double %output43, double %output105)
-  %output109 = fmul double %output92, %output106
-  %output112 = fmul double %output95, %output106
-  %output115 = fmul double %output109, %output109
-  %output118 = fmul double %output112, %output112
-  %output119 = fadd double %output115, %output118
-  %output121 = call double @"div@FF"(double %output119, double %output40)
-  %output124 = fsub double 1.000000e+00, %output121
-  %output125 = fmul double %output11, %output124
-  %output128 = fmul double %output12, %output121
-  %output129 = fadd double %output125, %output128
-  store double %output129, double* %0
+false85:                                          ; preds = %false49
+  %output93 = fmul double %output70, %output25
+  %output96 = fmul double %output73, %output25
+  %output100 = fmul double %output93, %output93
+  %output103 = fmul double %output96, %output96
+  %output104 = fadd double %output100, %output103
+  %output105 = call double @"div@FF"(double %output104, double 4.000000e+00)
+  %output106 = fadd double %output105, 1.000000e+00
+  %output107 = call double @"div@FF"(double %output44, double %output106)
+  %output110 = fmul double %output93, %output107
+  %output113 = fmul double %output96, %output107
+  %output116 = fmul double %output110, %output110
+  %output119 = fmul double %output113, %output113
+  %output120 = fadd double %output116, %output119
+  %output122 = call double @"div@FF"(double %output120, double %output41)
+  %output125 = fsub double 1.000000e+00, %output122
+  %output126 = fmul double %output11, %output125
+  %output129 = fmul double %output12, %output122
+  %output130 = fadd double %output126, %output129
+  store double %output130, double* %0
   call void @"sincos@FFF"(double* %0, double* %ss, double* %cc)
-  %cc132 = load double, double* %cc
-  %output134 = fmul double %cc132, %output109
-  %output135 = fadd double %output59, %output134
-  %ss136 = load double, double* %ss
-  %output138 = fmul double %ss136, %output112
-  %output139 = fadd double %output135, %output138
-  %output143 = fmul double %ss136, %output109
-  %output144 = fsub double %output66, %output143
-  %output147 = fmul double %cc132, %output112
-  %output148 = fadd double %output144, %output147
-  %w149 = load double, double* %w
-  %return152 = call <2 x double> @"set@UFF"(double %output139, double %output148)
-  %cast153 = call <2 x double> @"set@UF"(double %w149)
-  %output154 = call <2 x double> @"mul@UU"(<2 x double> %cast153, <2 x double> %return152)
-  store <2 x double> %output154, <2 x double>* %p
-  br label %end49
+  %cc133 = load double, double* %cc
+  %output135 = fmul double %cc133, %output110
+  %output136 = fadd double %output60, %output135
+  %ss137 = load double, double* %ss
+  %output139 = fmul double %ss137, %output113
+  %output140 = fadd double %output136, %output139
+  %output144 = fmul double %ss137, %output110
+  %output145 = fsub double %output67, %output144
+  %output148 = fmul double %cc133, %output113
+  %output149 = fadd double %output145, %output148
+  %w150 = load double, double* %w
+  %return153 = call <2 x double> @"set@UFF"(double %output140, double %output149)
+  %cast154 = call <2 x double> @"set@UF"(double %w150)
+  %output155 = call <2 x double> @"mul@UU"(<2 x double> %cast154, <2 x double> %return153)
+  store <2 x double> %output155, <2 x double>* %p
+  br label %end50
 }
 
 ; Function Attrs: alwaysinline nounwind
