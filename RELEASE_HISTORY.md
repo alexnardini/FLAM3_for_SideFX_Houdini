@@ -45,6 +45,39 @@ They are all available in this Github repository.
 <details>
 <summary>
 <img src="./icons/iconSVGR.svg" width="64" height="40" style="vertical-align: middle;">
+<h1 style="display: inline;">2027 Releases</h1>
+</summary>
+
+<br>
+<br>
+
+## <img width="24" height="24" src="./icons/iconSVGR.svg" /> [<ins>v2.3.14 indie</ins>](https://github.com/alexnardini/FLAM3_for_SideFX_Houdini/releases/tag/v2.3.14)  ##
+
+_This is a re-release of the same version with some minor improvements that did not make it in the first attempt_.
+
+#### FLAM3H™ v2.3.14 indie -> H22.0 UP</br>FLAM3H™ v2.2.60 indie -> H21.0</br>FLAM3H™ v2.2.26 indie -> H20.5</br>FLAM3H™ v1.9.89 indie -> H19.0 to H20 ( _no longer maintained_ ) #### 
+
+- **Small fixes/improvements as part of an ongoing polishing pass**:
+   - _Worth a mention_:
+      - OpenCL compiler options were not properly wired to their UI toggles parameters so they were always ON.
+      - Fixed Bwraps variation as it was using a sqrt() instead of sqr ( _**GPU** and **CPU**_ ).
+      - Fixed Polynomial variation as it was multiplying by its weight twice in some of its calculations ( _**GPU**_ ).
+
+
+<br>
+<br>
+
+
+
+
+
+
+
+</details>
+
+<details>
+<summary>
+<img src="./icons/iconSVGR.svg" width="64" height="40" style="vertical-align: middle;">
 <h1 style="display: inline;">2026 Releases</h1>
 </summary>
 
